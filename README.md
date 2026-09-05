@@ -1,0 +1,2 @@
+# GlobeChat
+A discord alternative
