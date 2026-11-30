@@ -607,3 +607,14 @@ body{font-size:calc(14px * var(--gc-font-scale,1))}
 .gc-server-settings-full .field input:disabled,.gc-server-settings-full .field select:disabled{opacity:.58;cursor:not-allowed}
 .gc-server-settings-full .gc-art-actions button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:760px){.modal-bg:has(.gc-server-settings-full) .modal{padding:14px}.gc-server-settings-full .gc-server-tabs{display:flex}.gc-server-settings-full .gc-server-tabs button{flex:0 0 auto}}
+
+/* GlobeChat Discord-style right-click menus */
+.gc-context-menu{position:fixed;z-index:100000;min-width:224px;max-width:min(300px,calc(100vw - 16px));padding:6px;background:var(--panel,#202532);border:1px solid var(--border,#394254);border-radius:10px;box-shadow:0 14px 38px rgba(0,0,0,.42);color:var(--text,#f4f6fb);animation:gc-context-in .1s ease-out}
+.gc-context-menu button{width:100%;display:flex;align-items:center;gap:10px;min-height:36px;padding:7px 10px;border:0;border-radius:6px;background:transparent;color:inherit;text-align:left;font:inherit;font-size:13px;cursor:pointer}
+.gc-context-menu button:hover:not(:disabled){background:var(--accent,#5865f2);color:#fff}
+.gc-context-menu button:disabled{opacity:.38;cursor:not-allowed}
+.gc-context-menu button small{margin-left:auto;color:inherit;opacity:.65;font-size:10px}
+.gc-context-icon{width:18px;flex:0 0 18px;text-align:center;font-size:15px}
+.gc-context-separator{height:1px;background:var(--border,#394254);margin:5px 4px}
+@keyframes gc-context-in{from{opacity:0;transform:translateY(-3px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.gc-context-menu{min-width:210px}.gc-context-menu button{min-height:42px}}
