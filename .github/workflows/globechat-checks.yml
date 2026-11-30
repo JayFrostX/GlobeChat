@@ -1,0 +1,42 @@
+name: GlobeChat checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app.js"
+      - "index.html"
+      - "auth/**"
+      - "supabase/migrations/**"
+      - ".github/workflows/globechat-checks.yml"
+  workflow_dispatch:
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Parse the main application module
+        run: node --input-type=module --check < app.js
+      - name: Parse the email confirmation module
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("auth/confirm/index.html").read_text()
+          match = re.search(r'<script type="module">([\\s\\S]*?)</script>', html)
+          if not match:
+              raise SystemExit("Confirmation module script was not found")
+          Path("/tmp/globechat-confirm.mjs").write_text(match.group(1))
+          PY
+          node --check /tmp/globechat-confirm.mjs
+      - name: Check required feature wiring
+        run: |
+          grep -q "gc_friendships_requester_profile_fkey" app.js
+          grep -q "gc_friendships_addressee_profile_fkey" app.js
+          grep -q "reactionSub" app.js
+          grep -q "gc_friendships" supabase/migrations/20261130019000_globechat_friendship_realtime.sql
+          grep -q "gc_friendships_requester_profile_fkey" supabase/migrations/20261130018000_globechat_friend_profile_relationships.sql
