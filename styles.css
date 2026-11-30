@@ -554,3 +554,19 @@ body{font-size:calc(14px * var(--gc-font-scale,1))}
 .gc-settings-card .role-row .avatar{width:28px;height:28px}
 .gc-invite-code{font:700 20px 'Space Grotesk',sans-serif;letter-spacing:.08em;background:#0c121c;border:1px dashed #52627b;border-radius:10px;padding:15px;text-align:center;margin:12px 0 16px;overflow-wrap:anywhere}
 @media(max-width:760px){.channel-edit{opacity:1;width:32px;height:32px}.gc-server-tabs button{flex:1}.gc-settings-card{padding:12px}}
+
+/* Expanded Discord-style server settings */
+.gc-server-settings-full{min-width:0}
+.gc-server-settings-full .gc-server-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:12px;border-bottom:1px solid var(--border,#303442);scrollbar-width:thin}
+.gc-server-settings-full .gc-server-tabs button{flex:0 0 auto;white-space:nowrap;padding:9px 12px;border:0;border-radius:8px;background:transparent;color:var(--muted,#a1a1aa);cursor:pointer}
+.gc-server-settings-full .gc-server-tabs button.active{background:var(--surface-2,#292d3a);color:var(--text,#fff)}
+.gc-server-settings-full #gc-server-settings-panel{max-height:min(65vh,680px);overflow-y:auto;padding:2px 4px 10px}
+.gc-server-settings-full .gc-settings-card{margin-bottom:14px;padding:16px;border:1px solid var(--border,#303442);border-radius:12px;background:var(--surface-1,rgba(255,255,255,.025))}
+.gc-server-settings-full .gc-settings-card h3{margin:0 0 14px;font-size:12px;letter-spacing:.08em}
+.gc-server-settings-full .role-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--border,#303442)}
+.gc-server-settings-full .role-row:last-child{border-bottom:0}
+.gc-server-settings-full .gc-member-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gc-server-settings-full .gc-member-actions select{max-width:130px}
+.gc-server-settings-full .gc-invite-code{font:600 20px/1.4 ui-monospace,monospace;letter-spacing:.12em;padding:14px;border-radius:9px;background:var(--surface-2,#292d3a);text-align:center;margin:10px 0}
+.gc-server-settings-full .btn.danger{background:#a83245;color:#fff}
+@media(max-width:600px){.gc-server-settings-full .gc-settings-card{padding:12px}.gc-server-settings-full .role-row{align-items:flex-start;flex-direction:column}.gc-server-settings-full .gc-member-actions{width:100%}.gc-server-settings-full .gc-member-actions select{flex:1}}
