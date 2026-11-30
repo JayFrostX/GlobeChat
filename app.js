@@ -80,15 +80,27 @@ function auth(){
  };
  $('#auth').onsubmit=async e=>{
   e.preventDefault();
-  const f=new FormData(e.currentTarget),email=String(f.get('email')||'').trim();
-  const r=signup?await db.auth.signUp({email,password:f.get('password'),options:{data:{username:String(f.get('username')||'').trim(),display_name:String(f.get('username')||'').trim()},emailRedirectTo:new URL('auth/confirm/',window.location.href).toString()}}):await db.auth.signInWithPassword({email,password:f.get('password')});
-  if(r.error){
-   $('#err').textContent=r.error.message;
-   if(/email not confirmed|email_not_confirmed/i.test(r.error.message||''))showResend(email);
-   return;
+  const form=e.currentTarget,button=form.querySelector('button[type="submit"]'),email=String(new FormData(form).get('email')||'').trim();
+  if(button.disabled)return;
+  const password=form.elements.password.value,username=String(form.elements.username?.value||'').trim();
+  button.disabled=true;button.textContent=signup?'Creating account…':'Signing in…';$('#err').textContent='';
+  try{
+   const result=signup
+    ?await db.auth.signUp({email,password,options:{data:{username,display_name:username},emailRedirectTo:new URL('auth/confirm/',window.location.href).toString()}})
+    :await db.auth.signInWithPassword({email,password});
+   if(result.error){
+    $('#err').textContent=result.error.message||'Authentication failed. Please try again.';
+    if(/email not confirmed|email_not_confirmed/i.test(result.error.message||''))showResend(email);
+    return;
+   }
+   if(signup&&!result.data.session){$('#err').textContent='';showResend(email);$('#resend-status').textContent='Your account was created. Check your inbox, or send yourself a fresh verification email below.';return}
+   await boot();
+  }catch(error){
+   console.error('GlobeChat sign-in failed:',error);
+   $('#err').textContent=error?.message||'Could not reach the sign-in service. Check your connection and try again.';
+  }finally{
+   if(button.isConnected){button.disabled=false;button.textContent=signup?'Create account':'Sign in'}
   }
-  if(signup&&!r.data.session){$('#err').textContent='';showResend(email);$('#resend-status').textContent='Your account was created. Check your inbox, or send yourself a fresh verification email below.';return}
-  await boot();
  };
 }
 function startupPhase(message){
