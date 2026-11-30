@@ -69,23 +69,33 @@ function auth(){
   await boot();
  };
 }
+function startupPhase(message){
+ const p=$('#startup-progress');if(p)p.textContent=message;
+}
+function startupTimeout(promise,phase,ms=15000){
+ startupPhase(phase);
+ let timer;
+ return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Timed out while '+phase.toLowerCase()+'. Check your connection to Supabase and retry.')),ms)})]).finally(()=>clearTimeout(timer));
+}
 async function boot(){
  if(booting)return;booting=true;
  const appRoot=$('#app');
  try{
-  if(appRoot)appRoot.innerHTML='<div class="startup"><div class="startup-mark">G</div><h2>Starting GlobeChat…</h2><p class="muted">Connecting to your account and loading your profile.</p></div>';
-  const {data,error:sessionError}=await db.auth.getSession();
+  if(appRoot)appRoot.innerHTML='<div class="startup"><div class="startup-mark">G</div><h2>Starting GlobeChat…</h2><p class="muted" id="startup-progress">Connecting to your account…</p></div>';
+  const {data,error:sessionError}=await startupTimeout(db.auth.getSession(),'checking your saved login');
   if(sessionError)throw sessionError;
   if(!data.session){auth();return}
   user=data.session.user;
-  let r=await db.from('gc_profiles').select('*').eq('id',user.id).maybeSingle();
+  let r=await startupTimeout(db.from('gc_profiles').select('*').eq('id',user.id).maybeSingle(),'loading your GlobeChat profile');
   if(r.error)throw new Error('Could not load your GlobeChat profile: '+r.error.message);
   profile=r.data;
   if(!profile)throw new Error('Your GlobeChat profile was not created during signup. Please contact support so the account can be repaired safely.');
-  await Promise.all([loadServers(),loadFriends()]);
+  startupPhase('Loading your servers and friends…');
+  await startupTimeout(Promise.all([loadServers(),loadFriends()]),'loading your servers and friends');
+  startupPhase('Connecting live updates…');
   startAppRealtime();
   draw();
-  if(servers.length)await chooseServer(servers[0].id);
+  if(servers.length){startupPhase('Opening your first server…');await startupTimeout(chooseServer(servers[0].id),'opening your first server');}
  }catch(err){
   console.error('GlobeChat startup failed:',err);
   const message=err?.message||String(err);
