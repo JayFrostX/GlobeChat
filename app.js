@@ -1,4 +1,4 @@
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.0';
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm';
 const db=createClient('https://hwfopqsbuibepcafvfvq.supabase.co','sb_publishable_CIqyaJdNMXGd3Gr6r1wOIA_ONTvQdj1');
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), ini=s=>(s||'G').slice(0,2).toUpperCase();
 let user,profile,servers=[],server,channels=[],channel,messages=[],members=[],friends=[],friendRows=[],sub,dmSub,dmId,dmPeer,mode='servers',callState=null,booting=false;
