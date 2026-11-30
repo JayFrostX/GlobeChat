@@ -319,13 +319,6 @@ function messageHighlightForMe(m){
  if(names.some(name=>content.split('\n').some(line=>line.trimStart().toLowerCase().startsWith('> '+name+':'))))return 'reply';
  return '';
 }
-function paint(){');
- if(/(^|\\s)@everyone\\b|(^|\\s)@here\\b/i.test(content))return 'mention';
- if(names.some(name=>new RegExp('(^|[^\\w])@'+escapeRe(name)+'(?![\\w])','i').test(content)))return 'mention';
- const quotedNames=[profile?.display_name,profile?.username].filter(Boolean).map(x=>String(x).trim()).filter(Boolean);
- if(quotedNames.some(name=>new RegExp('(?:^|\\n)\\s*>\\s*'+escapeRe(name)+'\\s*:','i').test(content)))return 'reply';
- return '';
-}
 function paint(){
  const box=$('#messages');if(!box)return;
  box.querySelectorAll('[data-dm-message]').forEach(n=>n.remove());
