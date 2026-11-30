@@ -1,20 +1,28 @@
 # GlobeChat
-Dark, blue-accented chat application using vanilla JavaScript and Supabase.
+A Discord-style community chat app with a dark interface, blue accents, and Supabase backend.
 
-## Included
-- Email/password sign-up and sign-in through Supabase Auth
-- User profiles (display name, about text, avatar URL)
-- Create servers, join by invite code, and leave servers
-- Text and voice-channel records (voice UI is currently a placeholder)
-- Realtime text messages, message history, and own-message deletion
-- Server membership display and database row-level security
+## Implemented
+- Email/password account registration and login
+- User profiles, avatars, about text, and presence status
+- Create/join/leave servers using invite codes
+- Text, announcement, and voice channel records
+- Realtime server messages, message editing/deletion, pins, emoji reactions
+- File uploads (10 MB limit; PNG, JPEG, GIF, WebP, PDF, TXT)
+- Friend requests, acceptance, and private one-to-one DMs
+- Server members, channel creation, and owner/admin/moderator/member role support
+- RLS-protected database tables and per-user attachment upload paths
+- WebRTC voice rooms with mic mute, optional camera, and screen sharing using Supabase Realtime signaling
 
-## Deploy
-1. In GitHub, open Settings → Pages and deploy from branch `main`, folder `/ (root)`.
-2. In Supabase Authentication → URL Configuration, add your deployed Pages URL to allowed redirect URLs.
-3. Register in the app. Confirm your email if confirmation is enabled.
+## Setup / deployment
+1. GitHub repository Settings → Pages → Deploy from branch `main`, folder `/ (root)`.
+2. In Supabase Authentication → URL Configuration, add your deployed GitHub Pages URL to allowed redirect URLs.
+3. Register in GlobeChat. Email confirmation may be required depending on your Auth settings.
+4. Ensure all SQL in `supabase/migrations/` has been applied to your Supabase project.
 
-The Supabase migration is in `supabase/migrations/`. The connected Supabase project was provisioned and migrated as part of the setup. Only a publishable key is used in browser code. Never put a service-role key in this repository.
+Only a Supabase publishable key is used in browser code. Never place a service-role or secret key in this repository.
 
-## Not yet implemented
-Direct-message conversations, friend workflows, file attachments, live voice/video, screen sharing, moderation dashboard, push notifications, and CI deployment automation. A voice channel record does not mean live voice calling is enabled.
+## Voice notes
+Voice rooms use peer-to-peer WebRTC mesh with Supabase Realtime broadcast signaling and a public STUN server. Microphone access requires HTTPS (GitHub Pages qualifies) and browser permission. Peer-to-peer connectivity depends on NAT/firewall conditions; some networks require a TURN relay service for reliable connections. This is suitable for small rooms, not large Discord-scale voice servers. Use a managed SFU (such as LiveKit) plus TURN infrastructure for production-scale calls.
+
+## Production follow-ups
+Configure TURN/SFU infrastructure for reliable group voice, enable Supabase leaked-password protection, add automated browser/E2E tests, add rate limits and abuse reporting, and configure backups/monitoring.
