@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=
 let user,profile,servers=[],server,channels=[],channel,messages=[],members=[],friends=[],friendRows=[],sub,dmSub,dmId,dmPeer,mode='servers',callState=null,booting=false;
 function toast(s){let e=document.createElement('div');e.className='toast';e.textContent=s;document.body.append(e);setTimeout(()=>e.remove(),3200)}
 function avatar(p){return '<div class="avatar">'+(p?.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc(ini(p?.display_name||p?.username)))+'</div>'}
-function auth(){ $('#app').innerHTML='<div class="auth"><section class="card"><div class="brand"><span class="logo">G</span>GlobeChat</div><h1 id="heading">Welcome back</h1><p class="muted">Your people are one message away.</p><form id="auth"><div id="username-field" hidden class="field"><label>Username</label><input name="username" minlength="2" maxlength="24"></div><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Password</label><input name="password" type="password" minlength="6" required></div><p id="err" class="error"></p><button class="btn wide">Sign in</button></form><p class="muted" style="text-align:center"><span id="switch">New here?</span> <button class="link" id="toggle">Create account</button></p></section></div>';let signup=false;$('#toggle').onclick=()=>{signup=!signup;$('#username-field').hidden=!signup;$('#heading').textContent=signup?'Create your account':'Welcome back';$('#switch').textContent=signup?'Already registered?':'New here?';$('#toggle').textContent=signup?'Sign in':'Create account';$('#auth button[type=submit]').textContent=signup?'Create account':'Sign in'};$('#auth').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.currentTarget),r=signup?await db.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{username:f.get('username'),display_name:f.get('username')}}}):await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(r.error){$('#err').textContent=r.error.message;return}if(signup&&!r.data.session){toast('Confirm your email, then sign in.');return}await boot()}}
+function auth(){ $('#app').innerHTML='<div class="auth"><section class="card"><div class="brand"><span class="logo">G</span>GlobeChat</div><h1 id="heading">Welcome back</h1><p class="muted">Your people are one message away.</p><form id="auth"><div id="username-field" hidden class="field"><label>Username</label><input name="username" minlength="2" maxlength="24" required></div><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Password</label><input name="password" type="password" minlength="6" required></div><p id="err" class="error"></p><button class="btn wide">Sign in</button></form><p class="muted" style="text-align:center"><span id="switch">New here?</span> <button class="link" id="toggle">Create account</button></p></section></div>';let signup=false;$('#toggle').onclick=()=>{signup=!signup;$('#username-field').hidden=!signup;$('#heading').textContent=signup?'Create your account':'Welcome back';$('#switch').textContent=signup?'Already registered?':'New here?';$('#toggle').textContent=signup?'Sign in':'Create account';$('#auth button[type=submit]').textContent=signup?'Create account':'Sign in'};$('#auth').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.currentTarget),r=signup?await db.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{username:f.get('username').trim(),display_name:f.get('username').trim()}}}):await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(r.error){$('#err').textContent=r.error.message;return}if(signup&&!r.data.session){toast('Confirm your email, then sign in.');return}await boot()}}
 async function boot(){
  if(booting)return;booting=true;
  const appRoot=$('#app');
@@ -17,14 +17,7 @@ async function boot(){
   let r=await db.from('gc_profiles').select('*').eq('id',user.id).maybeSingle();
   if(r.error)throw new Error('Could not load your GlobeChat profile: '+r.error.message);
   profile=r.data;
-  if(!profile){
-   const repair=await db.rpc('gc_ensure_profile');
-   if(repair.error)throw new Error('Your account profile could not be initialized: '+repair.error.message);
-   r=await db.from('gc_profiles').select('*').eq('id',user.id).maybeSingle();
-   if(r.error)throw new Error('Profile recovery succeeded but profile loading failed: '+r.error.message);
-   profile=r.data;
-  }
-  if(!profile)throw new Error('Your account has no GlobeChat profile yet. Try signing out and back in.');
+  if(!profile)throw new Error('Your GlobeChat profile was not created during signup. Please contact support so the account can be repaired safely.');
   await Promise.all([loadServers(),loadFriends()]);
   draw();
   if(servers.length)await chooseServer(servers[0].id);
