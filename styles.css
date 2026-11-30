@@ -362,3 +362,21 @@ body{background:var(--bg);font-size:14px}
 .voice-person:not(.voice-audio-active) .voice-speaking{opacity:.58}
 .voice-member .voice-mic-state{font-size:10px}
 #voice-self.voice-audio-active{border-color:#23a559}
+
+
+/* Persistent minimized voice call dock */
+#voice-stage.voice-minimized{inset:auto 18px 18px auto;display:block;padding:0;background:transparent;backdrop-filter:none;pointer-events:none;z-index:80}
+#voice-stage.voice-minimized .voice-panel{display:none}
+.voice-mini{position:fixed;right:18px;bottom:18px;z-index:81;display:flex;align-items:center;gap:16px;max-width:min(720px,calc(100vw - 28px));padding:12px 14px;background:#232428;border:1px solid #3f4148;border-radius:14px;box-shadow:0 12px 40px #0009;color:#f2f3f5;pointer-events:auto}
+.voice-mini[hidden]{display:none}
+.voice-mini-info{display:flex;align-items:center;gap:10px;min-width:120px}
+.voice-mini-info>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.voice-mini-info b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.voice-mini-info small{font-size:11px;color:#b5bac1}
+.voice-mini-dot{width:9px;height:9px;border-radius:50%;background:#23a55a;box-shadow:0 0 10px #23a55a;flex:none}
+.voice-mini-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.voice-mini-actions button{border:0;border-radius:8px;padding:8px 11px;background:#3b3d44;color:#f2f3f5;font-size:12px;font-weight:650;cursor:pointer}
+.voice-mini-actions button:hover{background:#4b4e57}
+.voice-mini-actions button.is-active{background:#b83d48}
+.voice-mini-actions .voice-mini-disconnect{background:#b83d48;min-width:36px}
+@media(max-width:600px){.voice-mini{right:10px;bottom:10px;left:10px;max-width:none;justify-content:space-between;gap:8px;padding:10px}.voice-mini-info{min-width:0;flex:1}.voice-mini-actions{gap:4px}.voice-mini-actions button{padding:8px;font-size:11px}}
