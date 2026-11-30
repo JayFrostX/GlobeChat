@@ -1,0 +1,1 @@
+drop index if exists public.gc_notifications_recipient_unread_created_idx;
