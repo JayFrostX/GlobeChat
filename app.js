@@ -1,7 +1,7 @@
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm';
 const db=createClient('https://hwfopqsbuibepcafvfvq.supabase.co','sb_publishable_CIqyaJdNMXGd3Gr6r1wOIA_ONTvQdj1');
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), ini=s=>(s||'G').slice(0,2).toUpperCase();
-let user,profile,servers=[],server,channels=[],channel,messages=[],members=[],friends=[],friendRows=[],sub,reactionSub,dmSub,socialSub,dmId,dmPeer,mode='servers',callState=null,booting=false;
+let user,profile,servers=[],server,channels=[],channel,messages=[],members=[],friends=[],friendRows=[],sub,reactionSub,dmSub,socialSub,dmId,dmPeer,mode='servers',callState=null,booting=false,liveRefreshTimer=null,liveRefreshFlags=new Set();
 function toast(s){let e=document.createElement('div');e.className='toast';e.textContent=s;document.body.append(e);setTimeout(()=>e.remove(),3200)}
 function avatar(p){return '<div class="avatar">'+(p?.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc(ini(p?.display_name||p?.username)))+'</div>'}
 function auth(){
@@ -49,11 +49,7 @@ async function boot(){
   profile=r.data;
   if(!profile)throw new Error('Your GlobeChat profile was not created during signup. Please contact support so the account can be repaired safely.');
   await Promise.all([loadServers(),loadFriends()]);
-  if(socialSub)db.removeChannel(socialSub);
-  socialSub=db.channel('social-'+user.id)
-   .on('postgres_changes',{event:'*',schema:'public',table:'gc_friendships',filter:'requester_id=eq.'+user.id},async()=>{await loadFriends();if(mode==='friends')render()})
-   .on('postgres_changes',{event:'*',schema:'public',table:'gc_friendships',filter:'addressee_id=eq.'+user.id},async()=>{await loadFriends();if(mode==='friends')render()})
-   .subscribe();
+  startAppRealtime();
   draw();
   if(servers.length)await chooseServer(servers[0].id);
  }catch(err){
@@ -67,6 +63,90 @@ async function boot(){
 }
 async function loadServers(){let r=await db.from('gc_server_members').select('server_id,gc_servers(*)').eq('user_id',user.id);if(r.error){toast(r.error.message);return}servers=(r.data||[]).map(x=>x.gc_servers).filter(Boolean)}
 async function loadFriends(){let r=await db.from('gc_friendships').select('id,requester_id,addressee_id,status,requester:gc_profiles!gc_friendships_requester_profile_fkey(id,username,display_name,avatar_url,status),addressee:gc_profiles!gc_friendships_addressee_profile_fkey(id,username,display_name,avatar_url,status)').or('requester_id.eq.'+user.id+',addressee_id.eq.'+user.id);if(r.error){console.error('Friend list load failed:',r.error);toast('Could not load friends: '+r.error.message);friendRows=[];friends=[];return}friendRows=r.data||[];friends=friendRows.filter(f=>f.status==='accepted').map(f=>f.requester_id===user.id?f.addressee:f.requester).filter(Boolean)}
+function startAppRealtime(){
+ if(socialSub)db.removeChannel(socialSub);
+ socialSub=db.channel('gc-live-'+user.id)
+  .on('postgres_changes',{event:'*',schema:'public',table:'gc_friendships',filter:'requester_id=eq.'+user.id},()=>queueLiveRefresh('friends'))
+  .on('postgres_changes',{event:'*',schema:'public',table:'gc_friendships',filter:'addressee_id=eq.'+user.id},()=>queueLiveRefresh('friends'))
+  .on('postgres_changes',{event:'*',schema:'public',table:'gc_servers'},()=>queueLiveRefresh('servers'))
+  .on('postgres_changes',{event:'*',schema:'public',table:'gc_server_members'},()=>queueLiveRefresh('members'))
+  .on('postgres_changes',{event:'*',schema:'public',table:'gc_channels'},()=>queueLiveRefresh('channels'))
+  .on('postgres_changes',{event:'*',schema:'public',table:'gc_profiles'},()=>queueLiveRefresh('profiles'))
+  .on('postgres_changes',{event:'*',schema:'public',table:'gc_dm_conversations'},()=>queueLiveRefresh('dm'))
+  .on('postgres_changes',{event:'*',schema:'public',table:'gc_dm_members'},()=>queueLiveRefresh('dm'))
+  .subscribe(status=>{
+   if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('GlobeChat live updates:',status);
+  });
+}
+function queueLiveRefresh(flag){
+ liveRefreshFlags.add(flag);
+ if(liveRefreshTimer)clearTimeout(liveRefreshTimer);
+ liveRefreshTimer=setTimeout(flushLiveRefresh,100);
+}
+async function flushLiveRefresh(){
+ liveRefreshTimer=null;
+ const flags=new Set(liveRefreshFlags);liveRefreshFlags.clear();
+ if(!user)return;
+ const hadServer=!!server,serverId=server?.id,wasInDM=!!dmId;
+ if(flags.has('servers')||flags.has('members'))await loadServers();
+ if(hadServer){
+  const freshServer=servers.find(x=>x.id===serverId);
+  if(!freshServer){
+   server=null;channel=null;channels=[];members=[];messages=[];
+   if(sub)db.removeChannel(sub);if(reactionSub)db.removeChannel(reactionSub);
+  }else server=freshServer;
+ }
+ if(server&&(flags.has('servers')||flags.has('members')||flags.has('channels')||flags.has('profiles'))){
+  const sid=server.id;
+  const [c,m]=await Promise.all([
+   db.from('gc_channels').select('*').eq('server_id',sid).order('position'),
+   db.from('gc_server_members').select('user_id,role').eq('server_id',sid)
+  ]);
+  if(!c.error)channels=c.data||[];
+  if(!m.error){
+   const ids=(m.data||[]).map(x=>x.user_id);
+   if(ids.length){
+    const p=await db.from('gc_profiles').select('*').in('id',ids);
+    if(!p.error)members=(p.data||[]).map(x=>({...x,role:m.data.find(y=>y.user_id===x.id)?.role}));
+   }else members=[];
+  }
+  if(channel&&!channels.some(x=>x.id===channel.id)){
+   channel=null;messages=[];
+   if(sub)db.removeChannel(sub);if(reactionSub)db.removeChannel(reactionSub);
+  }else if(channel){
+   channel=channels.find(x=>x.id===channel.id)||channel;
+  }
+ }
+ if(flags.has('friends')||flags.has('profiles'))await loadFriends();
+ if(flags.has('profiles')&&user){
+  const me=await db.from('gc_profiles').select('*').eq('id',user.id).maybeSingle();
+  if(!me.error&&me.data){
+   profile=me.data;
+   const meBox=$('.me');
+   if(meBox)meBox.innerHTML=avatar(profile)+'<div style="flex:1;min-width:0"><b>'+esc(profile.display_name)+'</b><div class="muted">@'+esc(profile.username)+'</div></div><button class="link" id="profile">⚙</button><button class="link" id="logout">⇥</button>';
+   $('#profile')?.addEventListener('click',profileModal);
+   $('#logout')?.addEventListener('click',async()=>{await db.auth.signOut();user=null;auth()});
+  }
+ }
+ if(flags.has('dm')&&dmId)await refreshDMMessages();
+ if(wasInDM&&dmPeer&&flags.has('profiles')){
+  const p=await db.from('gc_profiles').select('*').eq('id',dmPeer.id).maybeSingle();
+  if(!p.error&&p.data)dmPeer=p.data;
+  $('#channel-name').textContent=dmPeer?.display_name||'Direct message';
+  $('#send textarea').placeholder='Message '+(dmPeer?.display_name||'friend');
+ }
+ if(mode==='friends'&&!dmId)render();
+ else if(mode==='servers')render();
+}
+async function refreshDMMessages(){
+ if(!dmId)return;
+ const target=dmId;
+ const r=await db.from('gc_dm_messages').select('id,content,user_id,created_at').eq('conversation_id',target).order('created_at',{ascending:false}).limit(100);
+ if(r.error){console.warn('Live DM refresh failed:',r.error);return}
+ if(dmId!==target)return;
+ messages=(r.data||[]).reverse();paintDM();
+}
+
 function draw(){ $('#app').innerHTML='<div class="shell"><nav class="rail"><button id="home" title="Home">G</button><div id="server-icons"></div><button id="add" title="Create or join server">＋</button><button id="friends-nav" title="Friends">♙</button></nav><aside class="side"><header id="server-name">Direct Messages</header><div class="side-body" id="channels"></div><div class="me">'+avatar(profile)+'<div style="flex:1;min-width:0"><b>'+esc(profile.display_name)+'</b><div class="muted">@'+esc(profile.username)+'</div></div><button class="link" id="profile">⚙</button><button class="link" id="logout">⇥</button></div></aside><main class="main"><header class="top"><button class="link" id="mobile-menu">☰</button><b id="channel-name">GlobeChat</b><small id="topic">Select a server or start a conversation</small><div style="margin-left:auto;display:flex;gap:8px"><button class="link" id="invite-friend">Add friend</button><button class="link" id="server-settings">⚙</button></div></header><section class="messages" id="messages"><div class="empty"><h2>Welcome to GlobeChat</h2>Create a server or start a conversation with a friend.</div></section><div class="composer" id="compose" hidden><form id="send"><button type="button" class="link" id="attach" title="Attach file">＋</button><input type="file" id="file" hidden accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,text/plain"><textarea name="content" rows="1" maxlength="4000" placeholder="Message…" required></textarea><button class="btn">➤</button></form></div></main><aside class="right"><div class="section">SERVER MEMBERS</div><div id="members" class="muted">Select a server</div></aside></div>';
 $('#logout').onclick=async()=>{await db.auth.signOut();user=null;auth()};$('#home').onclick=()=>{mode='servers';server=null;channel=null;dmId=null;render()};$('#add').onclick=serverModal;$('#friends-nav').onclick=()=>{mode='friends';server=null;channel=null;dmId=null;render()};$('#profile').onclick=profileModal;$('#invite-friend').onclick=friendModal;$('#server-settings').onclick=()=>server?serverSettings():friendModal();$('#send').onsubmit=send;$('#send textarea').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#send').requestSubmit()}};$('#attach').onclick=()=>$('#file').click();$('#file').onchange=uploadFile;$('#mobile-menu').onclick=()=>{$('.side').classList.toggle('mobile-open')};render()}
 function render(){if(!$('#app .shell'))draw();$('#server-icons').innerHTML=servers.map(s=>'<button class="'+(server?.id===s.id?'active':'')+'" data-id="'+s.id+'" title="'+esc(s.name)+'">'+esc(ini(s.name))+'</button>').join('');$('#server-icons').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>chooseServer(b.dataset.id));let side=$('#channels');if(mode==='friends'){ $('#server-name').textContent='Friends';side.innerHTML='<div class="section">SOCIAL</div><button class="item active" id="all-friends">♙ All friends</button><button class="item" id="add-friend">＋ Add friend</button><div class="section">DIRECT MESSAGES</div>'+friends.map(f=>'<button class="item" data-dm="'+f.id+'">'+avatar(f)+' '+esc(f.display_name||f.username)+'</button>').join('')+'<div class="section">PENDING REQUESTS</div>'+friendRows.filter(f=>f.status==='pending').map(f=>{let incoming=f.addressee_id===user.id,p=incoming?f.requester:f.addressee;return '<div class="friend-item">'+esc(p?.display_name||p?.username)+' '+(incoming?'<button class="link" data-accept="'+f.id+'">Accept</button>':'<small>Sent</small>')+'</div>'}).join('');$('#add-friend').onclick=friendModal;side.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>startDM(b.dataset.dm));side.querySelectorAll('[data-accept]').forEach(b=>b.onclick=async()=>{let r=await db.from('gc_friendships').update({status:'accepted'}).eq('id',b.dataset.accept);if(r.error)toast(r.error.message);else{await loadFriends();render()}});$('#channel-name').textContent=dmPeer?.display_name||'Friends';$('#topic').textContent='Your friends and conversations';$('#compose').hidden=true;$('#server-settings').hidden=true;$('#members').innerHTML='';if(!dmId)$('#messages').innerHTML='<div class="empty"><h2>Your friends</h2>Add friends by username, then open a conversation from the list.</div>';return}
@@ -87,7 +167,7 @@ function serverSettings(){modal('Server settings','<div class="field"><label>Ser
 async function leave(){if(!confirm('Leave this server?'))return;let r=await db.from('gc_server_members').delete().eq('server_id',server.id).eq('user_id',user.id);if(r.error){toast(r.error.message);return}server=null;channel=null;await loadServers();render()}
 function friendModal(){modal('Add a friend','<p class="muted">Enter their exact GlobeChat username.</p><form id="friend-form"><div class="field"><label>Username</label><input name="username" required></div><button class="btn wide">Send request</button><p class="error" id="friend-error"></p></form>',b=>b.querySelector('form').onsubmit=async e=>{e.preventDefault();let n=new FormData(e.currentTarget).get('username').trim(),r=await db.from('gc_profiles').select('id').eq('username',n).maybeSingle();if(r.error||!r.data){b.querySelector('#friend-error').textContent='Username not found';return}if(r.data.id===user.id){b.querySelector('#friend-error').textContent='You cannot add yourself';return}let ins=await db.from('gc_friendships').insert({requester_id:user.id,addressee_id:r.data.id});if(ins.error){b.querySelector('#friend-error').textContent=ins.error.code==='23505'?'A request already exists':ins.error.message;return}b.remove();await loadFriends();render();toast('Friend request sent')})}
 async function startDM(otherId){let r=await db.rpc('gc_start_dm',{p_other_user:otherId});if(r.error){toast(r.error.message);return}dmId=r.data;dmPeer=friends.find(f=>f.id===otherId);mode='dm';server=null;channel=null;if(sub)db.removeChannel(sub);render();await loadDM()}
-async function loadDM(){if(dmSub)db.removeChannel(dmSub);let r=await db.from('gc_dm_messages').select('id,content,user_id,created_at').eq('conversation_id',dmId).order('created_at',{ascending:false}).limit(100);if(r.error){toast('Could not load conversation: '+r.error.message);return}messages=(r.data||[]).reverse();paintDM();dmSub=db.channel('dm-'+dmId).on('postgres_changes',{event:'INSERT',schema:'public',table:'gc_dm_messages',filter:'conversation_id=eq.'+dmId},p=>{if(!messages.some(m=>m.id===p.new.id)){messages.push(p.new);if(messages.length>100)messages.shift();paintDM()}}).subscribe();$('#channel-name').textContent=dmPeer?.display_name||'Direct message';$('#topic').textContent='Private conversation';$('#compose').hidden=false;$('#members').innerHTML='';$('#send textarea').placeholder='Message '+(dmPeer?.display_name||'friend')}
+async function loadDM(){if(dmSub)db.removeChannel(dmSub);let r=await db.from('gc_dm_messages').select('id,content,user_id,created_at').eq('conversation_id',dmId).order('created_at',{ascending:false}).limit(100);if(r.error){toast('Could not load conversation: '+r.error.message);return}messages=(r.data||[]).reverse();paintDM();dmSub=db.channel('dm-'+dmId).on('postgres_changes',{event:'*',schema:'public',table:'gc_dm_messages',filter:'conversation_id=eq.'+dmId},()=>refreshDMMessages()).subscribe();$('#channel-name').textContent=dmPeer?.display_name||'Direct message';$('#topic').textContent='Private conversation';$('#compose').hidden=false;$('#members').innerHTML='';$('#send textarea').placeholder='Message '+(dmPeer?.display_name||'friend')}
 function paintDM(){let box=$('#messages');box.innerHTML=messages.map(m=>'<article class="msg">'+avatar(m.user_id===user.id?profile:dmPeer)+'<div class="msg-body"><div class="msg-head"><b>'+esc(m.user_id===user.id?'You':dmPeer?.display_name||dmPeer?.username)+'</b><small>'+new Date(m.created_at).toLocaleString()+'</small>'+(m.user_id===user.id?'<button class="link" data-dmdel="'+m.id+'">Delete</button>':'')+'</div><div class="msg-text">'+esc(m.content)+'</div></div></article>').join('')||'<div class="empty">This is the beginning of your conversation.</div>';box.querySelectorAll('[data-dmdel]').forEach(b=>b.onclick=async()=>{let r=await db.from('gc_dm_messages').delete().eq('id',b.dataset.dmdel);if(r.error)toast(r.error.message);else{messages=messages.filter(m=>m.id!==b.dataset.dmdel);paintDM()}});box.scrollTop=box.scrollHeight}
 async function sendDM(e){e.preventDefault();const form=e.currentTarget,input=form.elements.content,button=form.querySelector('button[type=submit],button:not([type])'),content=input.value.trim();if(!content)return;if(!dmId){toast('This conversation is not ready. Reopen the friend conversation and try again.');return}const targetConversationId=dmId;if(button)button.disabled=true;try{const {error}=await db.from('gc_dm_messages').insert({conversation_id:targetConversationId,user_id:user.id,content});if(error){console.error('Direct message send failed:',error);toast('Direct message not sent: '+error.message);return}input.value='';input.focus();if(dmId===targetConversationId)await loadDM()}catch(err){console.error('Direct message send failed:',err);toast('Direct message not sent: '+(err?.message||'Connection error'))}finally{if(button)button.disabled=false}}
 function profileModal(){modal('Edit profile','<form id="edit"><div class="field"><label>Display name</label><input name="display_name" maxlength="48" required value="'+esc(profile.display_name)+'"></div><div class="field"><label>About me</label><textarea name="about" maxlength="190">'+esc(profile.about||'')+'</textarea></div><div class="field"><label>Avatar URL</label><input name="avatar_url" type="url" value="'+esc(profile.avatar_url||'')+'"></div><div class="field"><label>Status</label><select name="status"><option value="online">Online</option><option value="idle">Idle</option><option value="dnd">Do not disturb</option><option value="invisible">Invisible</option></select></div><button class="btn wide">Save</button><p id="pe" class="error"></p></form><button type="button" class="btn secondary wide" id="profile-logout" style="margin-top:12px">Log out</button>',b=>{b.querySelector('[name=status]').value=profile.status||'online';b.querySelector('#profile-logout').onclick=async()=>{const button=b.querySelector('#profile-logout');button.disabled=true;button.textContent='Logging out…';const {error}=await db.auth.signOut();if(error){b.querySelector('#pe').textContent=error.message;button.disabled=false;button.textContent='Log out';return}b.remove();user=null;profile=null;auth()};b.querySelector('form').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.currentTarget),r=await db.from('gc_profiles').update({display_name:f.get('display_name'),about:f.get('about'),avatar_url:f.get('avatar_url')||null,status:f.get('status'),updated_at:new Date().toISOString()}).eq('id',user.id).select().single();if(r.error){b.querySelector('#pe').textContent=r.error.message;return}profile=r.data;b.remove();draw();render();toast('Profile updated')}})}
