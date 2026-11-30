@@ -84,7 +84,7 @@ function auth(){
   const email=form.elements.email.value.trim(),password=form.elements.password.value,username=String(form.elements.username?.value||'').trim();
   error.textContent='';
   if(!email){error.textContent='Enter your email address.';form.elements.email.focus();return}
-  if(!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)){error.textContent='Enter a valid email address.';form.elements.email.focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Enter a valid email address.';form.elements.email.focus();return}
   if(!password){error.textContent='Enter your password.';form.elements.password.focus();return}
   if(signup&&password.length<6){error.textContent='Your password must be at least 6 characters.';form.elements.password.focus();return}
   if(signup&&username.length<2){error.textContent='Choose a username with at least 2 characters.';form.elements.username.focus();return}
