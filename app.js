@@ -1,11 +1,42 @@
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.0';
 const db=createClient('https://hwfopqsbuibepcafvfvq.supabase.co','sb_publishable_CIqyaJdNMXGd3Gr6r1wOIA_ONTvQdj1');
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), ini=s=>(s||'G').slice(0,2).toUpperCase();
-let user,profile,servers=[],server,channels=[],channel,messages=[],members=[],friends=[],friendRows=[],sub,dmSub,dmId,dmPeer,mode='servers',callState=null;
+let user,profile,servers=[],server,channels=[],channel,messages=[],members=[],friends=[],friendRows=[],sub,dmSub,dmId,dmPeer,mode='servers',callState=null,booting=false;
 function toast(s){let e=document.createElement('div');e.className='toast';e.textContent=s;document.body.append(e);setTimeout(()=>e.remove(),3200)}
 function avatar(p){return '<div class="avatar">'+(p?.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc(ini(p?.display_name||p?.username)))+'</div>'}
 function auth(){ $('#app').innerHTML='<div class="auth"><section class="card"><div class="brand"><span class="logo">G</span>GlobeChat</div><h1 id="heading">Welcome back</h1><p class="muted">Your people are one message away.</p><form id="auth"><div id="username-field" hidden class="field"><label>Username</label><input name="username" minlength="2" maxlength="24"></div><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Password</label><input name="password" type="password" minlength="6" required></div><p id="err" class="error"></p><button class="btn wide">Sign in</button></form><p class="muted" style="text-align:center"><span id="switch">New here?</span> <button class="link" id="toggle">Create account</button></p></section></div>';let signup=false;$('#toggle').onclick=()=>{signup=!signup;$('#username-field').hidden=!signup;$('#heading').textContent=signup?'Create your account':'Welcome back';$('#switch').textContent=signup?'Already registered?':'New here?';$('#toggle').textContent=signup?'Sign in':'Create account';$('#auth button[type=submit]').textContent=signup?'Create account':'Sign in'};$('#auth').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.currentTarget),r=signup?await db.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{username:f.get('username'),display_name:f.get('username')}}}):await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(r.error){$('#err').textContent=r.error.message;return}if(signup&&!r.data.session){toast('Confirm your email, then sign in.');return}await boot()}}
-async function boot(){let {data:{session}}=await db.auth.getSession();if(!session){auth();return}user=session.user;let r=await db.from('gc_profiles').select('*').eq('id',user.id).maybeSingle();profile=r.data;if(!profile){toast('Your profile is still being created. Refresh in a moment.');return}await Promise.all([loadServers(),loadFriends()]);draw();if(servers.length)await chooseServer(servers[0].id)}
+async function boot(){
+ if(booting)return;booting=true;
+ const appRoot=$('#app');
+ try{
+  if(appRoot)appRoot.innerHTML='<div class="startup"><div class="startup-mark">G</div><h2>Starting GlobeChat…</h2><p class="muted">Connecting to your account and loading your profile.</p></div>';
+  const {data,error:sessionError}=await db.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!data.session){auth();return}
+  user=data.session.user;
+  let r=await db.from('gc_profiles').select('*').eq('id',user.id).maybeSingle();
+  if(r.error)throw new Error('Could not load your GlobeChat profile: '+r.error.message);
+  profile=r.data;
+  if(!profile){
+   const repair=await db.rpc('gc_ensure_profile');
+   if(repair.error)throw new Error('Your account profile could not be initialized: '+repair.error.message);
+   r=await db.from('gc_profiles').select('*').eq('id',user.id).maybeSingle();
+   if(r.error)throw new Error('Profile recovery succeeded but profile loading failed: '+r.error.message);
+   profile=r.data;
+  }
+  if(!profile)throw new Error('Your account has no GlobeChat profile yet. Try signing out and back in.');
+  await Promise.all([loadServers(),loadFriends()]);
+  draw();
+  if(servers.length)await chooseServer(servers[0].id);
+ }catch(err){
+  console.error('GlobeChat startup failed:',err);
+  const message=err?.message||String(err);
+  const root=$('#app');
+  if(root)root.innerHTML='<div class="startup"><div class="startup-mark">G</div><h2>GlobeChat could not finish loading</h2><p class="muted">The app reached an error while connecting. Your account and messages have not been deleted.</p><div class="startup-error">'+esc(message)+'</div><div class="startup-actions"><button class="btn" id="startup-retry">Try again</button><button class="btn secondary" id="startup-signout">Sign out</button></div><p class="muted">If this keeps happening, copy the error above when asking for help.</p></div>';
+  $('#startup-retry')?.addEventListener('click',()=>boot());
+  $('#startup-signout')?.addEventListener('click',async()=>{await db.auth.signOut();user=null;profile=null;auth()});
+ }finally{booting=false}
+}
 async function loadServers(){let r=await db.from('gc_server_members').select('server_id,gc_servers(*)').eq('user_id',user.id);if(r.error){toast(r.error.message);return}servers=(r.data||[]).map(x=>x.gc_servers).filter(Boolean)}
 async function loadFriends(){let r=await db.from('gc_friendships').select('id,requester_id,addressee_id,status,requester:gc_profiles!gc_friendships_requester_id_fkey(id,username,display_name,avatar_url,status),addressee:gc_profiles!gc_friendships_addressee_id_fkey(id,username,display_name,avatar_url,status)').or('requester_id.eq.'+user.id+',addressee_id.eq.'+user.id);if(r.error){console.warn(r.error);friendRows=[];friends=[];return}friendRows=r.data||[];friends=friendRows.filter(f=>f.status==='accepted').map(f=>f.requester_id===user.id?f.addressee:f.requester).filter(Boolean)}
 function draw(){ $('#app').innerHTML='<div class="shell"><nav class="rail"><button id="home" title="Home">G</button><div id="server-icons"></div><button id="add" title="Create or join server">＋</button><button id="friends-nav" title="Friends">♙</button></nav><aside class="side"><header id="server-name">Direct Messages</header><div class="side-body" id="channels"></div><div class="me">'+avatar(profile)+'<div style="flex:1;min-width:0"><b>'+esc(profile.display_name)+'</b><div class="muted">@'+esc(profile.username)+'</div></div><button class="link" id="profile">⚙</button><button class="link" id="logout">⇥</button></div></aside><main class="main"><header class="top"><button class="link" id="mobile-menu">☰</button><b id="channel-name">GlobeChat</b><small id="topic">Select a server or start a conversation</small><div style="margin-left:auto;display:flex;gap:8px"><button class="link" id="invite-friend">Add friend</button><button class="link" id="server-settings">⚙</button></div></header><section class="messages" id="messages"><div class="empty"><h2>Welcome to GlobeChat</h2>Create a server or start a conversation with a friend.</div></section><div class="composer" id="compose" hidden><form id="send"><button type="button" class="link" id="attach" title="Attach file">＋</button><input type="file" id="file" hidden accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,text/plain"><textarea name="content" rows="1" maxlength="4000" placeholder="Message…" required></textarea><button class="btn">➤</button></form></div></main><aside class="right"><div class="section">SERVER MEMBERS</div><div id="members" class="muted">Select a server</div></aside></div>';
