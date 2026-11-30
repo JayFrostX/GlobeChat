@@ -173,3 +173,5 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  #invite-friend{display:none}
  .messages{padding-left:10px;padding-right:10px}
 }
+
+.voice-device-label{display:block;margin:0 0 7px;color:#c6d3e7;font-size:13px;font-weight:600}.voice-device{display:block;width:100%;margin:0 0 18px;padding:11px 12px;border:1px solid #ffffff24;border-radius:10px;background:#111a29;color:#eef4ff;font:inherit}.voice-device:focus{outline:2px solid #7898ff;outline-offset:2px}
