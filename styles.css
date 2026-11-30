@@ -597,3 +597,13 @@ body{font-size:calc(14px * var(--gc-font-scale,1))}
 .gc-server-settings-full .gc-check{display:flex;align-items:center;gap:9px;padding:8px 2px;color:var(--text);font-size:13px}
 .gc-server-settings-full .gc-check input{width:16px;height:16px;accent-color:var(--blue,#648cff)}
 @media(max-width:760px){.gc-server-settings-full .gc-server-tabs{display:flex;overflow-x:auto}.gc-server-settings-full .gc-server-tabs button{flex:0 0 auto}.gc-art-actions{grid-template-columns:1fr}.gc-custom-role{flex-wrap:wrap}.gc-custom-role .btn{padding:7px 9px}}
+
+/* Give server configuration room to breathe without sacrificing mobile usability */
+.modal-bg:has(.gc-server-settings-full) .modal{width:min(920px,100%);padding:22px}
+.modal-bg:has(#gc-role-form) .modal{width:min(560px,100%)}
+.gc-server-settings-full .gc-server-tabs{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.gc-server-settings-full .gc-server-tabs button{min-width:0;white-space:normal;line-height:1.2}
+.gc-server-settings-full .gc-settings-card .btn.wide{margin-top:10px}
+.gc-server-settings-full .field input:disabled,.gc-server-settings-full .field select:disabled{opacity:.58;cursor:not-allowed}
+.gc-server-settings-full .gc-art-actions button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:760px){.modal-bg:has(.gc-server-settings-full) .modal{padding:14px}.gc-server-settings-full .gc-server-tabs{display:flex}.gc-server-settings-full .gc-server-tabs button{flex:0 0 auto}}
