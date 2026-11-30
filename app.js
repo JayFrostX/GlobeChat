@@ -3,14 +3,14 @@ async function loadSupabaseClient(){
  let firstTimer;
  try{
   const mod=await Promise.race([
-   import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm'),
+   import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm'),
    new Promise((_,reject)=>{firstTimer=setTimeout(()=>reject(new Error('Primary Supabase CDN timed out')),7000)})
   ]);
   clearTimeout(firstTimer);return mod;
  }catch(primaryError){
   clearTimeout(firstTimer);
   console.warn('Primary Supabase CDN unavailable; trying fallback:',primaryError);
-  return await import('https://esm.sh/@supabase/supabase-js@2.57.0');
+  return await import('https://esm.sh/@supabase/supabase-js@2.119.2');
  }
 }
 let createClient;
