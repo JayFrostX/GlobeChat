@@ -61,7 +61,7 @@ function settingsModal(){
 function toast(s){let e=document.createElement('div');e.className='toast';e.textContent=s;document.body.append(e);setTimeout(()=>e.remove(),3200)}
 function avatar(p){return '<div class="avatar">'+(p?.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc(ini(p?.display_name||p?.username)))+'</div>'}
 function auth(){
- $('#app').innerHTML='<div class="auth"><section class="card"><div class="brand"><span class="logo">G</span>GlobeChat</div><h1 id="heading">Welcome back</h1><p class="muted">Your people are one message away.</p><form id="auth"><div id="username-field" hidden class="field"><label>Username</label><input name="username" minlength="2" maxlength="24" required></div><div class="field"><label>Email</label><input name="email" type="email" autocomplete="email" required></div><div class="field"><label>Password</label><input name="password" type="password" minlength="6" autocomplete="current-password" required></div><p id="err" class="error"></p><button class="btn wide" type="submit">Sign in</button></form><p class="muted" style="text-align:center"><span id="switch">New here?</span> <button class="link" id="toggle" type="button">Create account</button></p><div style="border-top:1px solid var(--border,#30394b);margin-top:18px;padding-top:16px;text-align:center"><button class="link" id="show-resend" type="button">Resend verification email</button><form id="resend-form" hidden style="text-align:left;margin-top:12px"><p class="muted">Enter the email address you used to register and we’ll send a fresh confirmation link.</p><div class="field"><label>Email address</label><input id="resend-email" name="email" type="email" autocomplete="email" required></div><button class="btn secondary wide" type="submit">Send a new verification email</button><p id="resend-status" class="muted" aria-live="polite"></p></form></div></section></div>';
+ $('#app').innerHTML='<div class="auth"><section class="card"><div class="brand"><span class="logo">G</span>GlobeChat</div><h1 id="heading">Welcome back</h1><p class="muted">Your people are one message away.</p><form id="auth" novalidate><div id="username-field" hidden class="field"><label>Username</label><input name="username" minlength="2" maxlength="24"></div><div class="field"><label>Email</label><input name="email" type="email" autocomplete="email" required></div><div class="field"><label>Password</label><input name="password" type="password" minlength="6" autocomplete="current-password" required></div><p id="err" class="error" role="alert" aria-live="assertive"></p><button class="btn wide" id="auth-submit" type="button">Sign in</button></form><p class="muted" style="text-align:center"><span id="switch">New here?</span> <button class="link" id="toggle" type="button">Create account</button></p><div style="border-top:1px solid var(--border,#30394b);margin-top:18px;padding-top:16px;text-align:center"><button class="link" id="show-resend" type="button">Resend verification email</button><form id="resend-form" hidden style="text-align:left;margin-top:12px"><p class="muted">Enter the email address you used to register and we’ll send a fresh confirmation link.</p><div class="field"><label>Email address</label><input id="resend-email" name="email" type="email" autocomplete="email" required></div><button class="btn secondary wide" type="submit">Send a new verification email</button><p id="resend-status" class="muted" aria-live="polite"></p></form></div></section></div>';
  let signup=false;
  const showResend=(email='')=>{$('#resend-form').hidden=false;if(email)$('#resend-email').value=email;$('#resend-email').focus()};
  $('#toggle').onclick=()=>{signup=!signup;$('#username-field').hidden=!signup;$('#heading').textContent=signup?'Create your account':'Welcome back';$('#switch').textContent=signup?'Already registered?':'New here?';$('#toggle').textContent=signup?'Sign in':'Create account';$('#auth button[type=submit]').textContent=signup?'Create account':'Sign in';$('#auth [name=password]').autocomplete=signup?'new-password':'current-password';$('#err').textContent=''};
@@ -78,30 +78,38 @@ function auth(){
   }catch(error){status.textContent=error?.message||'Could not send the email. Please wait a moment and try again.';status.className='error'}
   finally{button.disabled=false;button.textContent='Send a new verification email'}
  };
- $('#auth').onsubmit=async e=>{
-  e.preventDefault();
-  const form=e.currentTarget,button=form.querySelector('button[type="submit"]'),email=String(new FormData(form).get('email')||'').trim();
-  if(button.disabled)return;
-  const password=form.elements.password.value,username=String(form.elements.username?.value||'').trim();
-  button.disabled=true;button.textContent=signup?'Creating account…':'Signing in…';$('#err').textContent='';
+ const submitAuth=async()=>{
+  const form=$('#auth'),button=$('#auth-submit'),error=$('#err');
+  if(!form||!button||button.disabled)return;
+  const email=form.elements.email.value.trim(),password=form.elements.password.value,username=String(form.elements.username?.value||'').trim();
+  error.textContent='';
+  if(!email){error.textContent='Enter your email address.';form.elements.email.focus();return}
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){error.textContent='Enter a valid email address.';form.elements.email.focus();return}
+  if(!password){error.textContent='Enter your password.';form.elements.password.focus();return}
+  if(signup&&password.length<6){error.textContent='Your password must be at least 6 characters.';form.elements.password.focus();return}
+  if(signup&&username.length<2){error.textContent='Choose a username with at least 2 characters.';form.elements.username.focus();return}
+  button.disabled=true;button.textContent=signup?'Creating account…':'Signing in…';
   try{
    const result=signup
     ?await db.auth.signUp({email,password,options:{data:{username,display_name:username},emailRedirectTo:new URL('auth/confirm/',window.location.href).toString()}})
     :await db.auth.signInWithPassword({email,password});
    if(result.error){
-    $('#err').textContent=result.error.message||'Authentication failed. Please try again.';
+    error.textContent=result.error.message||'Authentication failed. Please try again.';
     if(/email not confirmed|email_not_confirmed/i.test(result.error.message||''))showResend(email);
     return;
    }
-   if(signup&&!result.data.session){$('#err').textContent='';showResend(email);$('#resend-status').textContent='Your account was created. Check your inbox, or send yourself a fresh verification email below.';return}
+   if(signup&&!result.data.session){error.textContent='';showResend(email);$('#resend-status').textContent='Your account was created. Check your inbox, or send yourself a fresh verification email below.';return}
    await boot();
-  }catch(error){
-   console.error('GlobeChat sign-in failed:',error);
-   $('#err').textContent=error?.message||'Could not reach the sign-in service. Check your connection and try again.';
+  }catch(err){
+   console.error('GlobeChat sign-in failed:',err);
+   error.textContent=err?.message||'Could not reach the sign-in service. Check your connection and try again.';
   }finally{
    if(button.isConnected){button.disabled=false;button.textContent=signup?'Create account':'Sign in'}
   }
  };
+ $('#auth-submit').addEventListener('click',submitAuth);
+ $('#auth').addEventListener('submit',e=>{e.preventDefault();submitAuth()});
+ $('#auth').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();submitAuth()}});
 }
 function startupPhase(message){
  const p=$('#startup-progress');if(p)p.textContent=message;
