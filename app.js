@@ -307,7 +307,7 @@ async function refreshDMMessages(){
 
 let mentionMenuIndex=0,mentionMenuItems=[];
 function closeMentionMenu(){const menu=$('#gc-mention-menu');if(menu)menu.remove();mentionMenuItems=[];mentionMenuIndex=0}
-function mentionQuery(input){const caret=input.selectionStart??input.value.length;const before=input.value.slice(0,caret);const match=before.match(/(^|\\s)@([a-zA-Z0-9_ .-]*)$/);return match?{start:caret-match[2].length-1,query:match[2].trim().toLowerCase()}:null}
+function mentionQuery(input){const caret=input.selectionStart??input.value.length;const before=input.value.slice(0,caret);const match=before.match(/(^|\s)@([a-zA-Z0-9_ .-]*)$/);return match?{start:caret-match[2].length-1,query:match[2].trim().toLowerCase()}:null}
 function updateMentionMenu(){
  const input=$('#send textarea');if(!input||dmId||!server||!channel){closeMentionMenu();return}
  const query=mentionQuery(input);if(!query){closeMentionMenu();return}
