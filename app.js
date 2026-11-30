@@ -311,7 +311,7 @@ function mentionQuery(input){const caret=input.selectionStart??input.value.lengt
 function updateMentionMenu(){
  const input=$('#send textarea');if(!input||dmId||!server||!channel){closeMentionMenu();return}
  const query=mentionQuery(input);if(!query){closeMentionMenu();return}
- const q=query.query;
+ const q=query.query;mentionMenuIndex=0;
  const people=members.filter(m=>m.id!==user.id&&[m.username,m.display_name].some(v=>String(v||'').toLowerCase().includes(q))).slice(0,7).map(m=>({kind:'user',id:m.id,label:m.display_name||m.username,username:m.username,insert:'@'+m.username+' '}));
  const special=[{kind:'special',label:'everyone',subtext:'Notify everyone in this server',insert:'@everyone '},{kind:'special',label:'here',subtext:'Notify everyone in this server',insert:'@here '}].filter(x=>x.label.includes(q));
  const roles=serverRoles.filter(r=>r.mentionable&&String(r.name||'').toLowerCase().includes(q)).slice(0,5).map(r=>({kind:'role',id:r.id,label:r.name,subtext:'Server role',insert:'@'+r.name+' '}));
