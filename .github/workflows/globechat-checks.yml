@@ -40,3 +40,5 @@ jobs:
           grep -q "reactionSub" app.js
           grep -q "gc_friendships" supabase/migrations/20261130019000_globechat_friendship_realtime.sql
           grep -q "gc_friendships_requester_profile_fkey" supabase/migrations/20261130018000_globechat_friend_profile_relationships.sql
+          grep -q "gc_is_server_admin" supabase/migrations/20261130020000_globechat_social_security_hardening.sql
+          grep -q "private.gc_start_dm" supabase/migrations/20261130021000_globechat_secure_dm_creation.sql
