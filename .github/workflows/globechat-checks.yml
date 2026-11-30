@@ -42,3 +42,8 @@ jobs:
           grep -q "gc_friendships_requester_profile_fkey" supabase/migrations/20261130018000_globechat_friend_profile_relationships.sql
           grep -q "gc_is_server_admin" supabase/migrations/20261130020000_globechat_social_security_hardening.sql
           grep -q "private.gc_start_dm" supabase/migrations/20261130021000_globechat_secure_dm_creation.sql
+          grep -q "function startAppRealtime" app.js
+          grep -q "gc-online-presence" app.js
+          grep -q "gc_dm_members" app.js
+          grep -q "gc_channels" supabase/migrations/20261130022000_globechat_full_app_realtime.sql
+          grep -q "gc_server_members" supabase/migrations/20261130022000_globechat_full_app_realtime.sql
