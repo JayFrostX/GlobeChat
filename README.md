@@ -7,7 +7,7 @@ A Discord-style community chat app with a dark interface, blue accents, and Supa
 - Create/join/leave servers using invite codes
 - Text, announcement, and voice channel records
 - Realtime server messages, message editing/deletion, pins, emoji reactions
-- File uploads (10 MB limit; PNG, JPEG, GIF, WebP, PDF, TXT)
+- Private file uploads (10 MB limit; PNG, JPEG, GIF, WebP, PDF, TXT), downloadable only by members of the server
 - Friend requests, acceptance, and private one-to-one DMs
 - Server members, channel creation, and owner/admin/moderator/member role support
 - RLS-protected database tables and per-user attachment upload paths
