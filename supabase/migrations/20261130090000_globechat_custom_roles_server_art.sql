@@ -107,3 +107,18 @@ begin
 end; $$;
 revoke all on function public.gc_create_channel(uuid,text,text) from public,anon;
 grant execute on function public.gc_create_channel(uuid,text,text) to authenticated;
+
+create or replace function public.gc_set_member_role(p_server_id uuid,p_user_id uuid,p_role text)
+returns void language plpgsql security invoker set search_path=public,pg_temp as $$
+declare actor_role text; target_role text;
+begin
+ select role into actor_role from public.gc_server_members where server_id=p_server_id and user_id=auth.uid();
+ select role into target_role from public.gc_server_members where server_id=p_server_id and user_id=p_user_id;
+ if actor_role not in ('owner','admin') then raise exception 'Only server owners and admins can manage roles'; end if;
+ if target_role='owner' then raise exception 'The owner role cannot be changed'; end if;
+ if p_role not in ('admin','moderator','member') then raise exception 'Invalid role'; end if;
+ if actor_role='admin' and (target_role='admin' or p_role='admin') then raise exception 'Admins cannot promote another admin'; end if;
+ update public.gc_server_members set role=p_role,role_id=null where server_id=p_server_id and user_id=p_user_id;
+end; $$;
+revoke all on function public.gc_set_member_role(uuid,uuid,text) from public,anon;
+grant execute on function public.gc_set_member_role(uuid,uuid,text) to authenticated;
