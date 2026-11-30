@@ -93,3 +93,17 @@ begin
 end; $$;
 revoke all on function public.gc_server_ban_member(uuid,uuid,text) from public,anon;
 grant execute on function public.gc_server_ban_member(uuid,uuid,text) to authenticated;
+
+create or replace function public.gc_create_channel(p_server_id uuid,p_name text,p_type text default 'text')
+returns uuid language plpgsql security invoker set search_path=public,pg_temp as $$
+declare cid uuid;
+begin
+ if not private.gc_has_server_permission(p_server_id,'manage_channels') then raise exception 'Missing manage-channels permission'; end if;
+ if p_type not in ('text','voice','announcement') then raise exception 'Invalid channel type'; end if;
+ insert into public.gc_channels(server_id,name,channel_type,position)
+ values(p_server_id,lower(regexp_replace(trim(p_name),'[^a-zA-Z0-9-]','-','g')),p_type,coalesce((select max(position)+1 from public.gc_channels where server_id=p_server_id),0))
+ returning id into cid;
+ return cid;
+end; $$;
+revoke all on function public.gc_create_channel(uuid,text,text) from public,anon;
+grant execute on function public.gc_create_channel(uuid,text,text) to authenticated;
