@@ -4,7 +4,37 @@ const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=
 let user,profile,servers=[],server,channels=[],channel,messages=[],members=[],friends=[],friendRows=[],sub,dmSub,dmId,dmPeer,mode='servers',callState=null,booting=false;
 function toast(s){let e=document.createElement('div');e.className='toast';e.textContent=s;document.body.append(e);setTimeout(()=>e.remove(),3200)}
 function avatar(p){return '<div class="avatar">'+(p?.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc(ini(p?.display_name||p?.username)))+'</div>'}
-function auth(){ $('#app').innerHTML='<div class="auth"><section class="card"><div class="brand"><span class="logo">G</span>GlobeChat</div><h1 id="heading">Welcome back</h1><p class="muted">Your people are one message away.</p><form id="auth"><div id="username-field" hidden class="field"><label>Username</label><input name="username" minlength="2" maxlength="24" required></div><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Password</label><input name="password" type="password" minlength="6" required></div><p id="err" class="error"></p><button class="btn wide">Sign in</button></form><p class="muted" style="text-align:center"><span id="switch">New here?</span> <button class="link" id="toggle">Create account</button></p></section></div>';let signup=false;$('#toggle').onclick=()=>{signup=!signup;$('#username-field').hidden=!signup;$('#heading').textContent=signup?'Create your account':'Welcome back';$('#switch').textContent=signup?'Already registered?':'New here?';$('#toggle').textContent=signup?'Sign in':'Create account';$('#auth button[type=submit]').textContent=signup?'Create account':'Sign in'};$('#auth').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.currentTarget),r=signup?await db.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{username:f.get('username').trim(),display_name:f.get('username').trim()},emailRedirectTo:new URL('auth/confirm/',window.location.href).toString()}}):await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(r.error){$('#err').textContent=r.error.message;return}if(signup&&!r.data.session){toast('Confirm your email, then sign in.');return}await boot()}}
+function auth(){
+ $('#app').innerHTML='<div class="auth"><section class="card"><div class="brand"><span class="logo">G</span>GlobeChat</div><h1 id="heading">Welcome back</h1><p class="muted">Your people are one message away.</p><form id="auth"><div id="username-field" hidden class="field"><label>Username</label><input name="username" minlength="2" maxlength="24" required></div><div class="field"><label>Email</label><input name="email" type="email" autocomplete="email" required></div><div class="field"><label>Password</label><input name="password" type="password" minlength="6" autocomplete="current-password" required></div><p id="err" class="error"></p><button class="btn wide" type="submit">Sign in</button></form><p class="muted" style="text-align:center"><span id="switch">New here?</span> <button class="link" id="toggle" type="button">Create account</button></p><div style="border-top:1px solid var(--border,#30394b);margin-top:18px;padding-top:16px;text-align:center"><button class="link" id="show-resend" type="button">Resend verification email</button><form id="resend-form" hidden style="text-align:left;margin-top:12px"><p class="muted">Enter the email address you used to register and we’ll send a fresh confirmation link.</p><div class="field"><label>Email address</label><input id="resend-email" name="email" type="email" autocomplete="email" required></div><button class="btn secondary wide" type="submit">Send a new verification email</button><p id="resend-status" class="muted" aria-live="polite"></p></form></div></section></div>';
+ let signup=false;
+ const showResend=(email='')=>{$('#resend-form').hidden=false;if(email)$('#resend-email').value=email;$('#resend-email').focus()};
+ $('#toggle').onclick=()=>{signup=!signup;$('#username-field').hidden=!signup;$('#heading').textContent=signup?'Create your account':'Welcome back';$('#switch').textContent=signup?'Already registered?':'New here?';$('#toggle').textContent=signup?'Sign in':'Create account';$('#auth button[type=submit]').textContent=signup?'Create account':'Sign in';$('#auth [name=password]').autocomplete=signup?'new-password':'current-password';$('#err').textContent=''};
+ $('#show-resend').onclick=()=>showResend($('#auth [name=email]').value.trim());
+ $('#resend-form').onsubmit=async e=>{
+  e.preventDefault();
+  const email=$('#resend-email').value.trim(),button=e.currentTarget.querySelector('button[type=submit]'),status=$('#resend-status');
+  if(!email)return;
+  button.disabled=true;button.textContent='Sending…';status.textContent='';
+  try{
+   const {error}=await db.auth.resend({type:'signup',email,options:{emailRedirectTo:new URL('auth/confirm/',window.location.href).toString()}});
+   if(error)throw error;
+   status.textContent='If this address has a pending signup, a new verification email is on its way. Check your inbox and spam folder.';
+  }catch(error){status.textContent=error?.message||'Could not send the email. Please wait a moment and try again.';status.className='error'}
+  finally{button.disabled=false;button.textContent='Send a new verification email'}
+ };
+ $('#auth').onsubmit=async e=>{
+  e.preventDefault();
+  const f=new FormData(e.currentTarget),email=String(f.get('email')||'').trim();
+  const r=signup?await db.auth.signUp({email,password:f.get('password'),options:{data:{username:String(f.get('username')||'').trim(),display_name:String(f.get('username')||'').trim()},emailRedirectTo:new URL('auth/confirm/',window.location.href).toString()}}):await db.auth.signInWithPassword({email,password:f.get('password')});
+  if(r.error){
+   $('#err').textContent=r.error.message;
+   if(/email not confirmed|email_not_confirmed/i.test(r.error.message||''))showResend(email);
+   return;
+  }
+  if(signup&&!r.data.session){$('#err').textContent='';showResend(email);$('#resend-status').textContent='Your account was created. Check your inbox, or send yourself a fresh verification email below.';return}
+  await boot();
+ };
+}
 async function boot(){
  if(booting)return;booting=true;
  const appRoot=$('#app');
