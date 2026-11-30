@@ -451,3 +451,24 @@ body{background:var(--bg);font-size:14px}
  .gc-profile-modal-bg .gc-profile-tag{font-size:8px;padding:4px 5px}
  .gc-profile-modal-bg .gc-color-row span{flex-basis:100%}
 }
+
+
+/* Profile editor: keep its title and save actions in normal document flow */
+.gc-profile-modal-bg>.modal>div:first-child{
+ position:relative;
+ top:auto;
+ z-index:auto;
+ background:transparent;
+ padding:0 0 14px;
+ margin:0 0 16px;
+ border-bottom:1px solid #ffffff12;
+}
+.gc-profile-modal-bg .gc-editor-actions{
+ position:static;
+ bottom:auto;
+ z-index:auto;
+ background:transparent;
+ padding:4px 0!important;
+ margin:0;
+}
+.gc-profile-modal-bg .gc-preview-sticky{position:static}
