@@ -36,7 +36,34 @@ function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(app
 async function loadNotifPrefs(){const r=await db.from('gc_notification_preferences').select('preferences').eq('user_id',user.id).maybeSingle();if(r.error){console.warn('Notification preferences unavailable:',r.error.message);return}notifPrefs={...defaultNotifPrefs,...(r.data?.preferences||{})};const o=await db.from('gc_notification_overrides').select('*').eq('user_id',user.id);if(!o.error)notifOverrides=new Map((o.data||[]).map(x=>[x.scope_type+':'+x.scope_id,x]))}
 async function saveNotifPrefs(){notifPrefs={...notifPrefs};const r=await db.from('gc_notification_preferences').upsert({user_id:user.id,preferences:notifPrefs,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(r.error)toast('Could not save notification settings: '+r.error.message)}
 function notifAllowed(n){const now=Date.now();if(notifPrefs.dndUntil&&new Date(notifPrefs.dndUntil).getTime()>now)return false;if(n.kind==='dm')return notifPrefs.dmNotifications!==false;if(n.kind==='friend')return notifPrefs.friendNotifications!==false;const override=(n.channel_id&&notifOverrides.get('channel:'+n.channel_id))||(n.server_id&&notifOverrides.get('server:'+n.server_id));if(override){if(override.muted_until&&new Date(override.muted_until).getTime()>now)return false;if(override.level==='nothing')return false;if(override.level==='mentions'&&n.kind!=='mention')return false}if(n.kind==='mention')return notifPrefs.mentionNotifications!==false;const mode=notifPrefs.messageMode||'all';if(mode==='nothing')return false;if(mode==='mentions')return false;return true}
-function installNotificationAudioUnlock(){if(window.__gcNotificationAudioUnlockInstalled)return;window.__gcNotificationAudioUnlockInstalled=true;const unlock=()=>{try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!notificationAudioContext)notificationAudioContext=new AC();if(notificationAudioContext.state==='suspended')notificationAudioContext.resume().then(()=>{if(notificationSoundPending){const force=notificationSoundPendingForce;notificationSoundPending=false;notificationSoundPendingForce=false;playNotificationSound(force)}}).catch(e=>console.warn('Could not unlock notification audio:',e))}else if(notificationSoundPending){const force=notificationSoundPendingForce;notificationSoundPending=false;notificationSoundPendingForce=false;playNotificationSound(force)}}catch(e){console.warn('Notification audio setup failed:',e)}};document.addEventListener('pointerdown',unlock,true);document.addEventListener('keydown',unlock,true);document.addEventListener('touchstart',unlock,true)}
+function installNotificationAudioUnlock(){
+ if(window.__gcNotificationAudioUnlockInstalled)return;
+ window.__gcNotificationAudioUnlockInstalled=true;
+ const unlock=()=>{
+  try{
+   const AC=window.AudioContext||window.webkitAudioContext;
+   if(!AC)return;
+   if(!notificationAudioContext)notificationAudioContext=new AC();
+   const ctx=notificationAudioContext;
+   if(ctx.state==='suspended'){
+    ctx.resume().then(()=>{
+     if(notificationSoundPending){
+      const force=notificationSoundPendingForce;
+      notificationSoundPending=false;notificationSoundPendingForce=false;
+      playNotificationSound(force);
+     }
+    }).catch(e=>console.warn('Could not unlock notification audio:',e));
+   }else if(notificationSoundPending){
+    const force=notificationSoundPendingForce;
+    notificationSoundPending=false;notificationSoundPendingForce=false;
+    playNotificationSound(force);
+   }
+  }catch(e){console.warn('Notification audio setup failed:',e)}
+ };
+ document.addEventListener('pointerdown',unlock,true);
+ document.addEventListener('keydown',unlock,true);
+ document.addEventListener('touchstart',unlock,true);
+}
 function playNotificationSound(force=false){if(!force&&(!notifPrefs.sound||!notifPrefs.soundVolume))return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!notificationAudioContext)notificationAudioContext=new AC();if(notificationAudioContext.state!=='running'){notificationSoundPending=true;notificationSoundPendingForce=notificationSoundPendingForce||force;notificationAudioContext.resume().then(()=>{if(notificationSoundPending&&notificationAudioContext.state==='running'){const f=notificationSoundPendingForce;notificationSoundPending=false;notificationSoundPendingForce=false;playNotificationSound(f)}}).catch(()=>{});return}const ctx=notificationAudioContext,osc=ctx.createOscillator(),gain=ctx.createGain(),volume=force?Math.max(.35,notifPrefs.soundVolume/100):notifPrefs.soundVolume/100;osc.type='sine';osc.frequency.setValueAtTime(880,ctx.currentTime);osc.frequency.setValueAtTime(660,ctx.currentTime+.10);gain.gain.setValueAtTime(Math.min(.2,volume*.2),ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.28);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.29)}catch(e){console.warn('Notification sound unavailable',e)}}
 function playNotificationAlert(n){const key=n?.message_id||n?.id;if(key&&playedNotificationIds.has(key))return;if(key){playedNotificationIds.add(key);if(playedNotificationIds.size>300)playedNotificationIds.delete(playedNotificationIds.values().next().value)}playNotificationSound()}
 async function loadNotifications(){const r=await db.from('gc_notifications').select('id,recipient_id,actor_id,kind,server_id,channel_id,conversation_id,message_id,title,body,created_at,read_at').eq('recipient_id',user.id).order('created_at',{ascending:false}).limit(80);if(r.error){console.warn('Could not load notifications:',r.error.message);return}notificationRows=r.data||[];rebuildUnreadCounts();renderNotificationBadge()}
