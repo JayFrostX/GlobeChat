@@ -186,3 +186,5 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .voice-person video:fullscreen{width:100vw;height:100vh;max-height:none;object-fit:contain;background:#000;cursor:zoom-out}
 .voice-person:has(video[src]){max-width: min(460px,100%)}
 @media(max-width:760px){.voice-person video{width:min(76vw,340px);max-height:220px}.voice-occupants{font-size:9px}}
+
+.voice-person video[hidden]{display:none!important}
