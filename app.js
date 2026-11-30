@@ -1,4 +1,26 @@
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm';
+// Load Supabase with a bounded CDN fallback. A stalled module CDN otherwise prevents boot() from ever running.
+async function loadSupabaseClient(){
+ let firstTimer;
+ try{
+  const mod=await Promise.race([
+   import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm'),
+   new Promise((_,reject)=>{firstTimer=setTimeout(()=>reject(new Error('Primary Supabase CDN timed out')),7000)})
+  ]);
+  clearTimeout(firstTimer);return mod;
+ }catch(primaryError){
+  clearTimeout(firstTimer);
+  console.warn('Primary Supabase CDN unavailable; trying fallback:',primaryError);
+  return await import('https://esm.sh/@supabase/supabase-js@2.57.0');
+ }
+}
+let createClient;
+try{({createClient}=await loadSupabaseClient())}
+catch(error){
+ console.error('Could not load Supabase client from either CDN:',error);
+ const root=document.querySelector('#app');
+ if(root)root.innerHTML='<div class="startup"><div class="startup-mark">G</div><h2>GlobeChat could not connect</h2><p class="muted">The app could not download its secure account connection library. Check your connection or browser extensions, then retry.</p><div class="startup-error">'+String(error?.message||error)+'</div><button class="btn" onclick="location.reload()">Retry GlobeChat</button></div>';
+ throw error;
+}
 const db=createClient('https://hwfopqsbuibepcafvfvq.supabase.co','sb_publishable_CIqyaJdNMXGd3Gr6r1wOIA_ONTvQdj1');
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), ini=s=>(s||'G').slice(0,2).toUpperCase();
 let user,profile,servers=[],server,channels=[],channel,messages=[],members=[],friends=[],friendRows=[],sub,reactionSub,dmSub,socialSub,dmId,dmPeer,mode='servers',callState=null,booting=false,liveRefreshTimer=null,liveRefreshFlags=new Set(),presenceSub=null,onlineUsers=new Set(),voiceWatchers=new Map(),voicePresence=new Map();
@@ -105,8 +127,8 @@ async function boot(){
   $('#startup-signout')?.addEventListener('click',async()=>{await db.auth.signOut();user=null;profile=null;auth()});
  }finally{booting=false}
 }
-async function loadServers(){let r=await db.from('gc_server_members').select('server_id,gc_servers(*)').eq('user_id',user.id);if(r.error){toast(r.error.message);return}servers=(r.data||[]).map(x=>x.gc_servers).filter(Boolean)}
-async function loadFriends(){let r=await db.from('gc_friendships').select('id,requester_id,addressee_id,status,requester:gc_profiles!gc_friendships_requester_profile_fkey(id,username,display_name,avatar_url,status),addressee:gc_profiles!gc_friendships_addressee_profile_fkey(id,username,display_name,avatar_url,status)').or('requester_id.eq.'+user.id+',addressee_id.eq.'+user.id);if(r.error){console.error('Friend list load failed:',r.error);toast('Could not load friends: '+r.error.message);friendRows=[];friends=[];return}friendRows=r.data||[];friends=friendRows.filter(f=>f.status==='accepted').map(f=>f.requester_id===user.id?f.addressee:f.requester).filter(Boolean)}
+async function loadServers(){let r=await db.from('gc_server_members').select('server_id,gc_servers(*)').eq('user_id',user.id);if(r.error)throw new Error('Could not load your servers: '+r.error.message);servers=(r.data||[]).map(x=>x.gc_servers).filter(Boolean)}
+async function loadFriends(){let r=await db.from('gc_friendships').select('id,requester_id,addressee_id,status,requester:gc_profiles!gc_friendships_requester_profile_fkey(id,username,display_name,avatar_url,status),addressee:gc_profiles!gc_friendships_addressee_profile_fkey(id,username,display_name,avatar_url,status)').or('requester_id.eq.'+user.id+',addressee_id.eq.'+user.id);if(r.error)throw new Error('Could not load your friends: '+r.error.message);friendRows=r.data||[];friends=friendRows.filter(f=>f.status==='accepted').map(f=>f.requester_id===user.id?f.addressee:f.requester).filter(Boolean)}
 function startAppRealtime(){
  if(socialSub)db.removeChannel(socialSub);
  if(presenceSub)db.removeChannel(presenceSub);
