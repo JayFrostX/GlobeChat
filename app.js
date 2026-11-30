@@ -283,8 +283,8 @@ function serverSettings(){
  const escv=v=>esc(String(v??''));
  const options=(items,value)=>items.map(([v,l])=>'<option value="'+v+'" '+(String(value)===String(v)?'selected':'')+'>'+l+'</option>').join('');
  const channelOptions=(value,types=['text','announcement','voice'])=>'<option value="">None</option>'+channels.filter(c=>types.includes(c.channel_type)).map(c=>'<option value="'+c.id+'" '+(c.id===value?'selected':'')+'>'+esc(c.name)+' ('+c.channel_type+')</option>').join('');
- const field=(label,id,value,type='text')=>'<div class="field"><label>'+label+'</label><input id="'+id+'" type="'+type+'" value="'+escv(value)+'"></div>';
- const select=(label,id,opts)=>'<div class="field"><label>'+label+'</label><select id="'+id+'">'+opts+'</select></div>';
+ const field=(label,id,value,type='text')=>'<div class="field"><label>'+label+'</label><input id="'+id+'" type="'+type+'" value="'+escv(value)+'" '+(!canManage?'disabled':'')+'></div>';
+ const select=(label,id,opts)=>'<div class="field"><label>'+label+'</label><select id="'+id+'" '+(!canManage?'disabled':'')+'>'+opts+'</select></div>';
  const card=(title,content)=>'<section class="gc-settings-card"><h3>'+title+'</h3>'+content+'</section>';
  const save=async values=>{const r=await db.from('gc_servers').update(values).eq('id',server.id);if(r.error){toast(r.error.message);return false}server={...server,...values};servers=servers.map(s=>s.id===server.id?{...s,...values}:s);render();toast('Server settings saved');return true};
  const show=async tab=>{
