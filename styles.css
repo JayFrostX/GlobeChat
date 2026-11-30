@@ -655,3 +655,12 @@ body{font-size:calc(14px * var(--gc-font-scale,1))}
 .gc-unread-count{margin-left:auto;min-width:17px;padding:1px 5px;border-radius:9px;background:#ed4245;color:white;font-size:10px;font-weight:800;text-align:center}
 .gc-settings-card input[type=range]{width:100%;accent-color:var(--blue,#648cff)}
 @media(max-width:600px){.gc-notification-center{top:58px;right:8px;width:calc(100vw - 16px);max-height:calc(100vh - 70px)}.gc-notification-item{min-height:62px}}
+
+/* Discord-style @mention autocomplete */
+.composer{position:relative}
+.gc-mention-menu{position:absolute;z-index:10030;left:clamp(14px,3vw,42px);bottom:calc(100% - 4px);width:min(360px,calc(100% - 28px));max-height:290px;overflow:auto;padding:6px;background:var(--panel,#202532);border:1px solid var(--border,#394254);border-radius:11px;box-shadow:0 14px 38px #0009;color:var(--text,#f4f6fb)}
+.gc-mention-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border:0;border-radius:7px;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.gc-mention-menu button:hover,.gc-mention-menu button.active{background:var(--surface-2,#30394b)}
+.gc-mention-avatar{width:31px;height:31px;display:grid;place-items:center;flex:none;border-radius:50%;background:#384761;color:#eaf0ff;font-size:11px;font-weight:800}
+.gc-mention-menu button>span:nth-child(2){display:flex;flex-direction:column;gap:2px;min-width:0}
+.gc-mention-menu b{font-size:12px}.gc-mention-menu small{font-size:10px;color:var(--muted,#9ba6b8)}
