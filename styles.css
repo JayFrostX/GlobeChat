@@ -405,3 +405,49 @@ body{background:var(--bg);font-size:14px}
 .gc-profile-card+.btn{margin-top:14px}.gc-profile-form{min-width:0}.gc-profile-form .gc-editor-actions{border:0;background:transparent;padding:4px 0}
 @media(max-width:850px){.gc-profile-editor{grid-template-columns:1fr;max-height:76vh}.gc-profile-preview{grid-row:1}.gc-preview-sticky{position:static}.gc-profile-preview>div>p{display:none}}
 @media(max-width:520px){.gc-profile-editor{max-height:72vh;gap:10px}.gc-editor-section{padding:13px}.gc-upload-row{gap:10px}.gc-upload-avatar .avatar{width:60px;height:60px}.gc-banner-thumb{width:86px;height:55px}.gc-profile-banner{height:95px}.gc-profile-name-row h2{font-size:18px}}
+
+
+/* Profile editor layout repair: dedicated wide dialog, predictable scrolling and mobile stacking */
+.gc-profile-modal-bg{padding:clamp(8px,2vw,24px);place-items:center;overflow-y:auto}
+.gc-profile-modal-bg>.modal{width:min(1000px,calc(100vw - 32px));max-width:1000px;max-height:calc(100dvh - 32px);padding:clamp(15px,2.2vw,26px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.gc-profile-modal-bg>.modal>div:first-child{position:sticky;top:-1px;z-index:5;background:#172235;padding:3px 0 14px;margin:-3px 0 12px;border-bottom:1px solid #ffffff12}
+.gc-profile-modal-bg>.modal>div:first-child h2{font-size:clamp(19px,2.2vw,25px);margin:0}
+.gc-profile-modal-bg .gc-profile-form{width:100%;margin:0;min-width:0}
+.gc-profile-modal-bg .gc-profile-editor{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(270px,.82fr);gap:clamp(12px,2vw,22px);align-items:start;width:100%;max-height:none;overflow:visible;padding:0 1px 8px}
+.gc-profile-modal-bg .gc-profile-editor-main,.gc-profile-modal-bg .gc-profile-preview{min-width:0;width:100%}
+.gc-profile-modal-bg .gc-editor-section{min-width:0;overflow:hidden}
+.gc-profile-modal-bg .gc-profile-form .field{min-width:0}
+.gc-profile-modal-bg .gc-profile-form .field input,.gc-profile-modal-bg .gc-profile-form .field textarea,.gc-profile-modal-bg .gc-profile-form .field select{box-sizing:border-box;width:100%;max-width:100%;min-width:0;display:block}
+.gc-profile-modal-bg .gc-profile-form .field textarea{resize:vertical;min-height:100px;line-height:1.5}
+.gc-profile-modal-bg .gc-upload-row{min-width:0;flex-wrap:wrap}
+.gc-profile-modal-bg .gc-upload-row>div:last-child{min-width:0;flex:1}
+.gc-profile-modal-bg .gc-upload-row p{overflow-wrap:anywhere}
+.gc-profile-modal-bg .gc-profile-preview{position:relative}
+.gc-profile-modal-bg .gc-preview-sticky{position:sticky;top:4px;min-width:0}
+.gc-profile-modal-bg #gc-profile-live{min-width:0}
+.gc-profile-modal-bg .gc-profile-card{width:100%;min-width:0}
+.gc-profile-modal-bg .gc-profile-name-row>div{min-width:0}
+.gc-profile-modal-bg .gc-profile-name-row h2{overflow-wrap:anywhere}
+.gc-profile-modal-bg .gc-editor-actions{position:sticky;bottom:-1px;z-index:4;background:linear-gradient(180deg,#101722e8,#101722 25%);padding:14px 0 4px!important;margin-bottom:0}
+.gc-profile-modal-bg .gc-editor-actions .btn{min-height:43px}
+.gc-profile-modal-bg .gc-color-row{flex-wrap:wrap}
+.gc-profile-modal-bg .gc-color-row span{min-width:120px}
+@media(max-width:760px){
+ .gc-profile-modal-bg{padding:8px;place-items:start center}
+ .gc-profile-modal-bg>.modal{width:100%;max-width:620px;max-height:calc(100dvh - 16px);padding:14px;border-radius:14px}
+ .gc-profile-modal-bg .gc-profile-editor{grid-template-columns:minmax(0,1fr);gap:10px}
+ .gc-profile-modal-bg .gc-profile-preview{grid-row:1}
+ .gc-profile-modal-bg .gc-preview-sticky{position:static}
+ .gc-profile-modal-bg .gc-profile-preview>div>p{display:none}
+ .gc-profile-modal-bg .gc-profile-card{max-width:480px;margin:0 auto}
+ .gc-profile-modal-bg .gc-editor-section{padding:14px}
+}
+@media(max-width:420px){
+ .gc-profile-modal-bg>.modal{padding:11px}
+ .gc-profile-modal-bg .gc-upload-row{align-items:flex-start}
+ .gc-profile-modal-bg .gc-upload-avatar .avatar{width:56px;height:56px}
+ .gc-profile-modal-bg .gc-banner-thumb{width:76px;height:50px}
+ .gc-profile-modal-bg .gc-profile-name-row{align-items:flex-start}
+ .gc-profile-modal-bg .gc-profile-tag{font-size:8px;padding:4px 5px}
+ .gc-profile-modal-bg .gc-color-row span{flex-basis:100%}
+}
