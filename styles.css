@@ -760,3 +760,21 @@ body{font-size:calc(14px * var(--gc-font-scale,1))}
  .item,.gc-settings-sidebar nav button,.gc-context-menu button{min-height:44px}
  .msg-actions{opacity:1}
 }
+
+
+/* Mobile member drawer and cleaner compact header */
+.gc-mobile-member-head{display:none}
+@media(max-width:760px){
+ #mobile-members-button{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:38px}
+ #mobile-members-button[hidden]{display:none}
+ #app .right{display:none;position:fixed;z-index:35;top:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));width:min(330px,88vw);max-width:100vw;min-width:0;padding:0 12px 14px;background:#111722;border-left:1px solid var(--line);box-shadow:-18px 0 55px #000b;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ #app .right.mobile-open{display:block}
+ .gc-mobile-member-head{height:58px;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:0 -12px 10px;padding:0 15px;background:#111722;border-bottom:1px solid var(--line-soft);font-size:12px;letter-spacing:.08em}
+ #mobile-members-close{min-width:38px;min-height:38px}
+ #members>.section{padding:10px 3px}
+ #members .member{min-height:46px;padding:7px 5px;border-radius:8px}
+}
+@media(max-width:420px){
+ #mobile-members-button{min-width:34px;padding:5px}
+ #app .right{width:min(300px,90vw)}
+}
