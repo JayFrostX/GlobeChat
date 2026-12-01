@@ -1334,3 +1334,13 @@ button:hover{transform:none;filter:none}
 .gc-admin-reported-message{margin:12px 0;padding:12px 14px;border:1px solid var(--border,#30364a);border-left:3px solid var(--accent,#648cff);border-radius:10px;background:rgba(100,140,255,.06)}
 .gc-admin-reported-message blockquote{margin:0 0 8px;padding:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text,#eef1ff)}
 .gc-admin-report .gc-admin-identity>p{overflow-wrap:anywhere}
+
+
+/* Desktop app installation settings */
+.gc-install-hero{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;padding:22px}
+.gc-install-mark{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#4d8dff,#2452b8);color:#fff;font:900 32px 'Space Grotesk',sans-serif;box-shadow:0 8px 24px #326ee744}
+.gc-install-hero>div:nth-child(2){display:grid;gap:8px}.gc-install-hero h3{margin:0}.gc-install-primary{grid-column:1/-1;justify-self:start;text-decoration:none!important}
+.gc-install-hero>.gc-settings-hint:last-child{grid-column:1/-1}
+.gc-install-platform{display:grid;grid-template-columns:minmax(80px,.7fr) minmax(110px,1fr) auto;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff12}
+.gc-install-platform:last-child{border-bottom:0}.gc-install-platform b{font-size:13px}.gc-install-platform span{font-size:11px;color:var(--muted,#9aa9bf)}.gc-install-platform a{font-size:12px;color:var(--blue,#6d9dff);font-weight:800;text-decoration:none}.gc-install-platform a:hover{text-decoration:underline}
+@media(max-width:520px){.gc-install-platform{grid-template-columns:1fr auto}.gc-install-platform span{grid-column:1}.gc-install-platform a{grid-column:2;grid-row:1/3}}
