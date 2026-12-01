@@ -5,12 +5,14 @@
   "description": "GlobeChat desktop application",
   "main": "desktop/main.cjs",
   "scripts": {
-    "start": "electron .",
-    "dist": "electron-builder --publish never"
+    "start": "npm run build:icon && electron .",
+    "dist": "npm run build:icon && electron-builder --publish never",
+    "build:icon": "node desktop/generate-icon.cjs"
   },
   "devDependencies": {
     "electron": "^39.2.7",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "sharp": "^0.34.5"
   },
   "build": {
     "appId": "com.globechat.desktop",
@@ -20,6 +22,8 @@
     },
     "files": [
       "desktop/**/*",
+      "assets/**/*",
+      "build/icon.png",
       "package.json"
     ],
     "asar": true,
@@ -64,7 +68,8 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "GlobeChat"
-    }
+    },
+    "icon": "build/icon.png"
   },
   "author": {
     "name": "GlobeChat Team",
