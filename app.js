@@ -197,11 +197,18 @@ async function loadFriends(){
  const fields='id,requester_id,addressee_id,status,created_at,requester:gc_profiles!gc_friendships_requester_profile_fkey(id,username,display_name,avatar_url,status),addressee:gc_profiles!gc_friendships_addressee_profile_fkey(id,username,display_name,avatar_url,status)';
  const [fr,bl]=await Promise.all([
   db.from('gc_friendships').select(fields).or('requester_id.eq.'+user.id+',addressee_id.eq.'+user.id),
-  db.from('gc_user_blocks').select('id,blocked_id,created_at,blocked:gc_profiles!gc_user_blocks_blocked_id_fkey(id,username,display_name,avatar_url,status)').eq('blocker_id',user.id)
+  db.from('gc_user_blocks').select('id,blocked_id,created_at').eq('blocker_id',user.id)
  ]);
  if(fr.error)throw new Error('Could not load your friends: '+fr.error.message);
  if(bl.error&&bl.error.code!=='42P01')throw new Error('Could not load your blocked users: '+bl.error.message);
- friendRows=fr.data||[];blockRows=bl.data||[];
+ friendRows=fr.data||[];
+ const blockRecords=bl.data||[];
+ if(blockRecords.length){
+  const profiles=await db.from('gc_profiles').select('id,username,display_name,avatar_url,status').in('id',blockRecords.map(row=>row.blocked_id));
+  if(profiles.error)throw new Error('Could not load blocked-user profiles: '+profiles.error.message);
+  const profileById=new Map((profiles.data||[]).map(p=>[p.id,p]));
+  blockRows=blockRecords.map(row=>({...row,blocked:profileById.get(row.blocked_id)||{id:row.blocked_id,username:'Unknown user',display_name:'Unknown user'}}));
+ }else blockRows=[];
  friends=friendRows.filter(f=>f.status==='accepted').map(f=>f.requester_id===user.id?f.addressee:f.requester).filter(Boolean);
 }
 function startAppRealtime(){
