@@ -18,7 +18,8 @@ async function main() {
     .toFile(pngOutput);
 
   if (process.platform === 'win32') {
-    const pngToIco = require('png-to-ico');
+    const pngToIcoModule = await import('png-to-ico');
+    const pngToIco = pngToIcoModule.default || pngToIcoModule;
     const sizes = [16, 24, 32, 48, 64, 128, 256];
     const buffers = await Promise.all(sizes.map(size =>
       sharp(pngOutput).resize(size, size).png().toBuffer()
