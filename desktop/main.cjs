@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell, session, desktopCapturer } = require('electron');
+const { app, BrowserWindow, shell, session } = require('electron');
 
 const APP_URL = 'https://jayfrostx.github.io/GlobeChat/';
 const APP_ORIGIN = new URL(APP_URL).origin;
@@ -52,20 +52,6 @@ function configurePermissions() {
     ].includes(permission);
   });
 
-  // Electron requires an explicit source handler for getDisplayMedia().
-  ses.setDisplayMediaRequestHandler(async (_request, callback) => {
-    try {
-      const sources = await desktopCapturer.getSources({
-        types: ['screen', 'window'],
-        thumbnailSize: { width: 320, height: 180 },
-        fetchWindowIcons: true
-      });
-      callback({ video: sources[0] || null, audio: 'loopback' });
-    } catch (error) {
-      console.error('Screen capture source lookup failed:', error);
-      callback({});
-    }
-  }, { useSystemPicker: true });
 }
 
 function createWindow() {
