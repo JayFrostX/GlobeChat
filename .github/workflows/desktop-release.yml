@@ -37,7 +37,12 @@ jobs:
           node-version: 22
 
       - name: Install desktop dependencies
-        run: npm install
+        run: npm install --include=prod
+
+      - name: Verify packaged updater dependency
+        run: |
+          npm ls electron-updater --omit=dev
+          node -e "console.log('electron-updater resolved at:', require.resolve('electron-updater'))"
 
       - name: Build desktop installer
         run: npm run dist
