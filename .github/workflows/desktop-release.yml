@@ -23,8 +23,6 @@ jobs:
         include:
           - os: windows-latest
             artifact: windows
-          - os: macos-latest
-            artifact: macos
           - os: ubuntu-latest
             artifact: linux
 
@@ -41,18 +39,7 @@ jobs:
         run: npm install
 
       - name: Build desktop installer
-        env:
-          CSC_LINK: ${{ secrets.MAC_CERTIFICATE_P12_BASE64 }}
-          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: |
-          # Empty GitHub secrets must be removed, not passed as empty signing paths.
-          if [ -z "${CSC_LINK:-}" ]; then
-            unset CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
-          fi
-          npm run dist
+        run: npm run dist
 
       - name: Upload platform installer
         uses: actions/upload-artifact@v4
@@ -88,12 +75,11 @@ jobs:
           target_commitish: main
           name: GlobeChat Desktop v${{ steps.version.outputs.version }}
           body: |
-            GlobeChat desktop installers for Windows, macOS and Linux.
+            GlobeChat desktop installers for Windows and Linux.
 
-            Windows and Linux AppImage builds check GitHub Releases for updates automatically, download updates in the background, and prompt you to restart to install. macOS installers are provided unsigned unless Apple Developer signing and notarization credentials are configured; macOS automatic updates require a signed build.
+            Windows and Linux builds check GitHub Releases for updates automatically, download updates in the background, and prompt you to restart to install.
 
             - Windows: run the .exe installer.
-            - macOS: open the .dmg and move GlobeChat to Applications.
             - Linux: run the AppImage (make it executable first) or install the .deb on a compatible Debian/Ubuntu system.
 
             The desktop app loads the live GlobeChat website and requires an internet connection.
