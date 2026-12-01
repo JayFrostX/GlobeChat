@@ -57,6 +57,13 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     steps:
+      - name: Check out GlobeChat
+        uses: actions/checkout@v4
+
+      - name: Read desktop app version
+        id: version
+        run: echo "version=$(node -p \"require('./package.json').version\")" >> "$GITHUB_OUTPUT"
+
       - name: Download all platform installers
         uses: actions/download-artifact@v4
         with:
@@ -66,11 +73,13 @@ jobs:
       - name: Publish installers
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: desktop-v1.0.0
+          tag_name: desktop-v${{ steps.version.outputs.version }}
           target_commitish: main
-          name: GlobeChat Desktop v1.0.0
+          name: GlobeChat Desktop v${{ steps.version.outputs.version }}
           body: |
             GlobeChat desktop installers for Windows, macOS and Linux.
+
+            Windows and Linux AppImage builds check GitHub Releases for updates automatically, download updates in the background, and prompt you to restart to install. macOS automatic updates require a code-signed and notarized build.
 
             - Windows: run the .exe installer.
             - macOS: open the .dmg and move GlobeChat to Applications.
