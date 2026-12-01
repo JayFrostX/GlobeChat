@@ -39,7 +39,12 @@
           ]
         }
       ],
-      "category": "public.app-category.social-networking"
+      "category": "public.app-category.social-networking",
+      "extendInfo": {
+        "NSCameraUsageDescription": "GlobeChat uses your camera when you choose to turn on video in a call.",
+        "NSMicrophoneUsageDescription": "GlobeChat uses your microphone so you can talk in voice channels and calls.",
+        "NSScreenCaptureDescription": "GlobeChat can share your screen when you choose to share it in a call."
+      }
     },
     "win": {
       "target": [
