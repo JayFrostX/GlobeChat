@@ -99,7 +99,8 @@ function createWindow() {
 function configureAutoUpdates() {
   if (!app.isPackaged) return;
 
-  // Ask before downloading so users are explicitly told when an update exists.\n  autoUpdater.autoDownload = false;
+  // Ask before downloading so users are explicitly told when an update exists.
+  autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = true;
   autoUpdater.allowDowngrade = false;
 
@@ -107,8 +108,35 @@ function configureAutoUpdates() {
     console.log('[GlobeChat updater] Checking for updates.');
   });
 
-  autoUpdater.on('update-available', info => {
+  autoUpdater.on('update-available', async info => {
     console.log('[GlobeChat updater] Update available:', info.version);
+    if (updatePromptOpen) return;
+    updatePromptOpen = true;
+    try {
+      const options = {
+        type: 'info',
+        title: 'GlobeChat update available',
+        message: 'GlobeChat ' + info.version + ' is available.',
+        detail: 'Would you like GlobeChat to download this update in the background? You can keep using the app while it downloads.',
+        buttons: ['Download update', 'Later'],
+        defaultId: 0,
+        cancelId: 1,
+        noLink: true
+      };
+      const result = mainWindow && !mainWindow.isDestroyed()
+        ? await dialog.showMessageBox(mainWindow, options)
+        : await dialog.showMessageBox(options);
+      if (result.response === 0) {
+        autoUpdater.downloadUpdate().catch(error => {
+          console.error('[GlobeChat updater] Download failed:', error);
+          dialog.showErrorBox('GlobeChat update failed', 'The update could not be downloaded. Please try again later.');
+        });
+      }
+    } catch (error) {
+      console.error('[GlobeChat updater] Could not show update notification:', error);
+    } finally {
+      updatePromptOpen = false;
+    }
   });
 
   autoUpdater.on('update-not-available', info => {
