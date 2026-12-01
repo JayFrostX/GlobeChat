@@ -127,3 +127,44 @@ do $$ begin
   alter publication supabase_realtime add table public.gc_user_blocks;
  end if;
 end $$;
+
+-- A block also cuts off access to an existing one-to-one DM and prevents new DMs.
+create or replace function private.gc_is_dm_member(p_conversation_id uuid)
+returns boolean language sql stable security definer set search_path=''
+as $$
+ select auth.uid() is not null
+ and exists(
+  select 1 from public.gc_dm_members own
+  where own.conversation_id=p_conversation_id and own.user_id=auth.uid()
+ )
+ and not exists(
+  select 1
+  from public.gc_dm_members own
+  join public.gc_dm_members other on other.conversation_id=own.conversation_id and other.user_id<>own.user_id
+  join public.gc_user_blocks b on
+   (b.blocker_id=own.user_id and b.blocked_id=other.user_id)
+   or (b.blocker_id=other.user_id and b.blocked_id=own.user_id)
+  where own.conversation_id=p_conversation_id and own.user_id=auth.uid()
+ );
+$$;
+
+create or replace function private.gc_start_dm(p_other_user uuid)
+returns uuid language plpgsql security definer set search_path=''
+as $$
+declare uid uuid:=auth.uid(); cid uuid;
+begin
+ if uid is null or p_other_user is null or p_other_user=uid then raise exception 'Invalid user'; end if;
+ if exists(select 1 from public.gc_user_blocks b where (b.blocker_id=uid and b.blocked_id=p_other_user) or (b.blocker_id=p_other_user and b.blocked_id=uid)) then
+  raise exception 'You cannot message this user because one of you has blocked the other';
+ end if;
+ if not exists(select 1 from public.gc_friendships f where f.status='accepted' and ((f.requester_id=uid and f.addressee_id=p_other_user) or (f.addressee_id=uid and f.requester_id=p_other_user))) then
+  raise exception 'You must be friends before starting a direct message';
+ end if;
+ select a.conversation_id into cid from public.gc_dm_members a join public.gc_dm_members b on b.conversation_id=a.conversation_id where a.user_id=uid and b.user_id=p_other_user limit 1;
+ if cid is null then
+  insert into public.gc_dm_conversations(created_by) values(uid) returning id into cid;
+  insert into public.gc_dm_members(conversation_id,user_id) values(cid,uid),(cid,p_other_user);
+ end if;
+ return cid;
+end;
+$$;
