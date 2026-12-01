@@ -3,6 +3,11 @@ name: GlobeChat desktop builds
 on:
   workflow_dispatch:
   push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - 'desktop/**'
+      - '.github/workflows/desktop-release.yml'
     tags:
       - "desktop-v*"
 
@@ -40,7 +45,7 @@ jobs:
         run: npm run dist
 
       - name: Upload build artifact
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'push' || !startsWith(github.ref, 'refs/tags/desktop-v')
         uses: actions/upload-artifact@v4
         with:
           name: GlobeChat-${{ matrix.artifact }}
