@@ -1035,3 +1035,54 @@ button:hover{transform:none;filter:none}
  .gc-server-settings-full .gc-settings-card{padding:14px}
  .gc-server-settings-full .gc-art-actions{grid-template-columns:1fr}
 }
+
+
+/* Restore clearly visible scrollbars in the server settings window */
+.gc-server-settings-window,
+.gc-server-settings-layout,
+.gc-server-settings-main{min-height:0}
+.gc-server-settings-sidebar{
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  scrollbar-width:auto!important;
+  scrollbar-color:#6b6e76 #232428!important;
+}
+.gc-server-settings-full #gc-server-settings-panel{
+  min-height:0!important;
+  overflow-x:hidden!important;
+  overflow-y:scroll!important;
+  scrollbar-width:auto!important;
+  scrollbar-color:#6b6e76 #232428!important;
+  scrollbar-gutter:stable;
+}
+.gc-server-settings-sidebar::-webkit-scrollbar,
+.gc-server-settings-full #gc-server-settings-panel::-webkit-scrollbar{
+  width:10px!important;
+  height:10px!important;
+  display:block!important;
+}
+.gc-server-settings-sidebar::-webkit-scrollbar-track,
+.gc-server-settings-full #gc-server-settings-panel::-webkit-scrollbar-track{
+  background:#232428!important;
+  border-radius:8px;
+}
+.gc-server-settings-sidebar::-webkit-scrollbar-thumb,
+.gc-server-settings-full #gc-server-settings-panel::-webkit-scrollbar-thumb{
+  background:#6b6e76!important;
+  border:2px solid #232428!important;
+  border-radius:8px!important;
+}
+.gc-server-settings-sidebar::-webkit-scrollbar-thumb:hover,
+.gc-server-settings-full #gc-server-settings-panel::-webkit-scrollbar-thumb:hover{
+  background:#858891!important;
+}
+@media(max-width:760px){
+  .gc-server-settings-sidebar{
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    scrollbar-width:thin!important;
+  }
+  .gc-server-settings-full #gc-server-settings-panel{
+    overflow-y:scroll!important;
+  }
+}
