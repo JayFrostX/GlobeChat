@@ -51,7 +51,11 @@
         "NSMicrophoneUsageDescription": "GlobeChat uses your microphone so you can talk in voice channels and calls.",
         "NSScreenCaptureDescription": "GlobeChat can share your screen when you choose to share it in a call."
       },
-      "icon": "build/icon.icns"
+      "icon": "build/icon.icns",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": true,
+      "entitlements": "desktop/entitlements.mac.plist",
+      "entitlementsInherit": "desktop/entitlements.mac.plist"
     },
     "win": {
       "target": [
