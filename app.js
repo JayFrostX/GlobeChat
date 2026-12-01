@@ -173,6 +173,16 @@ async function boot(){
   if(r.error)throw new Error('Could not load your GlobeChat profile: '+r.error.message);
   profile=r.data;
   platformAdmin=false;const adminCheck=await startupTimeout(db.rpc('gc_platform_is_admin'),'checking platform permissions');platformAdmin=!adminCheck.error&&adminCheck.data===true;
+  const accountStatus=profile.platform_status||'active';
+  if(accountStatus==='banned'||(accountStatus==='suspended'&&(!profile.platform_suspended_until||new Date(profile.platform_suspended_until).getTime()>Date.now()))){
+   const reason=profile.platform_status_reason||'Your account is currently restricted.';
+   if(appRoot)appRoot.innerHTML='<div class="startup"><div class="startup-mark">G</div><h2>Account '+(accountStatus==='banned'?'banned':'suspended')+'</h2><p class="muted">'+esc(reason)+'</p><button class="btn" id="restricted-signout">Sign out</button></div>';
+   $('#restricted-signout')?.addEventListener('click',async()=>{await db.auth.signOut();user=null;profile=null;auth()});return;
+  }
+  const publicStatus=await startupTimeout(db.rpc('gc_platform_public_status'),'checking GlobeChat service status');
+  if(!publicStatus.error&&publicStatus.data?.maintenance_mode&&!platformAdmin){
+   if(appRoot)appRoot.innerHTML='<div class="startup"><div class="startup-mark">G</div><h2>GlobeChat is under maintenance</h2><p class="muted">We are working on the platform. Please try again soon.</p></div>';return;
+  }
   if(!profile)throw new Error('Your GlobeChat profile was not created during signup. Please contact support so the account can be repaired safely.');
   startupPhase('Loading your servers and friends…');
   await startupTimeout(Promise.all([loadServers(),loadFriends()]),'loading your servers and friends');
