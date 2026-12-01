@@ -48,7 +48,7 @@ jobs:
           grep -q "gc_is_server_admin" supabase/migrations/20261130020000_globechat_social_security_hardening.sql
           grep -q "private.gc_start_dm" supabase/migrations/20261130021000_globechat_secure_dm_creation.sql
           grep -q "function startAppRealtime" app.js
-          grep -q "globechat-discord-visual-20261201-4" index.html
+          grep -q "globechat-discord-visual-20261201-5" index.html
           grep -q "verifyOtp({token_hash:tokenHash,type})" auth/confirm/index.html
           grep -q "gc-online-presence" app.js
           grep -q "gc_dm_members" app.js
