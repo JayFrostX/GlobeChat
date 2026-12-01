@@ -815,3 +815,160 @@ body{font-size:calc(14px * var(--gc-font-scale,1))}
 /* Discord-style friends, request inbox, and block management */
 .gc-friends-sidebar{padding:9px 7px}.gc-friends-sidebar-title{padding:13px 9px 7px;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.12em}.gc-friends-sidebar .item{display:flex;align-items:center;gap:9px;min-height:39px}.gc-friends-sidebar .item.active{background:var(--surface-2,#30394b);color:var(--text)}.gc-friends-count{margin-left:auto;padding:2px 7px;border-radius:10px;background:#ed4245;color:white;font-size:10px}.gc-friends-add-nav{color:#fff!important;background:#315ee8!important;margin-top:5px}.gc-friends-page{width:min(100%,900px);margin:0 auto;padding:24px 26px 40px;overflow:auto}.gc-friends-page-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-bottom:19px;border-bottom:1px solid var(--line-soft)}.gc-friends-page-head h2{margin:0 0 5px;font-size:22px}.gc-friends-page-head p{margin:0;color:var(--muted);font-size:12px}.gc-friends-filter{padding:17px 0 8px}.gc-friends-filter input{width:100%;min-height:39px;padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2,#202838);color:var(--text);font:inherit}.gc-friends-section{padding-top:20px}.gc-friends-section h3{margin:0 0 10px;color:var(--muted);font-size:10px;letter-spacing:.12em}.gc-friend-card{display:flex;align-items:center;gap:12px;min-height:70px;padding:10px 12px;border-top:1px solid var(--line-soft);border-radius:7px}.gc-friend-card:hover{background:var(--surface-2,#202838)}.gc-friend-identity{display:flex;align-items:center;gap:10px;min-width:0;flex:1;border:0;background:transparent;color:var(--text);text-align:left;cursor:pointer}.gc-friend-identity .avatar{width:39px;height:39px;flex:none}.gc-friend-identity>span{display:flex;flex-direction:column;gap:3px;min-width:0}.gc-friend-identity b{font-size:13px}.gc-friend-identity small,.gc-friend-meta{color:var(--muted);font-size:11px}.gc-friend-meta{min-width:100px}.gc-friend-actions{display:flex;align-items:center;gap:6px}.gc-friend-actions .btn{min-height:32px;padding:6px 11px;font-size:11px}.gc-friends-empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line-soft)}.gc-add-friend-panel{padding:4px 0 8px}.gc-add-friend-panel>p{font-size:12px}.gc-add-friend-panel label{display:block;margin:16px 0 7px;font-size:11px;font-weight:750}.gc-add-friend-input{display:flex;align-items:center;gap:8px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2,#202838)}.gc-add-friend-input>span{padding-left:5px;color:var(--muted);font-weight:800}.gc-add-friend-input input{flex:1;min-width:0;border:0!important;outline:0;background:transparent!important;color:var(--text);font:inherit}.gc-add-friend-input .btn{white-space:nowrap;padding:9px 12px}.gc-friends-page [hidden]{display:none!important}
 @media(max-width:760px){.gc-friends-page{padding:17px 12px 28px}.gc-friends-page-head{align-items:flex-start}.gc-friends-page-head h2{font-size:19px}.gc-friend-card{flex-wrap:wrap;gap:8px}.gc-friend-identity{flex-basis:60%}.gc-friend-meta{min-width:0;flex:1;text-align:right}.gc-friend-actions{width:100%;padding-left:48px}.gc-friend-actions .btn{flex:1}.gc-add-friend-input{flex-wrap:wrap}.gc-add-friend-input input{min-width:65%}.gc-add-friend-input .btn{width:100%}}
+
+
+/* GlobeChat cohesive Discord-inspired visual system */
+:root{
+  color-scheme:dark;
+  --bg:#313338;
+  --surface:#2b2d31;
+  --surface-2:#383a40;
+  --surface-3:#404249;
+  --line:#1f2023;
+  --line-soft:#ffffff0b;
+  --text:#f2f3f5;
+  --muted:#949ba4;
+  --blue:#5865f2;
+  --blue-2:#4752c4;
+  --cyan:#8ea1ff;
+  --green:#23a559;
+  --red:#f23f43;
+  --shadow:0 8px 24px #0005;
+  --radius:8px;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+html,body,#app{font-family:Arial,Helvetica,sans-serif}
+body{background:#313338;color:#f2f3f5;font-size:14px}
+button,input,textarea,select{font-family:inherit}
+button{transition:background-color .12s,border-color .12s,color .12s,opacity .12s}
+button:hover{transform:none;filter:none}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#1a1b1e;border:2px solid #313338;border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* App columns: server rail, channel list, conversation, member list */
+.shell{background:#313338;grid-template-columns:72px 240px minmax(0,1fr) 232px}
+.rail{background:#1e1f22;border:0;padding:12px 0;gap:8px}
+.rail button{width:48px;height:48px;border-radius:50%;background:#313338;color:#dbdee1;box-shadow:none;font-family:Arial,Helvetica,sans-serif}
+.rail button:hover{background:#5865f2;color:#fff;border-radius:16px}
+.rail button.active{background:#5865f2;color:#fff;border-radius:16px;box-shadow:none}
+#server-icons{gap:8px}
+#server-icons button{font-family:Arial,Helvetica,sans-serif;font-weight:700}
+#home{background:#5865f2;border-radius:16px}
+#add:hover{background:#23a559}
+.side{background:#2b2d31;border:0}
+.side header{height:48px;min-height:48px;padding:0 16px;border-bottom:1px solid #1f2023;box-shadow:0 1px 0 #ffffff05;font:700 14px Arial,Helvetica,sans-serif;letter-spacing:0}
+.side-body{padding:12px 8px 16px}
+.section{margin:19px 8px 6px;color:#949ba4;font-size:10px;letter-spacing:.08em;font-weight:800}
+.item{min-height:34px;margin:1px 0;padding:7px 9px;gap:8px;border-radius:5px;color:#b5bac1;font-size:13px;font-weight:500}
+.item:hover{background:#35373c;color:#f2f3f5}
+.item.active{background:#404249;color:#fff;box-shadow:none;font-weight:600}
+.me{background:#232428;border-top:1px solid #1f2023;padding:10px 9px}
+.me b{font-size:12px}.me .muted{font-size:11px}
+.avatar{box-shadow:none}
+.main{background:#313338}
+.top{height:48px;min-height:48px;padding:0 16px;gap:10px;background:#313338;border-bottom:1px solid #26272b;backdrop-filter:none;box-shadow:0 1px 0 #ffffff05}
+.top>b{font:700 14px Arial,Helvetica,sans-serif;letter-spacing:0}
+.top small{color:#b5bac1;font-size:12px}
+.messages{padding:18px 16px 22px;gap:14px;background:#313338;scrollbar-gutter:stable}
+.msg{max-width:none;gap:16px;padding:2px 0;animation:none}
+.msg>.avatar{width:40px;height:40px}
+.msg-head{gap:8px;margin:0 0 4px}
+.msg-head>b{font-size:14px;font-weight:600;color:#f2f3f5}
+.msg-head small{font-size:11px;color:#949ba4}
+.msg-text{font-size:14px;line-height:1.45;color:#dbdee1}
+.msg-actions{opacity:0}
+.msg-actions button{background:#2b2d31;border:1px solid #1f2023;border-radius:5px;color:#b5bac1}
+.msg-actions button:hover{background:#404249;color:#fff}
+.msg--highlighted{border-radius:0;background:#f0b23214;box-shadow:inset 2px 0 #f0b232;padding:3px 8px;margin:0}
+.composer{max-width:none;padding:0 16px 22px;background:#313338}
+.composer form{background:#383a40;border:0;border-radius:8px;padding:7px 10px;box-shadow:none}
+.composer form:focus-within{border:0;box-shadow:none}
+.composer textarea{color:#dbdee1;font-size:14px}
+.composer textarea::placeholder{color:#949ba4}
+.composer .btn{min-width:38px;box-shadow:none}
+.right{background:#2b2d31;border:0;border-left:1px solid #26272b;padding:14px 10px}
+.member{border-radius:5px;padding:7px 8px;color:#dbdee1}
+.member:hover{background:#35373c}
+.online-dot{box-shadow:none}
+.empty{color:#949ba4}
+.empty h2{font:700 22px Arial,Helvetica,sans-serif;letter-spacing:0;color:#f2f3f5}
+
+/* Remove the synthetic glass/card aesthetic from auth, dialogs and overlays */
+.auth{background:#313338;min-height:100dvh}
+.card{background:#2b2d31;border:0;border-radius:5px;box-shadow:none;padding:32px}
+.brand,.card h1,.empty h2,.modal h2,.modal h3,.voice-panel header{font-family:Arial,Helvetica,sans-serif;letter-spacing:0}
+.logo,.startup-mark{background:#5865f2;border-radius:14px;box-shadow:none}
+.card h1{font-size:24px;margin:24px 0 6px}
+.card>p{color:#b5bac1}
+.field label{font-size:11px;letter-spacing:.04em;color:#b5bac1}
+.field input,.field textarea,.modal input,.modal textarea,.modal select{background:#1e1f22;border:1px solid #1f2023;border-radius:4px;color:#f2f3f5;box-shadow:none}
+.field input:focus,.field textarea:focus,.modal input:focus,.modal textarea:focus,.modal select:focus{border-color:#5865f2;box-shadow:none}
+.btn{background:#5865f2;border:0;border-radius:4px;padding:10px 16px;font-weight:600;box-shadow:none}
+.btn:hover{background:#4752c4;filter:none}
+.btn.secondary{background:#4e5058;border:0;box-shadow:none}
+.btn.secondary:hover{background:#6d6f78}
+.btn.danger{background:#da373c}
+.link{color:#00a8fc;border-radius:4px}
+.link:hover{background:#00a8fc18;color:#35c2ff}
+.modal-bg{background:#000b;backdrop-filter:none}
+.modal{background:#2b2d31;border:0;border-radius:5px;box-shadow:0 8px 28px #0008;padding:24px}
+.toast{background:#2b2d31;border:1px solid #1f2023;border-radius:5px;box-shadow:0 6px 18px #0006}
+.attachment,.reaction{border-radius:4px}
+.reaction{background:#2b2d31;border:1px solid #404249}
+.reaction:hover{background:#404249;border-color:#5865f2}
+.voice-panel{background:#2b2d31;border:0;border-radius:8px;box-shadow:0 8px 24px #0008}
+.voice-panel header button{background:#383a40;border-radius:5px}
+#voice-stage{background:#000c;backdrop-filter:none}
+
+/* Consistent Discord-like surfaces for feature panels */
+.gc-settings-overlay{background:#000c!important;backdrop-filter:none!important}
+.gc-settings-window,.gc-settings-card,.gc-notification-center,.gc-context-menu,.gc-emoji-picker,.gc-mention-menu{box-shadow:0 8px 28px #0008!important}
+.gc-settings-window{background:#313338!important;border:0!important;border-radius:6px!important}
+.gc-settings-sidebar{background:#2b2d31!important}
+.gc-settings-content{background:#313338!important}
+.gc-settings-card{background:#2b2d31!important;border:0!important;border-radius:5px!important}
+.gc-settings-sidebar nav button{border-radius:4px!important}
+.gc-settings-sidebar nav button:hover{background:#35373c!important}
+.gc-settings-sidebar nav button.active{background:#404249!important}
+.gc-notification-center,.gc-context-menu,.gc-emoji-picker,.gc-mention-menu{background:#2b2d31!important;border:1px solid #1f2023!important;border-radius:6px!important;backdrop-filter:none!important}
+.gc-notification-item:hover,.gc-mention-menu button:hover,.gc-mention-menu button.active{background:#383a40!important}
+.gc-category-head{font-size:11px;letter-spacing:.04em;color:#949ba4}
+.gc-category-actions{opacity:0}
+.gc-category-head:hover .gc-category-actions,.gc-category-actions:focus-within{opacity:1}
+.channel-row{border-radius:4px}
+.channel-row:hover{background:#35373c}
+.channel-row>.item{font-size:13px}
+.channel-row>.item.active{background:#404249;color:#fff}
+.channel-row>.item.active .channel-symbol{color:#fff}
+.gc-server-channel-tools{border-bottom:0}
+.gc-add-category{font-family:Arial,Helvetica,sans-serif}
+.gc-friends-page{max-width:none;padding:22px 28px;background:#313338}
+.gc-friends-page-head{border-bottom:1px solid #26272b}
+.gc-friends-page-head h2{font-size:20px}
+.gc-friend-card{border-radius:4px;border-top:1px solid #3a3c42}
+.gc-friend-card:hover{background:#383a40}
+.gc-friend-actions .btn{border-radius:4px}
+.gc-friends-filter input,.gc-add-friend-input{background:#1e1f22;border:0;border-radius:4px}
+.gc-friends-sidebar .item.active{background:#404249}
+.gc-friends-add-nav{background:#5865f2!important}
+.gc-unread-count{border-radius:4px}
+
+/* More compact, consistent responsive behavior */
+@media(max-width:1150px){.shell{grid-template-columns:72px 240px minmax(0,1fr)}}
+@media(max-width:760px){
+ .rail{background:#1e1f22;border-top:1px solid #111214}
+ .side,.side.mobile-open{background:#2b2d31}
+ .main{background:#313338}
+ .top{background:#313338}
+ .messages{padding:14px 12px 18px;gap:13px}
+ .msg{gap:10px}
+ .msg-actions{opacity:1}
+ .composer{padding:0 10px max(10px,env(safe-area-inset-bottom));background:#313338}
+ .composer form{border-radius:8px}
+ .right.mobile-open{background:#2b2d31!important}
+ .gc-friends-page{padding:16px 12px 26px}
+ .modal-bg{backdrop-filter:none}
+}
