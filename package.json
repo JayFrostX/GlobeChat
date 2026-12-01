@@ -1,6 +1,6 @@
 {
   "name": "globechat-desktop",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "private": true,
   "description": "GlobeChat desktop application",
   "main": "desktop/main.cjs",
