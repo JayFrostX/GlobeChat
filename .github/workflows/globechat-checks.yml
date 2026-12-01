@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "app.js"
+      - "styles.css"
       - "index.html"
       - "auth/**"
       - "supabase/migrations/**"
@@ -43,6 +44,8 @@ jobs:
           grep -q "gc_is_server_admin" supabase/migrations/20261130020000_globechat_social_security_hardening.sql
           grep -q "private.gc_start_dm" supabase/migrations/20261130021000_globechat_secure_dm_creation.sql
           grep -q "function startAppRealtime" app.js
+          grep -q "globechat-audit-fixes-20261201-1" index.html
+          grep -q "verifyOtp({token_hash:tokenHash,type})" auth/confirm/index.html
           grep -q "gc-online-presence" app.js
           grep -q "gc_dm_members" app.js
           grep -q "gc_channels" supabase/migrations/20261130022000_globechat_full_app_realtime.sql
