@@ -41,6 +41,12 @@ jobs:
         run: npm install
 
       - name: Build desktop installer
+        env:
+          CSC_LINK: ${{ secrets.MAC_CERTIFICATE_P12_BASE64 }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: npm run dist
 
       - name: Upload platform installer
@@ -79,7 +85,7 @@ jobs:
           body: |
             GlobeChat desktop installers for Windows, macOS and Linux.
 
-            Windows and Linux AppImage builds check GitHub Releases for updates automatically, download updates in the background, and prompt you to restart to install. macOS automatic updates require a code-signed and notarized build.
+            Windows, macOS, and Linux AppImage builds check GitHub Releases for updates automatically, download updates in the background, and prompt you to restart to install. The macOS build is code-signed and notarized when the required Apple Developer secrets are configured in the repository.
 
             - Windows: run the .exe installer.
             - macOS: open the .dmg and move GlobeChat to Applications.
