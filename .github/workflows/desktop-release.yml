@@ -8,8 +8,6 @@ on:
       - 'package.json'
       - 'desktop/**'
       - '.github/workflows/desktop-release.yml'
-    tags:
-      - "desktop-v*"
 
 permissions:
   contents: write
@@ -44,8 +42,7 @@ jobs:
       - name: Build desktop installer
         run: npm run dist
 
-      - name: Upload build artifact
-        if: github.event_name != 'push' || !startsWith(github.ref, 'refs/tags/desktop-v')
+      - name: Upload platform installer
         uses: actions/upload-artifact@v4
         with:
           name: GlobeChat-${{ matrix.artifact }}
@@ -53,14 +50,32 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Publish installers to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/desktop-v')
+  publish:
+    name: Publish GlobeChat desktop release
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Download all platform installers
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publish installers
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            dist/*.exe
-            dist/*.dmg
-            dist/*.zip
-            dist/*.AppImage
-            dist/*.deb
-          generate_release_notes: true
+          tag_name: desktop-v1.0.0
+          target_commitish: main
+          name: GlobeChat Desktop v1.0.0
+          body: |
+            GlobeChat desktop installers for Windows, macOS and Linux.
+
+            - Windows: run the .exe installer.
+            - macOS: open the .dmg and move GlobeChat to Applications.
+            - Linux: run the AppImage (make it executable first) or install the .deb on a compatible Debian/Ubuntu system.
+
+            The desktop app loads the live GlobeChat website and requires an internet connection.
+          files: release-assets/*
+          fail_on_unmatched_files: true
+          make_latest: true
