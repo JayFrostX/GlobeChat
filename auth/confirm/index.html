@@ -22,7 +22,7 @@
     <a id="continue" href="../../" hidden>Continue to GlobeChat</a>
   </main>
   <script type="module">
-    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm';
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm';
     const db=createClient('https://hwfopqsbuibepcafvfvq.supabase.co','sb_publishable_CIqyaJdNMXGd3Gr6r1wOIA_ONTvQdj1');
     const title=document.querySelector('#title');
     const message=document.querySelector('#message');
@@ -34,7 +34,7 @@
       const type=params.get('type');
       if(tokenHash){
         if(type!=='email'&&type!=='signup')throw new Error('This verification link has an unsupported type. Request a fresh signup email.');
-        const {error}=await db.auth.verifyOtp({token_hash:tokenHash,type:'email'});
+        const {error}=await db.auth.verifyOtp({token_hash:tokenHash,type});
         if(error)throw error;
       }
       const {data,error}=await db.auth.getSession();
