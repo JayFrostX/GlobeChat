@@ -1326,3 +1326,11 @@ button:hover{transform:none;filter:none}
  .gc-admin-report{display:grid!important}.gc-admin-report-actions{width:100%}.gc-admin-report-actions select{flex:1;min-width:0}
  .gc-admin-savebar{align-items:stretch;flex-direction:column}.gc-admin-savebar button{width:100%}
 }
+
+/* Message reporting */
+.gc-report-message-preview{padding:12px 14px;margin:0 0 16px;border:1px solid var(--border,#30364a);border-radius:12px;background:rgba(100,140,255,.07)}
+.gc-report-message-preview small,.gc-admin-reported-message>small{display:block;color:var(--muted,#9ba6c5);font-size:11px;font-weight:700;letter-spacing:.06em;margin-bottom:7px}
+.gc-report-message-preview p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:130px;overflow:auto}
+.gc-admin-reported-message{margin:12px 0;padding:12px 14px;border:1px solid var(--border,#30364a);border-left:3px solid var(--accent,#648cff);border-radius:10px;background:rgba(100,140,255,.06)}
+.gc-admin-reported-message blockquote{margin:0 0 8px;padding:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text,#eef1ff)}
+.gc-admin-report .gc-admin-identity>p{overflow-wrap:anywhere}
