@@ -99,7 +99,7 @@ function createWindow() {
 function configureAutoUpdates() {
   if (!app.isPackaged) return;
 
-  autoUpdater.autoDownload = true;
+  // Ask before downloading so users are explicitly told when an update exists.\n  autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = true;
   autoUpdater.allowDowngrade = false;
 
@@ -130,7 +130,7 @@ function configureAutoUpdates() {
     const options = {
       type: 'info',
       title: 'GlobeChat update ready',
-      message: 'GlobeChat ' + info.version + ' is ready to install.',
+      message: 'GlobeChat ' + info.version + ' has finished downloading.',
       detail: notes + '\n\nRestart GlobeChat now to finish installing the update. You can also do this the next time you close the app.',
       buttons: ['Restart now', 'Later'],
       defaultId: 0,
