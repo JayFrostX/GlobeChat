@@ -1154,3 +1154,59 @@ button:hover{transform:none;filter:none}
     min-height:0!important;
   }
 }
+
+
+/* Free Nitro-inspired profile cosmetics */
+.gc-profile-card{position:relative;isolation:isolate;--profile-deep:#141b27;transition:background .2s,border-color .2s}
+.gc-profile-banner{position:relative;overflow:hidden;isolation:isolate;background-size:cover!important;background-position:center!important}
+.gc-profile-effect-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0}
+.gc-profile-theme-midnight{background:linear-gradient(155deg,color-mix(in srgb,var(--profile-accent) 18%,#202431),#111722 60%);border-color:color-mix(in srgb,var(--profile-accent) 50%,#303747)}
+.gc-profile-theme-ocean{background:linear-gradient(155deg,#123e54,#102633 58%,#101923);border-color:#278ca8}
+.gc-profile-theme-sunset{background:linear-gradient(155deg,#6d3046,#30233d 58%,#171827);border-color:#d56b78}
+.gc-profile-theme-forest{background:linear-gradient(155deg,#214b3c,#172e2b 58%,#111e20);border-color:#4eaa7e}
+.gc-profile-theme-rose{background:linear-gradient(155deg,#63334f,#30233b 58%,#1b1929);border-color:#d783b2}
+.gc-profile-theme-neon{background:linear-gradient(155deg,#28245d,#15172e 58%,#101321);border-color:#8d75ff;box-shadow:0 0 24px #755cff35,0 15px 40px #0005}
+.gc-profile-theme-aurora{background:linear-gradient(155deg,#174b55,#29234f 58%,#111a2b);border-color:#58c9bd}
+.gc-profile-theme-ocean .gc-profile-tag{color:#68d8f1}
+.gc-profile-theme-sunset .gc-profile-tag{color:#ff9b8d}
+.gc-profile-theme-forest .gc-profile-tag{color:#7cdda8}
+.gc-profile-theme-rose .gc-profile-tag{color:#f1a4d0}
+.gc-profile-theme-neon .gc-profile-tag{color:#b7a3ff}
+.gc-profile-theme-aurora .gc-profile-tag{color:#8ae8d8}
+.gc-profile-effect-shimmer .gc-profile-effect-layer{opacity:.7;background:linear-gradient(110deg,transparent 15%,#ffffff08 35%,#ffffff55 48%,#ffffff08 60%,transparent 78%);background-size:220% 100%;animation:gc-profile-shimmer 5s linear infinite}
+.gc-profile-effect-aurora .gc-profile-effect-layer{opacity:.8;background:radial-gradient(ellipse at 15% 10%,#5eead455,transparent 52%),radial-gradient(ellipse at 80% 0%,#a78bfa66,transparent 50%),radial-gradient(ellipse at 55% 100%,#38bdf844,transparent 55%);filter:blur(8px);animation:gc-profile-aurora 8s ease-in-out infinite alternate}
+.gc-profile-effect-starlight .gc-profile-effect-layer{opacity:.8;background-image:radial-gradient(circle,#fff 1px,transparent 1.8px),radial-gradient(circle,#b8c8ff 1px,transparent 1.8px);background-size:37px 37px,61px 61px;background-position:0 0,20px 12px;animation:gc-profile-stars 18s linear infinite}
+.gc-profile-effect-embers .gc-profile-effect-layer{opacity:.65;background-image:radial-gradient(circle,#ffd08a 1.5px,transparent 3px),radial-gradient(circle,#ff805d 1px,transparent 2.5px);background-size:47px 53px,73px 67px;animation:gc-profile-embers 7s linear infinite}
+.gc-profile-effect-pulse{animation:gc-profile-card-pulse 4s ease-in-out infinite}
+.gc-profile-effect-pulse .gc-profile-banner{box-shadow:inset 0 0 35px color-mix(in srgb,var(--profile-accent) 35%,transparent)}
+@keyframes gc-profile-shimmer{from{background-position:200% 0}to{background-position:-20% 0}}
+@keyframes gc-profile-aurora{from{transform:translateX(-5%) scale(1)}to{transform:translateX(5%) scale(1.18)}}
+@keyframes gc-profile-stars{from{background-position:0 0,20px 12px}to{background-position:120px -90px,-80px 110px}}
+@keyframes gc-profile-embers{from{background-position:0 80px,30px 130px}to{background-position:0 -80px,30px -130px}}
+@keyframes gc-profile-card-pulse{0%,100%{box-shadow:0 15px 40px #0004}50%{box-shadow:0 15px 42px color-mix(in srgb,var(--profile-accent) 28%,#000)}}
+.gc-profile-avatar{z-index:1}
+.gc-avatar-decoration{position:absolute;z-index:3;inset:-9px;border:3px solid transparent;border-radius:50%;pointer-events:none}
+.gc-decoration-halo{border-color:#ffe8a8;box-shadow:0 0 9px #ffd76a99, inset 0 0 6px #ffd76a55}
+.gc-decoration-crown:before{content:"♛";position:absolute;left:50%;top:-19px;transform:translateX(-50%);font-size:25px;line-height:1;color:#ffd76a;text-shadow:0 2px 7px #000}
+.gc-decoration-orbit{border:2px solid #9ddcff;transform:rotate(-28deg) scaleX(1.16);box-shadow:0 0 8px #71d4ff77}
+.gc-decoration-flame{border-color:#ff824d;box-shadow:0 0 8px #ff5b2e99,inset 0 0 9px #ff9a3d66}
+.gc-decoration-petals:before{content:"✿";position:absolute;right:-10px;top:-8px;color:#ff9bc8;font-size:22px;text-shadow:0 2px 8px #000}
+.gc-decoration-sparkle:before{content:"✦";position:absolute;right:-10px;top:-11px;color:#e7ddff;font-size:23px;text-shadow:0 0 8px #b99aff}
+.gc-profile-nameplate{display:inline-block;max-width:100%;padding:3px 8px;border-radius:7px}
+.gc-profile-nameplate h2{margin:0!important}
+.gc-nameplate-gradient{background:linear-gradient(100deg,color-mix(in srgb,var(--profile-accent) 36%,transparent),transparent);border:1px solid color-mix(in srgb,var(--profile-accent) 35%,transparent)}
+.gc-nameplate-glass{background:#ffffff12;border:1px solid #ffffff20;backdrop-filter:blur(8px)}
+.gc-nameplate-neon{background:#111426;border:1px solid var(--profile-accent);box-shadow:0 0 12px color-mix(in srgb,var(--profile-accent) 45%,transparent)}
+.gc-nameplate-neon h2{text-shadow:0 0 12px var(--profile-accent)}
+.gc-nameplate-gold{background:linear-gradient(110deg,#6c4c1e55,#e7c66b22);border:1px solid #c8a85b;color:#ffe5a0}
+.gc-nameplate-gold h2{color:#ffe5a0}
+.gc-profile-handle{margin:3px 0 1px}
+.gc-cosmetic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin-top:12px}
+.gc-cosmetic-grid .field{min-width:0}
+.gc-cosmetic-grid .field small{display:block;margin-top:5px;line-height:1.4}
+.gc-profile-form select{color-scheme:dark}
+@media(max-width:520px){.gc-cosmetic-grid{grid-template-columns:1fr;gap:0}}
+@media(prefers-reduced-motion:reduce){
+ .gc-profile-effect-layer,.gc-profile-effect-pulse{animation:none!important}
+ .gc-profile-card{transition:none}
+}
