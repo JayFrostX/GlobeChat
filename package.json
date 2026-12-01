@@ -64,26 +64,6 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "GlobeChat"
-    },
-    "linux": {
-      "target": [
-        {
-          "target": "AppImage",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "deb",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "category": "Network",
-      "artifactName": "GlobeChat-${version}-${arch}.${ext}",
-      "maintainer": "GlobeChat Team",
-      "desktopName": "globechat"
     }
   },
   "author": {
