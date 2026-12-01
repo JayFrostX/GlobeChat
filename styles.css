@@ -1173,12 +1173,12 @@ button:hover{transform:none;filter:none}
 .gc-profile-theme-rose .gc-profile-tag{color:#f1a4d0}
 .gc-profile-theme-neon .gc-profile-tag{color:#b7a3ff}
 .gc-profile-theme-aurora .gc-profile-tag{color:#8ae8d8}
-.gc-profile-effect-shimmer .gc-profile-effect-layer{opacity:.7;background:linear-gradient(110deg,transparent 15%,#ffffff08 35%,#ffffff55 48%,#ffffff08 60%,transparent 78%);background-size:220% 100%;animation:gc-profile-shimmer 5s linear infinite}
-.gc-profile-effect-aurora .gc-profile-effect-layer{opacity:.8;background:radial-gradient(ellipse at 15% 10%,#5eead455,transparent 52%),radial-gradient(ellipse at 80% 0%,#a78bfa66,transparent 50%),radial-gradient(ellipse at 55% 100%,#38bdf844,transparent 55%);filter:blur(8px);animation:gc-profile-aurora 8s ease-in-out infinite alternate}
-.gc-profile-effect-starlight .gc-profile-effect-layer{opacity:.8;background-image:radial-gradient(circle,#fff 1px,transparent 1.8px),radial-gradient(circle,#b8c8ff 1px,transparent 1.8px);background-size:37px 37px,61px 61px;background-position:0 0,20px 12px;animation:gc-profile-stars 18s linear infinite}
-.gc-profile-effect-embers .gc-profile-effect-layer{opacity:.65;background-image:radial-gradient(circle,#ffd08a 1.5px,transparent 3px),radial-gradient(circle,#ff805d 1px,transparent 2.5px);background-size:47px 53px,73px 67px;animation:gc-profile-embers 7s linear infinite}
-.gc-profile-effect-pulse{animation:gc-profile-card-pulse 4s ease-in-out infinite}
-.gc-profile-effect-pulse .gc-profile-banner{box-shadow:inset 0 0 35px color-mix(in srgb,var(--profile-accent) 35%,transparent)}
+.gc-profile-effect-playing.gc-profile-effect-shimmer .gc-profile-effect-layer{opacity:.7;background:linear-gradient(110deg,transparent 15%,#ffffff08 35%,#ffffff55 48%,#ffffff08 60%,transparent 78%);background-size:220% 100%;animation:gc-profile-shimmer 5s linear infinite}
+.gc-profile-effect-playing.gc-profile-effect-aurora .gc-profile-effect-layer{opacity:.8;background:radial-gradient(ellipse at 15% 10%,#5eead455,transparent 52%),radial-gradient(ellipse at 80% 0%,#a78bfa66,transparent 50%),radial-gradient(ellipse at 55% 100%,#38bdf844,transparent 55%);filter:blur(8px);animation:gc-profile-aurora 8s ease-in-out infinite alternate}
+.gc-profile-effect-playing.gc-profile-effect-starlight .gc-profile-effect-layer{opacity:.8;background-image:radial-gradient(circle,#fff 1px,transparent 1.8px),radial-gradient(circle,#b8c8ff 1px,transparent 1.8px);background-size:37px 37px,61px 61px;background-position:0 0,20px 12px;animation:gc-profile-stars 18s linear infinite}
+.gc-profile-effect-playing.gc-profile-effect-embers .gc-profile-effect-layer{opacity:.65;background-image:radial-gradient(circle,#ffd08a 1.5px,transparent 3px),radial-gradient(circle,#ff805d 1px,transparent 2.5px);background-size:47px 53px,73px 67px;animation:gc-profile-embers 7s linear infinite}
+.gc-profile-effect-playing.gc-profile-effect-pulse{animation:gc-profile-card-pulse 4s ease-in-out infinite}
+.gc-profile-effect-playing.gc-profile-effect-pulse .gc-profile-banner{box-shadow:inset 0 0 35px color-mix(in srgb,var(--profile-accent) 35%,transparent)}
 @keyframes gc-profile-shimmer{from{background-position:200% 0}to{background-position:-20% 0}}
 @keyframes gc-profile-aurora{from{transform:translateX(-5%) scale(1)}to{transform:translateX(5%) scale(1.18)}}
 @keyframes gc-profile-stars{from{background-position:0 0,20px 12px}to{background-position:120px -90px,-80px 110px}}
@@ -1207,6 +1207,15 @@ button:hover{transform:none;filter:none}
 .gc-profile-form select{color-scheme:dark}
 @media(max-width:520px){.gc-cosmetic-grid{grid-template-columns:1fr;gap:0}}
 @media(prefers-reduced-motion:reduce){
- .gc-profile-effect-layer,.gc-profile-effect-pulse{animation:none!important}
+ .gc-profile-effect-layer,.gc-profile-effect-playing.gc-profile-effect-pulse{animation:none!important}
  .gc-profile-card{transition:none}
 }
+
+
+/* Compact cosmetic nameplates in member and friend lists */
+.gc-list-nameplate{display:inline-block;max-width:100%;padding:1px 5px;margin:0 2px 0 0;border-radius:4px;vertical-align:middle;font-size:inherit;font-weight:650;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gc-list-nameplate.gc-nameplate-classic{background:transparent;border:1px solid transparent;padding-left:0}
+.gc-friend-identity>span{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:2px}
+.gc-friends-dm-item .gc-list-nameplate{font-size:12px}
+.member .gc-list-nameplate{min-width:0}
+@media(prefers-reduced-motion:reduce){.gc-profile-effect-playing .gc-profile-effect-layer,.gc-profile-effect-playing.gc-profile-effect-pulse{animation:none!important}}
