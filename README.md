@@ -26,3 +26,18 @@ Voice rooms use peer-to-peer WebRTC mesh with Supabase Realtime broadcast signal
 
 ## Production follow-ups
 Configure TURN/SFU infrastructure for reliable group voice, enable Supabase leaked-password protection, add automated browser/E2E tests, add rate limits and abuse reporting, and configure backups/monitoring.
+
+## Desktop app (Electron)
+GlobeChat also has a downloadable Electron desktop wrapper for Windows, macOS, and Linux. The desktop app opens the hosted GlobeChat site in a dedicated, hardened desktop window and uses the same Supabase accounts, servers, messages, and backend as the web app.
+
+### Build locally
+1. Install Node.js 22 or newer.
+2. Run `npm install`.
+3. Run `npm start` to open the desktop wrapper.
+4. Run `npm run dist` to package an installer for your current operating system.
+
+### Build installers with GitHub Actions
+- Open **Actions → GlobeChat desktop builds → Run workflow** to build Windows, macOS, and Linux artifacts. Download the three platform artifacts from the completed workflow run.
+- Push a tag named `desktop-v1.0.0` (increment the version for future releases) to create a GitHub Release containing the Windows `.exe`, macOS `.dmg` / `.zip`, and Linux `.AppImage` / `.deb` installers.
+
+The desktop wrapper currently loads the live GitHub Pages site, so an internet connection and the hosted GlobeChat site are required. App builds do not contain a separate offline copy of the web app. macOS distribution is not code-signed or notarized yet, so Gatekeeper may show an additional warning when opening a locally built or unsigned release.
