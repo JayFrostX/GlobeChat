@@ -972,3 +972,66 @@ button:hover{transform:none;filter:none}
  .gc-friends-page{padding:16px 12px 26px}
  .modal-bg{backdrop-filter:none}
 }
+
+
+/* Discord-style server settings window: persistent category sidebar + focused content */
+.gc-server-settings-overlay{place-items:center!important;padding:3vh 2vw!important;background:#000c!important;backdrop-filter:none!important}
+.gc-server-settings-window{position:relative;width:min(1080px,96vw)!important;height:min(760px,92vh)!important;max-height:92vh!important;max-width:1080px!important;padding:0!important;overflow:hidden!important;border:1px solid #1f2023!important;border-radius:8px!important;background:#313338!important;box-shadow:0 18px 60px #000a!important}
+.gc-server-settings-window>div:first-child{position:absolute;z-index:5;top:10px;right:12px;margin:0!important}
+.gc-server-settings-window>div:first-child h2{display:none}
+.gc-server-settings-window>div:first-child #close{width:30px;height:30px;border:1px solid #4b4d54;border-radius:50%;background:#232428;color:#b5bac1;font-size:21px;line-height:1}
+.gc-server-settings-window>div:first-child #close:hover{border-color:#f23f43;background:#da373c;color:white}
+.gc-server-settings-layout{display:grid;grid-template-columns:230px minmax(0,1fr);width:100%;height:100%;min-height:0}
+.gc-server-settings-sidebar{min-width:0;overflow-y:auto;padding:20px 10px 18px 16px;background:#2b2d31;border-right:1px solid #1f2023;scrollbar-width:thin}
+.gc-server-settings-server{display:flex;align-items:center;gap:10px;min-height:58px;padding:0 8px 15px;margin-bottom:12px;border-bottom:1px solid #3b3d43}
+.gc-server-settings-server>img,.gc-server-settings-server>span{width:38px;height:38px;flex:none;display:grid;place-items:center;object-fit:cover;border-radius:11px;background:#5865f2;color:white;font-weight:800}
+.gc-server-settings-server>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.gc-server-settings-server b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f2f3f5;font-size:13px}
+.gc-server-settings-server small{color:#949ba4;font-size:11px}
+.gc-server-settings-group{margin:14px 0 18px}
+.gc-server-settings-group h4{margin:0 8px 6px;color:#949ba4;font-size:10px;font-weight:800;letter-spacing:.08em}
+.gc-server-settings-group button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;margin:1px 0;padding:7px 9px;border:0;border-radius:4px;background:transparent;color:#b5bac1;text-align:left;font:500 13px Arial,Helvetica,sans-serif;cursor:pointer}
+.gc-server-settings-group button>span:first-child{width:16px;color:#949ba4;text-align:center;font-size:14px}
+.gc-server-settings-group button:hover{background:#35373c;color:#f2f3f5}
+.gc-server-settings-group button.active{background:#404249;color:#fff;font-weight:600}
+.gc-server-settings-group button.active>span:first-child{color:#fff}
+.gc-server-settings-group:last-child button{color:#f23f43}
+.gc-server-settings-group:last-child button:hover{background:#da373c;color:#fff}
+.gc-server-settings-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:#313338}
+.gc-server-settings-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:none;min-height:72px;padding:15px 54px 13px 26px;border-bottom:1px solid #26272b}
+.gc-server-settings-heading h2{margin:0 0 4px;color:#f2f3f5;font:700 19px Arial,Helvetica,sans-serif;letter-spacing:0}
+.gc-server-settings-heading p{margin:0;color:#949ba4;font-size:11px}
+.gc-server-settings-close-hint{color:#949ba4;font-size:10px;white-space:nowrap}
+.gc-server-settings-full #gc-server-settings-panel{flex:1;min-height:0;max-height:none!important;overflow-y:auto;padding:20px 26px 30px;overscroll-behavior:contain}
+.gc-server-settings-full .gc-settings-card{margin:0 0 16px;padding:18px 20px;border:1px solid #3f4147;border-radius:6px;background:#2b2d31;box-shadow:none}
+.gc-server-settings-full .gc-settings-card h3{margin:0 0 14px;color:#f2f3f5;font-size:14px;font-weight:700;letter-spacing:0}
+.gc-server-settings-full .field{margin:14px 0}
+.gc-server-settings-full .field label,.gc-server-settings-full .gc-art-actions label{color:#b5bac1;font-size:11px;font-weight:700;letter-spacing:0}
+.gc-server-settings-full .gc-settings-card input,.gc-server-settings-full .gc-settings-card select{min-height:38px;padding:9px 11px;border:1px solid #1f2023;border-radius:4px;background:#1e1f22;color:#f2f3f5}
+.gc-server-settings-full .gc-settings-card input:focus,.gc-server-settings-full .gc-settings-card select:focus{border-color:#5865f2;outline:1px solid #5865f2}
+.gc-server-settings-full .gc-server-art-preview{min-height:160px;margin:0 0 16px;border:0;border-radius:6px;background-color:#232428}
+.gc-server-settings-full .gc-server-art-icon{border:4px solid #313338;border-radius:14px}
+.gc-server-settings-full .gc-art-actions{gap:18px}
+.gc-server-settings-full .gc-custom-role{border-color:#3f4147}
+.gc-server-settings-full .gc-custom-role .btn{min-height:32px;padding:6px 10px}
+.gc-server-settings-full .role-row{border-color:#3f4147}
+.gc-server-settings-full .gc-invite-code{background:#1e1f22;border:1px dashed #5865f2;border-radius:4px}
+.gc-server-settings-full .btn{border-radius:4px}
+@media(max-width:760px){
+ .gc-server-settings-overlay{place-items:stretch!important;padding:0!important}
+ .gc-server-settings-window{width:100%!important;height:100dvh!important;max-height:100dvh!important;max-width:none!important;border:0!important;border-radius:0!important}
+ .gc-server-settings-layout{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .gc-server-settings-sidebar{display:flex;align-items:flex-start;gap:8px;overflow-x:auto;overflow-y:hidden;padding:9px 12px;background:#2b2d31;border-right:0;border-bottom:1px solid #1f2023;scrollbar-width:none}
+ .gc-server-settings-sidebar::-webkit-scrollbar{display:none}
+ .gc-server-settings-server{display:none}
+ .gc-server-settings-group{display:flex;align-items:center;gap:4px;flex:none;margin:0}
+ .gc-server-settings-group h4{display:none}
+ .gc-server-settings-group button{width:auto;min-height:36px;white-space:nowrap;padding:7px 10px;font-size:12px}
+ .gc-server-settings-group button>span:first-child{display:none}
+ .gc-server-settings-heading{min-height:62px;padding:12px 48px 10px 15px}
+ .gc-server-settings-heading h2{font-size:17px}
+ .gc-server-settings-close-hint{display:none}
+ .gc-server-settings-full #gc-server-settings-panel{padding:14px 12px 28px}
+ .gc-server-settings-full .gc-settings-card{padding:14px}
+ .gc-server-settings-full .gc-art-actions{grid-template-columns:1fr}
+}
