@@ -81,8 +81,13 @@
         }
       ],
       "category": "Network",
-      "artifactName": "GlobeChat-${version}-${arch}.${ext}"
+      "artifactName": "GlobeChat-${version}-${arch}.${ext}",
+      "maintainer": "GlobeChat Team",
+      "desktopName": "globechat"
     }
   },
-  "author": "GlobeChat Team"
+  "author": {
+    "name": "GlobeChat Team",
+    "email": "noreply@github.com"
+  }
 }
