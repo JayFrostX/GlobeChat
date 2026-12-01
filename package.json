@@ -12,7 +12,8 @@
   "devDependencies": {
     "electron": "^39.2.7",
     "electron-builder": "^26.0.12",
-    "sharp": "^0.34.5"
+    "sharp": "^0.34.5",
+    "png-to-ico": "^3.0.1"
   },
   "build": {
     "appId": "com.globechat.desktop",
@@ -48,7 +49,8 @@
         "NSCameraUsageDescription": "GlobeChat uses your camera when you choose to turn on video in a call.",
         "NSMicrophoneUsageDescription": "GlobeChat uses your microphone so you can talk in voice channels and calls.",
         "NSScreenCaptureDescription": "GlobeChat can share your screen when you choose to share it in a call."
-      }
+      },
+      "icon": "build/icon.icns"
     },
     "win": {
       "target": [
@@ -59,7 +61,8 @@
           ]
         }
       ],
-      "artifactName": "GlobeChat-Setup-${version}.${ext}"
+      "artifactName": "GlobeChat-Setup-${version}.${ext}",
+      "icon": "build/icon.ico"
     },
     "nsis": {
       "oneClick": false,
@@ -69,7 +72,9 @@
       "createStartMenuShortcut": true,
       "shortcutName": "GlobeChat"
     },
-    "icon": "build/icon.png"
+    "linux": {
+      "icon": "build/icon.png"
+    }
   },
   "author": {
     "name": "GlobeChat Team",
