@@ -9,6 +9,11 @@ create table if not exists public.gc_user_blocks (
  constraint gc_user_blocks_blocked_profile_fkey foreign key (blocked_id) references public.gc_profiles(id) on delete cascade
 );
 create index if not exists gc_user_blocks_blocked_idx on public.gc_user_blocks(blocked_id);
+-- Preserve legacy blocked relationships as directional block records.
+insert into public.gc_user_blocks(blocker_id,blocked_id)
+select addressee_id,requester_id from public.gc_friendships where status='blocked'
+on conflict(blocker_id,blocked_id) do nothing;
+delete from public.gc_friendships where status='blocked';
 alter table public.gc_user_blocks enable row level security;
 drop policy if exists gc_user_blocks_read_own on public.gc_user_blocks;
 create policy gc_user_blocks_read_own on public.gc_user_blocks for select to authenticated using ((select auth.uid())=blocker_id);
