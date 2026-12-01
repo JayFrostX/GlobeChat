@@ -1,4 +1,5 @@
 const { app, BrowserWindow, shell, session } = require('electron');
+const path = require('node:path');
 
 const APP_URL = 'https://jayfrostx.github.io/GlobeChat/';
 const APP_ORIGIN = new URL(APP_URL).origin;
@@ -63,6 +64,7 @@ function createWindow() {
     show: false,
     backgroundColor: '#10131b',
     title: 'GlobeChat',
+    icon: path.join(__dirname, '../build/icon.png'),
     autoHideMenuBar: true,
     webPreferences: {
       nodeIntegration: false,
