@@ -1086,3 +1086,71 @@ button:hover{transform:none;filter:none}
     overflow-y:scroll!important;
   }
 }
+
+
+/* Make the server-settings scroll containers size against the modal, not content */
+.modal-bg.gc-server-settings-overlay{
+  position:fixed!important;
+  inset:0!important;
+  display:grid!important;
+  overflow:hidden!important;
+}
+.gc-server-settings-overlay>.gc-server-settings-window{
+  display:flex!important;
+  flex-direction:column!important;
+  height:92vh!important;
+  max-height:92vh!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+.gc-server-settings-window>.gc-server-settings{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+.gc-server-settings-full>.gc-server-settings-layout{
+  display:grid!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+.gc-server-settings-main{
+  display:flex!important;
+  flex-direction:column!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+.gc-server-settings-full #gc-server-settings-panel{
+  display:block!important;
+  flex:1 1 0!important;
+  width:100%!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  scrollbar-width:auto!important;
+  scrollbar-color:#6b6e76 #232428!important;
+}
+@media(max-width:760px){
+  .gc-server-settings-overlay>.gc-server-settings-window{
+    height:100dvh!important;
+    max-height:100dvh!important;
+  }
+  .gc-server-settings-layout{
+    grid-template-rows:auto minmax(0,1fr)!important;
+  }
+  .gc-server-settings-full #gc-server-settings-panel{
+    height:0!important;
+    min-height:0!important;
+  }
+}
