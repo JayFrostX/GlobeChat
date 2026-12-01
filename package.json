@@ -1,6 +1,6 @@
 {
   "name": "globechat-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "GlobeChat desktop application",
   "main": "desktop/main.cjs",
@@ -13,7 +13,8 @@
     "electron": "^39.2.7",
     "electron-builder": "^26.0.12",
     "sharp": "^0.34.5",
-    "png-to-ico": "^3.0.1"
+    "png-to-ico": "^3.0.1",
+    "electron-updater": "^6.6.2"
   },
   "build": {
     "appId": "com.globechat.desktop",
@@ -74,7 +75,14 @@
     },
     "linux": {
       "icon": "build/icon.png"
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "JayFrostX",
+        "repo": "GlobeChat"
+      }
+    ]
   },
   "author": {
     "name": "GlobeChat Team",
