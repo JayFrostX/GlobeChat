@@ -318,9 +318,19 @@ async function flushLiveRefresh(){
   const me=await db.from('gc_profiles').select('*').eq('id',user.id).maybeSingle();
   if(!me.error&&me.data){
    profile=me.data;
+   const accountStatus=profile.platform_status||'active';
+   const suspendedActive=accountStatus==='suspended'&&(!profile.platform_suspended_until||new Date(profile.platform_suspended_until).getTime()>Date.now());
+   if(accountStatus==='banned'||suspendedActive){
+    const reason=profile.platform_status_reason||'Your account is currently restricted.';
+    await db.auth.signOut();
+    user=null;
+    if(appRoot)appRoot.innerHTML='<div class="startup"><div class="startup-mark"><img src="./assets/globechat-logo.svg" alt="GlobeChat"></div><h2>Account '+(accountStatus==='banned'?'banned':'suspended')+'</h2><p class="muted">'+esc(reason)+'</p></div>';
+    return;
+   }
    const meBox=$('.me');
-   if(meBox)meBox.innerHTML=avatar(profile)+'<div style="flex:1;min-width:0"><b>'+esc(profile.display_name)+'</b><div class="muted">@'+esc(profile.username)+'</div></div><button class="link" id="profile" title="Customize profile">♙</button><button class="link" id="user-settings" title="User settings">⚙</button><button class="link gc-platform-admin-trigger" id="platform-admin" title="GlobeChat Headquarters" hidden>♛</button><button class="link" id="logout" title="Log out">⇥</button>';
+   if(meBox)meBox.innerHTML=avatar(profile)+'<div style="flex:1;min-width:0"><b>'+esc(profile.display_name)+'</b><div class="muted">@'+esc(profile.username)+'</div></div><button class="link" id="profile" title="Customize profile">♙</button><button class="link" id="user-settings" title="User settings">⚙</button><button class="link gc-platform-admin-trigger" id="platform-admin" title="GlobeChat Headquarters" '+(platformAdmin?'':'hidden')+'>♛</button><button class="link" id="logout" title="Log out">⇥</button>';
    $('#profile')?.addEventListener('click',profileModal);$('#user-settings')?.addEventListener('click',settingsModal);
+   $('#platform-admin')?.addEventListener('click',openPlatformAdmin);
    $('#logout')?.addEventListener('click',async()=>{await db.auth.signOut();user=null;auth()});
   }
  }
