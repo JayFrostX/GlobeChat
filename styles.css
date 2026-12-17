@@ -1620,3 +1620,37 @@ button:hover{transform:none;filter:none}
 :root[data-background-theme] .modal-bg { background-color:color-mix(in srgb,var(--bg) 82%,transparent)!important; }
 :root[data-background-theme] .side header,
 :root[data-background-theme] .gc-settings-main header { background-color:var(--surface)!important; }
+
+
+/* User-configurable background gradients. Only background layers are affected. */
+:root[data-background-theme="gradient"],
+:root[data-background-theme="custom-gradient"] {
+  --bg:var(--gc-gradient-start,#182848);
+  --surface:color-mix(in srgb,var(--gc-gradient-start,#182848) 78%,#000 22%);
+  --surface-2:color-mix(in srgb,var(--gc-gradient-start,#182848) 52%,var(--gc-gradient-end,#4b6cb7) 48%);
+  --surface-3:color-mix(in srgb,var(--gc-gradient-start,#182848) 35%,var(--gc-gradient-end,#4b6cb7) 65%);
+}
+:root[data-background-theme="gradient"] body,
+:root[data-background-theme="gradient"] #app,
+:root[data-background-theme="custom-gradient"] body,
+:root[data-background-theme="custom-gradient"] #app,
+:root[data-background-theme="gradient"] .shell,
+:root[data-background-theme="custom-gradient"] .shell {
+  background:linear-gradient(var(--gc-gradient-angle,135deg),var(--gc-gradient-start,#182848),var(--gc-gradient-end,#4b6cb7))!important;
+}
+:root[data-background-theme="gradient"] .main,
+:root[data-background-theme="gradient"] .messages,
+:root[data-background-theme="gradient"] .gc-settings-main,
+:root[data-background-theme="gradient"] .gc-settings-window,
+:root[data-background-theme="custom-gradient"] .main,
+:root[data-background-theme="custom-gradient"] .messages,
+:root[data-background-theme="custom-gradient"] .gc-settings-main,
+:root[data-background-theme="custom-gradient"] .gc-settings-window {
+  background:linear-gradient(var(--gc-gradient-angle,135deg),var(--surface),var(--surface-2))!important;
+}
+.gc-gradient-editor{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.gc-gradient-editor[hidden]{display:none!important}
+.gc-gradient-preview{height:82px;border:1px solid #ffffff30;border-radius:12px;background:linear-gradient(var(--gc-gradient-angle,135deg),var(--gc-gradient-start,#182848),var(--gc-gradient-end,#4b6cb7));box-shadow:inset 0 0 0 1px #0002}
+.gc-gradient-colors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gc-gradient-colors>div{display:grid;gap:6px;min-width:0}
+.gc-gradient-editor input[type=color]{width:100%;height:42px;padding:3px;border-radius:9px}
