@@ -1654,3 +1654,43 @@ button:hover{transform:none;filter:none}
 .gc-gradient-colors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gc-gradient-colors>div{display:grid;gap:6px;min-width:0}
 .gc-gradient-editor input[type=color]{width:100%;height:42px;padding:3px;border-radius:9px}
+
+
+/* Gradient theme refinement: keep the gradient continuous instead of creating
+   harsh, unrelated color blocks in the navigation and chat panels. */
+:root[data-background-theme="gradient"] .shell,
+:root[data-background-theme="custom-gradient"] .shell {
+  background:linear-gradient(var(--gc-gradient-angle,135deg),var(--gc-gradient-start,#182848),var(--gc-gradient-end,#4b6cb7))!important;
+}
+:root[data-background-theme="gradient"] .rail,
+:root[data-background-theme="gradient"] .side,
+:root[data-background-theme="gradient"] .right,
+:root[data-background-theme="custom-gradient"] .rail,
+:root[data-background-theme="custom-gradient"] .side,
+:root[data-background-theme="custom-gradient"] .right {
+  background:rgba(8,12,22,.66)!important;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+:root[data-background-theme="gradient"] .main,
+:root[data-background-theme="gradient"] .messages,
+:root[data-background-theme="custom-gradient"] .main,
+:root[data-background-theme="custom-gradient"] .messages {
+  background:transparent!important;
+}
+:root[data-background-theme="gradient"] .top,
+:root[data-background-theme="gradient"] .composer,
+:root[data-background-theme="gradient"] .composer form,
+:root[data-background-theme="gradient"] .me,
+:root[data-background-theme="custom-gradient"] .top,
+:root[data-background-theme="custom-gradient"] .composer,
+:root[data-background-theme="custom-gradient"] .composer form,
+:root[data-background-theme="custom-gradient"] .me {
+  background:rgba(8,12,22,.34)!important;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+:root[data-background-theme="gradient"] .gc-settings-window,
+:root[data-background-theme="custom-gradient"] .gc-settings-window {
+  background:linear-gradient(155deg,rgba(12,17,29,.96),rgba(20,25,40,.94))!important;
+}
