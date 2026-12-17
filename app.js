@@ -1,16 +1,23 @@
-// Load Supabase with a bounded CDN fallback. A stalled module CDN otherwise prevents boot() from ever running.
-async function loadSupabaseClient(){
- let firstTimer;
+// Bound both CDN imports: an unbounded fallback leaves the page on its generic 25-second loading screen.
+async function importWithTimeout(url,label,ms=8000){
+ let timer;
  try{
-  const mod=await Promise.race([
-   import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm'),
-   new Promise((_,reject)=>{firstTimer=setTimeout(()=>reject(new Error('Primary Supabase CDN timed out')),7000)})
+  return await Promise.race([
+   import(url),
+   new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+' timed out after '+Math.round(ms/1000)+' seconds')),ms)})
   ]);
-  clearTimeout(firstTimer);return mod;
+ }finally{clearTimeout(timer)}
+}
+async function loadSupabaseClient(){
+ try{
+  return await importWithTimeout('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm','Primary Supabase CDN');
  }catch(primaryError){
-  clearTimeout(firstTimer);
   console.warn('Primary Supabase CDN unavailable; trying fallback:',primaryError);
-  return await import('https://esm.sh/@supabase/supabase-js@2.119.2');
+  try{
+   return await importWithTimeout('https://esm.sh/@supabase/supabase-js@2.119.2','Fallback Supabase CDN');
+  }catch(fallbackError){
+   throw new Error('Could not download the Supabase connection library. Primary CDN: '+(primaryError?.message||primaryError)+'. Fallback CDN: '+(fallbackError?.message||fallbackError)+'. Check your network, DNS, firewall, or content-blocking extensions and retry.');
+  }
  }
 }
 let createClient;
