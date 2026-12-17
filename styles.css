@@ -1583,3 +1583,40 @@ button:hover{transform:none;filter:none}
   .shell > .right.mobile-open { bottom: calc(58px + env(safe-area-inset-bottom)) !important; }
   .shell > .rail > button, .shell > .rail #server-icons button { flex-basis: 38px !important; width: 38px !important; height: 38px !important; }
 }
+
+
+/* Background-only appearance palettes. Foreground/text/accent colors are intentionally untouched. */
+:root[data-background-theme="dark"] {
+  --bg:#0b0e14; --surface:#111722; --surface-2:#171f2d; --surface-3:#202b3c;
+}
+:root[data-background-theme="ash"] {
+  --bg:#232428; --surface:#2b2d31; --surface-2:#303238; --surface-3:#383a42;
+}
+:root[data-background-theme="onyx"] {
+  --bg:#111214; --surface:#18191c; --surface-2:#202125; --surface-3:#292a30;
+}
+:root[data-background-theme="midnight"] {
+  --bg:#000000; --surface:#050505; --surface-2:#0a0a0a; --surface-3:#111111;
+}
+:root[data-background-theme] body,
+:root[data-background-theme] #app { background-color:var(--bg)!important; }
+:root[data-background-theme] .shell { background:var(--bg)!important; }
+:root[data-background-theme] .rail,
+:root[data-background-theme] .side,
+:root[data-background-theme] .right,
+:root[data-background-theme] .gc-settings-sidebar { background-color:var(--surface)!important; }
+:root[data-background-theme] .main,
+:root[data-background-theme] .messages,
+:root[data-background-theme] .gc-settings-main,
+:root[data-background-theme] .gc-settings-window { background-color:var(--surface)!important; }
+:root[data-background-theme] .top,
+:root[data-background-theme] .me,
+:root[data-background-theme] .gc-settings-card,
+:root[data-background-theme] .gc-settings-content { background-color:var(--surface-2)!important; }
+:root[data-background-theme] .composer form,
+:root[data-background-theme] .modal,
+:root[data-background-theme] .gc-settings-row,
+:root[data-background-theme] .gc-settings-control { background-color:var(--surface-3)!important; }
+:root[data-background-theme] .modal-bg { background-color:color-mix(in srgb,var(--bg) 82%,transparent)!important; }
+:root[data-background-theme] .side header,
+:root[data-background-theme] .gc-settings-main header { background-color:var(--surface)!important; }
