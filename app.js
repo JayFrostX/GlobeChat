@@ -160,7 +160,9 @@ function auth(){
  $('#auth').addEventListener('submit',e=>{e.preventDefault();submitAuth()});
  $('#auth').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();submitAuth()}});
 }
+let startupStep='initializing GlobeChat';
 function startupPhase(message){
+ startupStep=message;
  const p=$('#startup-progress');if(p)p.textContent=message;
 }
 function startupTimeout(promise,phase,ms=15000){
@@ -204,7 +206,8 @@ async function boot(){
   if(servers.length){startupPhase('Opening your first server…');await startupTimeout(chooseServer(servers[0].id),'opening your first server');}
  }catch(err){
   console.error('GlobeChat startup failed:',err);
-  const message=err?.message||String(err);
+  const rawMessage=err?.message||String(err);
+  const message=rawMessage==='Failed to fetch'?'Network request failed while '+startupStep.toLowerCase()+'. Check that Supabase is reachable from this browser; DNS, firewall, VPN, or privacy extensions can block the request.':rawMessage;
   const root=$('#app');
   if(root)root.innerHTML='<div class="startup"><div class="startup-mark"><img src="./assets/globechat-logo.svg" alt="GlobeChat"></div><h2>GlobeChat could not finish loading</h2><p class="muted">The app reached an error while connecting. Your account and messages have not been deleted.</p><div class="startup-error">'+esc(message)+'</div><div class="startup-actions"><button class="btn" id="startup-retry">Try again</button><button class="btn secondary" id="startup-signout">Sign out</button></div><p class="muted">If this keeps happening, copy the error above when asking for help.</p></div>';
   $('#startup-retry')?.addEventListener('click',()=>boot());
