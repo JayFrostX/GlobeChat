@@ -34,7 +34,7 @@ let user,profile,servers=[],server,channels=[],channelCategories=[],serverRoles=
 
 // GlobeChat client preferences (device-local; never store passwords or secrets here)
 const SETTINGS_KEY='gc-settings-v1';
-const defaultSettings={theme:'dark',backgroundTheme:'dark',accent:'#648cff',density:'comfortable',fontScale:'100',reduceMotion:false,enterToSend:true,showOnline:true,desktopNotifications:false,soundEffects:true,echoCancellation:true,noiseSuppression:true,autoGainControl:true,voiceInput:'',voiceOutput:'',autoplayMedia:true};
+const defaultSettings={theme:'dark',backgroundTheme:'dark',gradientStart:'#182848',gradientEnd:'#4b6cb7',gradientAngle:135,accent:'#648cff',density:'comfortable',fontScale:'100',reduceMotion:false,enterToSend:true,showOnline:true,desktopNotifications:false,soundEffects:true,echoCancellation:true,noiseSuppression:true,autoGainControl:true,voiceInput:'',voiceOutput:'',autoplayMedia:true};
 const defaultNotifPrefs={desktop:false,sound:true,soundVolume:65,dndUntil:null,messageMode:'all',dmNotifications:true,mentionNotifications:true,friendNotifications:true,showPreviews:true,badge:true,flashTaskbar:true};
 let notifPrefs={...defaultNotifPrefs},notificationRows=[],notificationSub=null,notificationPanel=null,notifOverrides=new Map(),unreadByChannel=new Map(),unreadDMCount=0,notificationAudioContext=null,notificationSoundPending=false,notificationSoundPendingForce=false,playedNotificationIds=new Set();
 let appSettings={...defaultSettings};
