@@ -61,7 +61,7 @@ jobs:
           grep -q "list_available_commands" app.js
           grep -q "interactionCreate" sdk/discord-bridge.mjs
           grep -q "ack_events" sdk/discord-bridge.cjs
-          grep -q "globechat_bot_platform" supabase/migrations/20261218030836_globechat_bot_platform.sql
+          grep -q "create table if not exists public.gc_bots" supabase/migrations/20261218030836_globechat_bot_platform.sql
           grep -q "gc_bot_commands_server_name_idx" supabase/migrations/20261218031359_globechat_bot_interactions.sql
           grep -q "gc_channels" supabase/migrations/20261130022000_globechat_full_app_realtime.sql
           grep -q "gc_channel_categories" app.js
