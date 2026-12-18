@@ -38,7 +38,8 @@ class GlobeChatMessage {
     this.channel=client.channel(this.channelId,this.guildId);
   }
   reply(content){return this.channel.send(content);}
-  edit(content){return this.client.request("edit_message",{message_id:this.id,content:embedPayload(content)}).then(result=>Object.assign(this,result.message||{}));}\n  delete(){return Promise.reject(new Error("Message deletion is not available in the GlobeChat bot API yet."));}
+  edit(content){return this.client.request("edit_message",{message_id:this.id,content:embedPayload(content)}).then(result=>Object.assign(this,result.message||{}));}
+  delete(){return Promise.reject(new Error("Message deletion is not available in the GlobeChat bot API yet."));}
 }
 
 class GlobeChatInteraction {
