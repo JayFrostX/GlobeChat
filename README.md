@@ -53,7 +53,7 @@ GlobeChat's compatibility bridge lets one command-handler codebase run on either
 2. Change only the import source from `discord.js` to the bridge file. ESM bots use `./sdk/discord-bridge.mjs`; CommonJS bots use `require("./sdk/discord-bridge.cjs")`. Keep the same imported classes and bot handlers.
 3. Choose the platform and token in the environment. The command handlers and event handlers can stay the same.
 
-For GlobeChat, set `GLOBECHAT_PLATFORM=globechat` and `GLOBECHAT_BOT_TOKEN=gcb_...`. For Discord, set `GLOBECHAT_PLATFORM=discord` and `DISCORD_TOKEN=...`, then pass that token to `client.login()`. Discord remains the default if the platform variable is omitted.
+For GlobeChat, set `GLOBECHAT_PLATFORM=globechat` and `GLOBECHAT_BOT_TOKEN=gcb_...`. For Discord, set `GLOBECHAT_PLATFORM=discord` and keep your existing `DISCORD_TOKEN`. The bridge automatically selects `GLOBECHAT_BOT_TOKEN` in GlobeChat mode, so your existing `client.login(process.env.DISCORD_TOKEN)` line can remain unchanged. Discord remains the default if the platform variable is omitted.
 
 ```js
 import { Client, GatewayIntentBits, SlashCommandBuilder } from "./sdk/discord-bridge.mjs";
