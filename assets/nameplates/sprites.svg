@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="gradient" viewBox="0 0 24 24"><path d="M12 1.8 14.7 7l5.7.8-4.1 4 1 5.7-5.3-2.7-5.1 2.7 1-5.7-4.2-4L9.4 7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7zM7 8l5-3 5 3-5 3zM7 8v7l5 3 5-3V8" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="neon" viewBox="0 0 24 24"><path d="m13 1-9 13h7l-1 9 10-14h-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="gold" viewBox="0 0 24 24"><path d="m12 2 2.4 5 5.5.8-4 3.9.9 5.6-4.8-2.6-4.9 2.6.9-5.6-4-3.9 5.5-.8zM5 19h14M8 22h8" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+<symbol id="inferno" viewBox="0 0 24 24"><path d="M13 2c1 5-3 5-2 9 1-2 3-2 4-5 4 4 6 8 3 13-3 5-12 4-13-2-1-4 2-7 5-10 0 4 1 5 2 6 2-4 0-7 1-11z" stroke="currentColor" stroke-width="1.4" fill="none"/></symbol>
+<symbol id="ocean" viewBox="0 0 24 24"><path d="M2 9c3-3 6-3 10 0s7 3 10 0M2 14c3-3 6-3 10 0s7 3 10 0M2 19c3-3 6-3 10 0s7 3 10 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="emerald" viewBox="0 0 24 24"><path d="m12 2 8 5-2 10-6 5-6-5L4 7zM4 7l8 4 8-4M12 11v11M8 4l4 7 4-7" stroke="currentColor" stroke-width="1.4" fill="none"/></symbol>
+<symbol id="celestial" viewBox="0 0 24 24"><path d="m12 1 2.1 7.1L21 12l-6.9 3.9L12 23l-2.1-7.1L3 12l6.9-3.9z" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="sakura" viewBox="0 0 24 24"><path d="M12 11c-4-8-9-3-5 1-7 2-3 8 2 5 0 7 7 7 6 1 5 4 9-2 3-5 5-5-1-9-5-2z" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="obsidian" viewBox="0 0 24 24"><path d="m12 2 8 5-2 11-6 4-6-4L4 7zM4 7l8 4 8-4M12 11v11M8 4l4 7 4-7" stroke="currentColor" stroke-width="1.4" fill="none"/></symbol>
+<symbol id="arcade" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM7 7h10v7H7zM9 17h2m3 0h2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M9 9v3m-1.5-1.5h3M14 10h.1m2 2h.1" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
