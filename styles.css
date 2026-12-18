@@ -1951,3 +1951,45 @@ button:hover{transform:none;filter:none}
  .gc-profile-modal-bg>.modal{max-height:calc(100dvh - 16px);overflow-x:hidden;overflow-y:auto}
  .gc-profile-modal-bg .gc-profile-pane-wrap{max-height:48dvh;overflow-y:auto}
 }
+
+
+/* Profile editor: use one guaranteed vertical scroll container */
+.gc-profile-modal-bg>.modal{
+ display:flex!important;
+ flex-direction:column!important;
+ height:min(92dvh,900px)!important;
+ max-height:calc(100dvh - 24px)!important;
+ min-height:0!important;
+ overflow:hidden!important;
+}
+.gc-profile-modal-bg>.modal>div:first-child{flex:0 0 auto!important}
+.gc-profile-modal-bg .gc-profile-form{
+ display:flex!important;
+ flex:1 1 auto!important;
+ flex-direction:column!important;
+ min-height:0!important;
+ overflow:hidden!important;
+}
+.gc-profile-modal-bg .gc-new-profile-editor{
+ display:flex!important;
+ flex:1 1 auto!important;
+ flex-direction:column!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow-x:hidden!important;
+ overflow-y:scroll!important;
+ scrollbar-gutter:stable!important;
+ scrollbar-width:auto!important;
+ scrollbar-color:#7896c4 #0c1320!important;
+}
+.gc-profile-modal-bg .gc-new-profile-editor::-webkit-scrollbar{width:13px!important;display:block!important}
+.gc-profile-modal-bg .gc-new-profile-editor::-webkit-scrollbar-track{background:#0c1320!important;border-left:1px solid #ffffff12!important}
+.gc-profile-modal-bg .gc-new-profile-editor::-webkit-scrollbar-thumb{background:#7896c4!important;border:3px solid #0c1320!important;border-radius:10px!important;min-height:36px!important}
+.gc-profile-modal-bg .gc-new-profile-workspace{flex:0 0 auto!important;min-height:390px!important;max-height:none!important;overflow:visible!important}
+.gc-profile-modal-bg .gc-profile-pane-wrap{max-height:none!important;min-height:0!important;overflow:visible!important}
+.gc-profile-modal-bg .gc-new-profile-footer{flex:0 0 auto!important}
+@media(max-width:720px){
+ .gc-profile-modal-bg>.modal{height:calc(100dvh - 16px)!important;max-height:calc(100dvh - 16px)!important}
+ .gc-profile-modal-bg .gc-new-profile-workspace{min-height:0!important}
+ .gc-profile-modal-bg .gc-profile-pane-wrap{max-height:none!important;overflow:visible!important}
+}
