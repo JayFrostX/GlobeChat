@@ -1,0 +1,10 @@
+{
+  "name": "@globechat/discord-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./discord-bridge.mjs",
+  "dependencies": {
+    "discord.js": "^14.22.1"
+  }
+}
