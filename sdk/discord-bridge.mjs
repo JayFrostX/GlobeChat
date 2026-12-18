@@ -103,6 +103,7 @@ export class GlobeChatClient {
   once(name,callback){const wrapper=(...args)=>{this.off(name,wrapper);callback(...args)};return this.on(name,wrapper);}
   off(name,callback){this.listeners.get(name)?.delete(callback);return this;}
   emit(name,...args){for(const callback of this.listeners.get(name)||[])Promise.resolve().then(()=>callback(...args)).catch(error=>{if(name!=="error")this.emit("error",error);});return this.listeners.get(name)?.size||0;}
+  async dispatch(name,...args){for(const callback of this.listeners.get(name)||[])await callback(...args);}
   async request(action,payload={}) {
     const response=await fetch(this.api,{method:"POST",headers:{"Content-Type":"application/json","x-globechat-bot-token":this.token},body:JSON.stringify({action,...payload})});
     const data=await response.json().catch(()=>({}));
@@ -124,14 +125,19 @@ export class GlobeChatClient {
       while(this.running){
         try{
           const {events=[]}=await this.request("poll_events",{limit:50});
+          const acknowledged=[];
           for(const event of events){
             const payload=event.payload||{};
-            if(event.event_type==="interactionCreate")this.emit("interactionCreate",new GlobeChatInteraction(this,payload));
-            else if(event.event_type==="messageCreate"){
-              const message=new GlobeChatMessage(this,{...payload,server_id:event.server_id,author:{id:payload.user_id,username:payload.username||"Member",bot:payload.user_id===this.user?.id}});
-              this.emit("messageCreate",message);
-            } else this.emit(event.event_type,payload);
+            try{
+              if(event.event_type==="interactionCreate")await this.dispatch("interactionCreate",new GlobeChatInteraction(this,payload));
+              else if(event.event_type==="messageCreate"){
+                const message=new GlobeChatMessage(this,{...payload,server_id:event.server_id,author:{id:payload.user_id,username:payload.username||"Member",bot:payload.user_id===this.user?.id}});
+                await this.dispatch("messageCreate",message);
+              } else await this.dispatch(event.event_type,payload);
+              acknowledged.push(event.id);
+            }catch(error){this.emit("error",error);}
           }
+          if(acknowledged.length)await this.request("ack_events",{event_ids:acknowledged});
         }catch(error){this.emit("error",error);await wait(Math.min(this.interval*4,10000));}
         if(this.running)await wait(this.interval);
       }
