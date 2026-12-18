@@ -2834,3 +2834,17 @@ button:hover{transform:none;filter:none}
  .gc-profile-card.gc-profile-effect-fading>.gc-profile-effect-layer,
  .gc-profile-viewer-card.gc-profile-effect-fading>.gc-profile-effect-layer{transition:opacity 1.45s ease!important}
 }
+
+
+/* Popup fade override: outrank the persistent artwork visibility rule. */
+.gc-profile-viewer-card[class*="gc-profile-effect-"].gc-profile-effect-fading>.gc-profile-effect-layer,
+.gc-profile-viewer-card[class*="gc-profile-effect-"].gc-profile-effect-faded>.gc-profile-effect-layer{
+ opacity:0!important;
+ visibility:hidden!important;
+ filter:blur(3px) brightness(1.25)!important;
+ transition:opacity 1.45s ease,filter 1.45s ease,visibility 0s linear 1.45s!important;
+ animation:none!important;
+}
+.gc-profile-viewer-card[class*="gc-profile-effect-"].gc-profile-effect-fading.gc-profile-effect-playing>.gc-profile-effect-layer{
+ opacity:0!important;
+}
