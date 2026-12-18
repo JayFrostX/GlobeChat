@@ -51,6 +51,7 @@ class GlobeChatClient extends EventEmitter {
   const data=await response.json().catch(()=>({}));if(!response.ok)throw Error(data.error||"GlobeChat API request failed ("+response.status+")");return data;
  }
  async login(token){
+  token=process.env.GLOBECHAT_BOT_TOKEN||token;
   if(!/^gcb_[a-f0-9]{64}$/.test(token))throw Error("Invalid GlobeChat bot token.");
   this.token=token;const {servers=[]}=await this.request("list_servers");
   for(const row of servers){const d=row.gc_servers||{};this.guilds.cache.set(row.server_id,{id:row.server_id,name:d.name||"Server",iconURL:()=>d.icon_url||null,channels:{cache:new Map()}})}
