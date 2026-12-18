@@ -1822,3 +1822,19 @@ button:hover{transform:none;filter:none}
 :root[data-background-theme] .gc-profile-card {background-color:var(--gc-theme-panel)!important}
 :root[data-background-theme] .gc-profile-card .gc-profile-card-body,
 :root[data-background-theme] .gc-profile-card .gc-profile-banner {background-color:transparent}
+
+/* Friends page must inherit the active theme, not the legacy hard-coded gray. */
+:root[data-background-theme] .gc-friends-page{background:var(--gc-theme-panel)!important;background-image:none!important;color:var(--text)!important}
+:root[data-background-theme="gradient"] .gc-friends-page,
+:root[data-background-theme="custom-gradient"] .gc-friends-page{background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important}
+:root[data-background-theme] .gc-friends-sidebar{background:transparent!important;background-image:none!important}
+:root[data-background-theme] .gc-friends-sidebar .item.active{background:var(--gc-theme-panel-2)!important;background-image:none!important}
+:root[data-background-theme] .gc-friend-card,
+:root[data-background-theme] .gc-friend-card:hover{background:var(--gc-theme-panel-2)!important;background-image:none!important}
+:root[data-background-theme="gradient"] .gc-friend-card,
+:root[data-background-theme="custom-gradient"] .gc-friend-card,
+:root[data-background-theme="gradient"] .gc-friend-card:hover,
+:root[data-background-theme="custom-gradient"] .gc-friend-card:hover{background:rgba(8,12,22,.30)!important}
+:root[data-background-theme] .gc-friends-filter input{background:var(--gc-theme-panel-3)!important;background-image:none!important;color:var(--text)!important}
+:root[data-background-theme="gradient"] .gc-friends-filter input,
+:root[data-background-theme="custom-gradient"] .gc-friends-filter input{background:rgba(8,12,22,.42)!important}
