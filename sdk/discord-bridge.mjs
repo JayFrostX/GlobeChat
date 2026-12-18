@@ -10,7 +10,7 @@ const embedPayload = payload => {
   if (!embed) return String(raw.content ?? "");
   const color = typeof embed.color === "number" ? "#" + embed.color.toString(16).padStart(6,"0").slice(-6) : (embed.color || "#5865f2");
   const rich = {type:"rich",author:embed.author?.name || "",title:embed.title || "",description:embed.description || "",url:embed.url || "",image:embed.image?.url || "",footer:embed.footer?.text || "",color};
-  return (raw.content ? String(raw.content) + "\\n" : "") + "[[GC_EMBED_V1]]" + JSON.stringify(rich);
+  return (raw.content ? String(raw.content) + "\n" : "") + "[[GC_EMBED_V1]]" + JSON.stringify(rich);
 };
 
 class GlobeChatOptions {
