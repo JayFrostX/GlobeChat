@@ -607,17 +607,20 @@ async function invokeGlobeChatSlashCommand(content,targetChannelId){
  if(!command)throw new Error('No bot command named /'+name+' is available in this server.');
  const args=tokenizeSlashArguments(match[2]||''),options={};
  const definitions=Array.isArray(command.options)?command.options:[];
+ let argIndex=0;
  for(let i=0;i<definitions.length;i++){
-  const definition=definitions[i],value=args[i];
-  if(value===undefined){if(definition.required)throw new Error('Missing required option: '+definition.name);continue}
-  const type=definition.type;
+  const definition=definitions[i],type=definition.type;
+  if(argIndex>=args.length){if(definition.required)throw new Error('Missing required option: '+definition.name);continue}
+  const isString=type===3||type==='string';
+  const remainingString=isString&&i===definitions.length-1?args.slice(argIndex).join(' '):args[argIndex];
+  const value=remainingString;argIndex=isString&&i===definitions.length-1?args.length:argIndex+1;
   if(type===4||type==='integer'||type===10||type==='number'){
    const number=Number(value);if(!Number.isFinite(number))throw new Error(definition.name+' must be a number.');options[definition.name]=number;
   }else if(type===5||type==='boolean'){
    if(!/^(true|false)$/i.test(value))throw new Error(definition.name+' must be true or false.');options[definition.name]=value.toLowerCase()==='true';
   }else options[definition.name]=value;
  }
- if(args.length>definitions.length)throw new Error('Too many arguments for /'+name+'.');
+ if(argIndex<args.length)throw new Error('Too many arguments for /'+name+'.');
  const {data,error}=await db.functions.invoke('globechat-bots',{body:{action:'invoke_command',server_id:server.id,channel_id:targetChannelId,name,options}});
  if(error||data?.error)throw new Error(data?.error||error?.message||'Could not invoke bot command');
  toast('Sent /'+name+' to '+(data.bot_name||'the bot'));
