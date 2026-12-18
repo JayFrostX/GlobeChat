@@ -63,7 +63,12 @@ const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent]
 });
 
-client.once("ready", () => console.log("Bot online:", client.user.username));
+client.once("ready", async () => {
+  console.log("Bot online:", client.user.username);
+  await client.application.commands.create(
+    new SlashCommandBuilder().setName("hello").setDescription("Say hello")
+  );
+});
 
 client.on("messageCreate", async message => {
   if (!message.author.bot && message.content === "!hello") {
