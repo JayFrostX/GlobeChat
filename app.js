@@ -717,7 +717,7 @@ function paintDM(forceBottom=false){
   const key=JSON.stringify([m.content,m.created_at,mine,peer?.display_name,peer?.username,peer?.avatar_url,!!m.pending]);
   let node=existing.get(m.id);
   if(!node||node.dataset.renderKey!==key){
-   const html='<article class="msg" data-dm-message="'+m.id+'" data-context-message="'+m.id+'">'+avatar(peer)+'<div class="msg-body"><div class="msg-head"><b data-profile-id="'+(mine?user.id:dmPeer?.id||'')+'">'+esc(mine?'You':dmPeer?.display_name||dmPeer?.username||'Friend')+'</b><small>'+new Date(m.created_at).toLocaleString()+(m.pending?' · sending…':'')+'</small>'+(mine&&!m.pending?'<button class="link" data-dmdel="'+m.id+'">Delete</button>':'')+'</div><div class="msg-text">'+esc(m.content)+'</div></div></article>';
+   const html='<article class="msg" data-dm-message="'+m.id+'" data-context-message="'+m.id+'">'+avatar(peer)+'<div class="msg-body"><div class="msg-head"><b data-profile-id="'+(mine?user.id:dmPeer?.id||'')+'">'+esc(mine?'You':dmPeer?.display_name||dmPeer?.username||'Friend')+'</b><small>'+new Date(m.created_at).toLocaleString()+(m.pending?' · sending…':'')+'</small>'+(mine&&!m.pending?'<button class="link" data-dmdel="'+m.id+'">Delete</button>':'')+'</div><div class="msg-text">'+renderMessageBody(m.content)+'</div></div></article>';
    const template=document.createElement('template');template.innerHTML=html.trim();node=template.content.firstElementChild;node.dataset.renderKey=key;
    if(existing.has(m.id))existing.get(m.id).replaceWith(node);
   }
