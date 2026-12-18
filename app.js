@@ -515,10 +515,17 @@ function renderInlineMarkdown(value){
  while((m=bold.exec(text))){out+=esc(text.slice(last,m.index));out+='<strong>'+esc(m[1])+'</strong>';last=m.index+m[0].length}
  return (out+esc(text.slice(last))).replace(/\n/g,'<br>');
 }
+function renderFormattedMarkdown(value){
+ return String(value??'').split('\n').map(line=>{
+  const heading=line.match(/^(#{1,3})[ \t]+(.+?)\s*#*$/);
+  if(heading){const level=heading[1].length;return '<div class="gc-md-heading gc-md-h'+level+'">'+renderInlineMarkdown(heading[2])+'</div>'}
+  return '<div class="gc-md-line">'+(line?renderInlineMarkdown(line):'&nbsp;')+'</div>';
+ }).join('');
+}
 function renderMessageBody(content){
  const embed=parseGCEmbed(content);
  if(embed){const color=/^#[0-9a-f]{6}$/i.test(embed.color||'')?embed.color:'#5865f2',link=safeHttpUrl(embed.url),image=safeHttpUrl(embed.image);
- return '<section class="gc-rich-embed" style="--gc-embed-color:'+color+'">'+(embed.author?'<div class="gc-embed-author">'+renderInlineMarkdown(String(embed.author).slice(0,100))+'</div>':'')+(embed.title?'<h3>'+(link?'<a href="'+esc(link.href)+'" target="_blank" rel="noopener noreferrer">'+renderInlineMarkdown(String(embed.title).slice(0,256))+'</a>':renderInlineMarkdown(String(embed.title).slice(0,256)))+'</h3>':'')+(embed.description?'<p>'+renderInlineMarkdown(String(embed.description).slice(0,2000))+'</p>':'')+(image?'<a href="'+esc(image.href)+'" target="_blank" rel="noopener noreferrer"><img class="gc-embed-image" src="'+esc(image.href)+'" alt="Embed image" loading="lazy"></a>':'')+(embed.footer?'<small class="gc-embed-footer">'+renderInlineMarkdown(String(embed.footer).slice(0,200))+'</small>':'')+(link?'<a class="gc-embed-url" href="'+esc(link.href)+'" target="_blank" rel="noopener noreferrer">'+esc(link.hostname)+'</a>':'')+'</section>'}
+ return '<section class="gc-rich-embed" style="--gc-embed-color:'+color+'">'+(embed.author?'<div class="gc-embed-author">'+renderInlineMarkdown(String(embed.author).slice(0,100))+'</div>':'')+(embed.title?'<h3>'+(link?'<a href="'+esc(link.href)+'" target="_blank" rel="noopener noreferrer">'+renderInlineMarkdown(String(embed.title).slice(0,256))+'</a>':renderInlineMarkdown(String(embed.title).slice(0,256)))+'</h3>':'')+(embed.description?'<div class="gc-embed-description">'+renderFormattedMarkdown(String(embed.description).slice(0,2000))+'</div>':'')+(image?'<a href="'+esc(image.href)+'" target="_blank" rel="noopener noreferrer"><img class="gc-embed-image" src="'+esc(image.href)+'" alt="Embed image" loading="lazy"></a>':'')+(embed.footer?'<small class="gc-embed-footer">'+renderInlineMarkdown(String(embed.footer).slice(0,200))+'</small>':'')+(link?'<a class="gc-embed-url" href="'+esc(link.href)+'" target="_blank" rel="noopener noreferrer">'+esc(link.hostname)+'</a>':'')+'</section>'}
  const text=String(content||''),pattern=/(https?:\/\/[^\s<]+)/gi;let out='',last=0,m;
  while((m=pattern.exec(text))){const raw=m[0].replace(/[),.!?]+$/,'');const url=safeHttpUrl(raw);if(!url)continue;out+=renderInlineMarkdown(text.slice(last,m.index));
  const host=url.hostname.replace(/^www\./,''),isYT=/^(youtube\.com|youtu\.be)$/.test(host);let id='';
@@ -527,7 +534,7 @@ function renderMessageBody(content){
  else if(/\.(png|jpe?g|gif|webp|avif)$/i.test(url.pathname)){out+='<a class="gc-link-preview gc-image-preview" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(url.href)+'" alt="Linked image" loading="lazy"></a>'}
  else{out+='<a class="gc-link-preview gc-web-preview" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer"><span class="gc-preview-domain">'+esc(host)+'</span><strong>'+esc(url.pathname==='/'?host:url.pathname.slice(0,90))+'</strong><small>Open website ↗</small></a>'}
  last=m.index+raw.length}
- return out+renderInlineMarkdown(text.slice(last));
+ return out+renderFormattedMarkdown(text.slice(last));
 }
 function openEmbedBuilder(){
  const html='<form id="gc-embed-builder"><div class="gc-embed-builder-grid"><div class="field"><label>Author</label><input name="author" maxlength="100" placeholder="Optional"></div><div class="field"><label>Accent color</label><input name="color" type="color" value="#5865f2"></div></div><div class="field"><label>Title</label><input name="title" maxlength="256" placeholder="Embed title"></div><div class="field"><label>Description</label><textarea name="description" maxlength="2000" rows="5" placeholder="Write your embed…"></textarea></div><div class="field"><label>Link URL</label><input name="url" type="url" placeholder="https://example.com"></div><div class="field"><label>Image URL</label><input name="image" type="url" placeholder="https://example.com/image.png"></div><div class="field"><label>Footer</label><input name="footer" maxlength="200" placeholder="Optional footer"></div><div class="gc-embed-live-label">Live preview</div><div id="gc-embed-builder-preview" class="gc-rich-embed" style="--gc-embed-color:#5865f2"><h3>Your embed title</h3><p>Your description will appear here.</p></div><button class="btn wide" type="submit">Send embed</button></form>';
