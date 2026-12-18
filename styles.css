@@ -3044,3 +3044,12 @@ button:hover{transform:none;filter:none}
  .gc-profile-card.gc-profile-effect-playing>.gc-profile-effect-layer:before,.gc-profile-viewer-card.gc-profile-effect-playing>.gc-profile-effect-layer:before,
  .gc-profile-card.gc-profile-effect-playing>.gc-profile-effect-layer:after,.gc-profile-viewer-card.gc-profile-effect-playing>.gc-profile-effect-layer:after{animation:none!important}
 }
+
+@media(prefers-reduced-motion:reduce){
+ .gc-profile-card.gc-profile-effect-playing[class*="gc-profile-effect-"]>.gc-profile-effect-layer,
+ .gc-profile-viewer-card.gc-profile-effect-playing[class*="gc-profile-effect-"]>.gc-profile-effect-layer,
+ .gc-profile-card.gc-profile-effect-playing[class*="gc-profile-effect-"]>.gc-profile-effect-layer:before,
+ .gc-profile-viewer-card.gc-profile-effect-playing[class*="gc-profile-effect-"]>.gc-profile-effect-layer:before,
+ .gc-profile-card.gc-profile-effect-playing[class*="gc-profile-effect-"]>.gc-profile-effect-layer:after,
+ .gc-profile-viewer-card.gc-profile-effect-playing[class*="gc-profile-effect-"]>.gc-profile-effect-layer:after{animation:none!important}
+}
