@@ -717,7 +717,7 @@ async function serverSettings(initialTab='overview',roleAction=null){
  try{const membership=await db.from('gc_server_members').select('role').eq('server_id',server.id).eq('user_id',user.id).maybeSingle();if(!membership.error&&membership.data?.role)myRole=String(membership.data.role).toLowerCase()}catch(error){console.warn('Could not refresh server permissions',error)}
  const isOwner=isServerOwner||myRole==='owner';
  const canManage=isOwner||myRole==='admin'||gcHasServerPermission('manage_guild');
- const canManageRoles=canManage||gcHasServerPermission('manage_roles');
+ const canManageRoles=isOwner||myRole==='admin'||gcHasServerPermission('manage_roles');
  const tabGroups=[['SERVER SETTINGS',[['overview','Overview'],['roles','Roles'],['members','Members'],['safety','Safety Setup']]],['SERVER MANAGEMENT',[['moderation','Moderation'],['invites','Invites'],['widget','Widget'],['audit','Audit Log']]],['DANGER ZONE',[['delete','Delete Server']]]];
  const tabs=tabGroups.flatMap(g=>g[1]);
  const body=document.createElement('div');body.className='gc-server-settings gc-server-settings-full';
