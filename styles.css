@@ -1666,3 +1666,71 @@ button:hover{transform:none;filter:none}
 .gc-gradient-colors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gc-gradient-colors>div{display:grid;gap:6px;min-width:0}
 .gc-gradient-editor input[type=color]{width:100%;height:42px;padding:3px;border-radius:9px}
+
+
+/* Final appearance override: make every app region obey the selected palette.
+   Earlier visual-refresh rules contain hard-coded Discord colors; this layer
+   deliberately overrides those backgrounds without touching foregrounds. */
+:root[data-background-theme="dark"],
+:root[data-background-theme="ash"],
+:root[data-background-theme="onyx"],
+:root[data-background-theme="midnight"] {
+  background:var(--bg)!important;
+}
+:root[data-background-theme="dark"] body,
+:root[data-background-theme="ash"] body,
+:root[data-background-theme="onyx"] body,
+:root[data-background-theme="midnight"] body,
+:root[data-background-theme="dark"] #app,
+:root[data-background-theme="ash"] #app,
+:root[data-background-theme="onyx"] #app,
+:root[data-background-theme="midnight"] #app,
+:root[data-background-theme="dark"] .shell,
+:root[data-background-theme="ash"] .shell,
+:root[data-background-theme="onyx"] .shell,
+:root[data-background-theme="midnight"] .shell {
+  background:var(--bg)!important;
+  background-image:none!important;
+}
+:root[data-background-theme="dark"] .shell > *,
+:root[data-background-theme="ash"] .shell > *,
+:root[data-background-theme="onyx"] .shell > *,
+:root[data-background-theme="midnight"] .shell > *,
+:root[data-background-theme="dark"] .rail,
+:root[data-background-theme="ash"] .rail,
+:root[data-background-theme="onyx"] .rail,
+:root[data-background-theme="midnight"] .rail,
+:root[data-background-theme="dark"] .side,
+:root[data-background-theme="ash"] .side,
+:root[data-background-theme="onyx"] .side,
+:root[data-background-theme="midnight"] .side,
+:root[data-background-theme="dark"] .main,
+:root[data-background-theme="ash"] .main,
+:root[data-background-theme="onyx"] .main,
+:root[data-background-theme="midnight"] .main,
+:root[data-background-theme="dark"] .right,
+:root[data-background-theme="ash"] .right,
+:root[data-background-theme="onyx"] .right,
+:root[data-background-theme="midnight"] .right {
+  background:var(--surface)!important;
+  background-image:none!important;
+}
+:root[data-background-theme="dark"] .top,
+:root[data-background-theme="ash"] .top,
+:root[data-background-theme="onyx"] .top,
+:root[data-background-theme="midnight"] .top,
+:root[data-background-theme="dark"] .messages,
+:root[data-background-theme="ash"] .messages,
+:root[data-background-theme="onyx"] .messages,
+:root[data-background-theme="midnight"] .messages,
+:root[data-background-theme="dark"] .composer,
+:root[data-background-theme="ash"] .composer,
+:root[data-background-theme="onyx"] .composer,
+:root[data-background-theme="midnight"] .composer,
+:root[data-background-theme="dark"] .me,
+:root[data-background-theme="ash"] .me,
+:root[data-background-theme="onyx"] .me,
+:root[data-background-theme="midnight"] .me {
+  background:var(--surface-2)!important;
+  background-image:none!important;
+}
