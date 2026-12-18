@@ -2038,7 +2038,7 @@ button:hover{transform:none;filter:none}
 .gc-profile-viewer-bg{backdrop-filter:blur(9px)!important;background:#050914b8!important}
 .gc-profile-viewer-bg>.modal{background:#141b28!important;border-color:#ffffff20!important}
 .gc-profile-viewer-card{background:linear-gradient(160deg,#1b2638 0%,#131b29 48%,#101722 100%)!important}
-.gc-profile-viewer-banner{height:205px!important;background-color:#202d42;background-image:linear-gradient(180deg,#07101a12 25%,#111722d9 100%),radial-gradient(ellipse at 75% 8%,color-mix(in srgb,var(--profile-accent) 75%,transparent),transparent 55%),linear-gradient(120deg,#253b5c,#18243a 55%,#302a50)!important;background-size:cover!important;background-position:center!important;position:relative}
+.gc-profile-viewer-banner{height:205px!important;background-color:#202d42;background-size:cover!important;background-position:center!important;position:relative}
 .gc-profile-viewer-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#11172270 100%);pointer-events:none}
 .gc-profile-viewer-main{padding:0 30px 30px!important}
 .gc-profile-viewer-avatar{width:120px!important;height:120px!important;margin-top:-62px!important;border:7px solid #141b28!important;box-shadow:0 8px 28px #0008,0 0 0 1px #ffffff20!important}
@@ -2127,4 +2127,25 @@ button:hover{transform:none;filter:none}
 .gc-new-profile-preview .gc-profile-card .gc-profile-divider,
 .gc-new-profile-preview .gc-profile-card .gc-profile-meta{
  display:block!important;
+}
+
+
+/* Public profile popup: restore user banner and give the popup its own visible scrollbar */
+.gc-profile-viewer-bg>.modal{
+  max-height:calc(100dvh - 36px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  scrollbar-gutter:stable!important;
+  scrollbar-width:auto!important;
+  scrollbar-color:#7896c4 #0c1320!important;
+}
+.gc-profile-viewer-bg>.modal::-webkit-scrollbar{width:12px!important;display:block!important}
+.gc-profile-viewer-bg>.modal::-webkit-scrollbar-track{background:#0c1320!important;border-left:1px solid #ffffff18!important;border-radius:0 12px 12px 0!important}
+.gc-profile-viewer-bg>.modal::-webkit-scrollbar-thumb{background:#7896c4!important;border:3px solid #0c1320!important;border-radius:10px!important;min-height:36px!important}
+.gc-profile-viewer-banner{flex:0 0 auto!important;background-repeat:no-repeat!important}
+.gc-profile-viewer-card{min-height:560px!important}
+@media(max-width:560px){
+ .gc-profile-viewer-bg>.modal{max-height:calc(100dvh - 16px)!important}
+ .gc-profile-viewer-card{min-height:540px!important}
 }
