@@ -70,7 +70,7 @@ class GlobeChatInteraction {
 
 export class GlobeChatClient {
   constructor(options={}) {
-    this.api=String(options.api||process.env.GLOBLECHAT_API_URL||DEFAULT_API).replace(/\/$/,"");
+    this.api=String(options.api||process.env.GLOBECHAT_API_URL||DEFAULT_API).replace(/\/$/,"");
     this.listeners=new Map();this.token=null;this.running=false;this.polling=false;this.interval=options.pollInterval||1200;
     this.user=null;this.users={cache:new Map(),fetch:async id=>this.users.cache.get(id)||{id}};
     this.guilds={cache:new Map(),fetch:async id=>{
@@ -148,7 +148,7 @@ export class GlobeChatClient {
 
 export class Client {
   constructor(options={}) {
-    const platform=options.platform||process.env.GLOBLECHAT_PLATFORM||"discord";
+    const platform=options.platform||process.env.GLOBECHAT_PLATFORM||"discord";
     if(platform==="globechat")return new GlobeChatClient(options);
     return new DiscordClient(options);
   }
