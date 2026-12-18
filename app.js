@@ -982,3 +982,4 @@ function installContextMenus(){
 function stopRealtime(){for(const c of [socialSub,presenceSub,notificationSub,sub,reactionSub,dmSub,...voiceWatchers.values()])if(c)db.removeChannel(c);voiceWatchers.clear();voicePresence.clear();socialSub=presenceSub=notificationSub=sub=reactionSub=dmSub=null;onlineUsers.clear()}
 installContextMenus();
 db.auth.onAuthStateChange((_e,s)=>{if(s&&!user)setTimeout(boot,0);if(!s&&user){stopRealtime();user=null;profile=null;auth()}});boot();
+// Slash command discovery and invocation are backed by the GlobeChat bot API.
