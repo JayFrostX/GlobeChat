@@ -3083,3 +3083,12 @@ button:hover{transform:none;filter:none}
 .gc-nameplate-option-preview.gc-nameplate-classic{border:1px solid #ffffff24;background:#ffffff08;color:var(--text)}
 @media(max-width:620px){.gc-nameplate-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.gc-nameplate-option{transition:none}}
+
+/* Carry the new finishes across the full member-list row, not only the name text. */
+#members .member.gc-member-nameplate.gc-nameplate-inferno{color:#fff0dc;background:linear-gradient(100deg,#351016,#a52b21 38%,#5b1720);border-color:#ffad6988;box-shadow:inset 0 1px #ffe5b733,0 2px 12px #ff5b2c22}
+#members .member.gc-member-nameplate.gc-nameplate-ocean{color:#d9faff;background:linear-gradient(100deg,#062a43,#087e9c 48%,#25356f);border-color:#75eaff88;box-shadow:inset 0 1px #c6faff33,0 2px 12px #29c5e722}
+#members .member.gc-member-nameplate.gc-nameplate-emerald{color:#e2ffef;background:linear-gradient(100deg,#082f28,#087d5c 48%,#315f42);border-color:#9dffc688;box-shadow:inset 0 1px #e1ffeb33,0 2px 12px #39d69b22}
+#members .member.gc-member-nameplate.gc-nameplate-celestial{color:#f1eaff;background:linear-gradient(100deg,#17153f,#4d3c91 48%,#513b67);border-color:#d9b5ff88;box-shadow:inset 0 1px #fff4,0 2px 12px #a889ff22}
+#members .member.gc-member-nameplate.gc-nameplate-sakura{color:#fff0f7;background:linear-gradient(100deg,#4a183d,#b34b83 48%,#75445e);border-color:#ffc6df88;box-shadow:inset 0 1px #fff4,0 2px 12px #ed8db822}
+#members .member.gc-member-nameplate.gc-nameplate-obsidian{color:#e9edff;background:linear-gradient(100deg,#080b16,#272e48 50%,#101522);border-color:#8794b888;box-shadow:inset 0 1px #ffffff22,0 2px 12px #0008}
+#members .member.gc-member-nameplate.gc-nameplate-arcade{color:#fff2ff;background:linear-gradient(100deg,#31106c,#b42f9e 38%,#2458d8 72%,#145d66);border-color:#ff9bf288;box-shadow:inset 0 1px #fff4,0 2px 12px #c24dff33}
