@@ -2920,3 +2920,57 @@ button:hover{transform:none;filter:none}
 .gc-profile-choice.gc-decoration-choice:has(input:checked){border-color:var(--profile-accent,#648cff);background:color-mix(in srgb,var(--profile-accent,#648cff) 14%,var(--panel,#202431))}
 .gc-profile-choice.gc-decoration-choice input{position:relative;z-index:2}
 @media(max-width:620px){.gc-profile-choice.gc-decoration-choice{min-height:64px;padding:8px}.gc-decoration-option-art{width:50px;height:50px;flex-basis:50px}}
+
+
+/* Expanded transparent avatar frame collection */
+.avatar.gc-avatar-decorated{position:relative;overflow:visible;isolation:isolate}
+.avatar.gc-avatar-decorated>.gc-avatar-decoration{position:absolute;inset:-7px;z-index:4;border:0;border-radius:0;pointer-events:none}
+.avatar.gc-avatar-decorated>.gc-avatar-decoration img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 1px 3px #0009)}
+.gc-profile-avatar>.avatar.gc-avatar-decorated>.gc-avatar-decoration{inset:-9px}
+.gc-decoration-bitrush img{filter:drop-shadow(0 0 4px #00cfff) drop-shadow(0 0 2px #ffe84a)}
+.gc-decoration-signal img{filter:drop-shadow(0 0 5px #22d3b6)}
+.gc-decoration-prism img{filter:drop-shadow(0 0 5px #a78bfa)}
+.gc-decoration-frost img{filter:drop-shadow(0 0 5px #8bdcff)}
+.gc-decoration-void img{filter:drop-shadow(0 0 6px #a879ff)}
+.gc-decoration-circuit img{filter:drop-shadow(0 0 5px #39d98a)}
+.gc-decoration-solar img{filter:drop-shadow(0 0 5px #ffae45)}
+.gc-decoration-monarch img{filter:drop-shadow(0 0 5px #d9a84b)}
+.gc-decoration-choice{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.gc-decoration-choice .gc-decoration-option-art{width:76px;height:76px;flex:0 0 76px;filter:drop-shadow(0 2px 5px #0009)}
+.gc-decoration-choice .gc-decoration-choice-label{font-size:12px;font-weight:650}
+.gc-effect-choice{position:relative;min-height:72px;overflow:hidden;isolation:isolate}
+.gc-effect-choice>span{position:relative;z-index:2}
+.gc-effect-choice>i{position:absolute;inset:0;opacity:.65;pointer-events:none}
+.gc-effect-scanline>i{background:repeating-linear-gradient(0deg,transparent 0 7px,#67dfff22 8px,#a9f2ff88 9px,transparent 10px);animation:gc-effect-thumb-scan 2s linear infinite}
+.gc-effect-hologram>i{background:linear-gradient(120deg,transparent,#76f2ff66,#c6a5ff77,transparent);background-size:220% 100%;animation:gc-effect-thumb-shift 3s linear infinite}
+.gc-effect-glitch>i{background:linear-gradient(0deg,transparent 25%,#ff4b9c88 26% 31%,transparent 32% 60%,#58e8ff99 61% 66%,transparent 67%);animation:gc-effect-thumb-glitch 1.4s steps(3) infinite}
+.gc-effect-electric>i{background:radial-gradient(ellipse at 50% 50%,#9eeaff77,transparent 45%),repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 14deg,#8deaff88 15deg 16deg,transparent 17deg 30deg);animation:gc-effect-thumb-spin 8s linear infinite}
+.gc-effect-comet>i{background:linear-gradient(110deg,transparent 20%,#a8eaffaa 45%,#fff 50%,transparent 58%);background-size:220% 100%;animation:gc-effect-thumb-shift 2.5s linear infinite}
+.gc-effect-petals>i{background:radial-gradient(ellipse at 20% 20%,#ff9bc877 0 3px,transparent 4px),radial-gradient(ellipse at 70% 70%,#ffc1dd99 0 4px,transparent 5px),radial-gradient(ellipse at 90% 15%,#d9a4ff88 0 3px,transparent 4px);background-size:70px 70px;animation:gc-effect-thumb-fall 4s linear infinite}
+.gc-effect-matrix>i{background:repeating-linear-gradient(90deg,transparent 0 8px,#55e8b344 9px 10px),repeating-linear-gradient(0deg,transparent 0 12px,#55e8b322 13px 14px);animation:gc-effect-thumb-fall 3s linear infinite}
+.gc-effect-flare>i{background:radial-gradient(ellipse at 50% 50%,#fff6b8aa,#ffae4555 25%,transparent 65%);animation:gc-effect-thumb-flare 2.8s ease-in-out infinite}
+@keyframes gc-effect-thumb-scan{to{background-position:0 18px}}
+@keyframes gc-effect-thumb-shift{to{background-position:-220% 0}}
+@keyframes gc-effect-thumb-glitch{0%,100%{transform:translateX(0)}40%{transform:translateX(3px)}70%{transform:translateX(-3px)}}
+@keyframes gc-effect-thumb-spin{to{transform:rotate(360deg)}}
+@keyframes gc-effect-thumb-fall{to{background-position:0 90px}}
+@keyframes gc-effect-thumb-flare{50%{opacity:1;transform:scale(1.15)}}
+
+/* New profile effects — these animate only while the profile intro is playing */
+.gc-profile-effect-playing.gc-profile-effect-scanline .gc-profile-effect-layer{opacity:.48;background:repeating-linear-gradient(0deg,transparent 0 5px,#7de8ff0a 6px,#9ceeff48 7px,transparent 8px);animation:gc-profile-scan 2.4s linear infinite}
+.gc-profile-effect-playing.gc-profile-effect-hologram .gc-profile-effect-layer{opacity:.78;background:linear-gradient(115deg,transparent 8%,#65efff22 28%,#e0c5ff66 43%,#ffffff77 50%,#65efff33 58%,transparent 80%);background-size:240% 100%;mix-blend-mode:screen;animation:gc-profile-hologram 3.2s ease-in-out infinite}
+.gc-profile-effect-playing.gc-profile-effect-glitch .gc-profile-effect-layer{opacity:.7;background:linear-gradient(0deg,transparent 18%,#ff4b9c33 19% 22%,transparent 23% 54%,#54eaff44 55% 58%,transparent 59%);animation:gc-profile-glitch 1.1s steps(4) infinite}
+.gc-profile-effect-playing.gc-profile-effect-electric .gc-profile-effect-layer{opacity:.7;background:radial-gradient(ellipse at 50% 50%,#9eeaff22,transparent 45%),repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 13deg,#8deaff55 14deg 15deg,transparent 16deg 28deg);mask-image:radial-gradient(ellipse at center,#000 15%,transparent 75%);animation:gc-profile-electric 6s linear infinite}
+.gc-profile-effect-playing.gc-profile-effect-comet .gc-profile-effect-layer{opacity:.7;background:linear-gradient(115deg,transparent 15%,#8edfff08 38%,#aeeeff99 49%,#fff 51%,#9b8dff44 54%,transparent 72%);background-size:240% 100%;animation:gc-profile-comet 2.8s ease-in-out infinite}
+.gc-profile-effect-playing.gc-profile-effect-petals .gc-profile-effect-layer{opacity:.62;background-image:radial-gradient(ellipse 4px 7px at 15% 25%,#ffb8d9 98%,transparent),radial-gradient(ellipse 3px 6px at 72% 18%,#f8c7ff 98%,transparent),radial-gradient(ellipse 4px 7px at 48% 60%,#ff9fc8 98%,transparent),radial-gradient(ellipse 3px 6px at 88% 76%,#ffd1e8 98%,transparent);background-size:180px 150px;animation:gc-profile-petals 4.5s linear infinite}
+.gc-profile-effect-playing.gc-profile-effect-matrix .gc-profile-effect-layer{opacity:.5;background-image:repeating-linear-gradient(90deg,transparent 0 17px,#62f2ba22 18px,#62f2ba55 19px,transparent 20px),repeating-linear-gradient(0deg,transparent 0 23px,#62f2ba12 24px,transparent 25px);background-size:80px 110px,100% 100%;animation:gc-profile-matrix 3s linear infinite}
+.gc-profile-effect-playing.gc-profile-effect-flare .gc-profile-effect-layer{opacity:.8;background:radial-gradient(ellipse at 50% 45%,#fff8cf99 0,#ffbb4e66 18%,#ff743333 35%,transparent 67%);animation:gc-profile-flare 2.8s ease-in-out infinite}
+@keyframes gc-profile-scan{to{background-position:0 18px}}
+@keyframes gc-profile-hologram{0%,100%{background-position:120% 0;filter:hue-rotate(0)}50%{background-position:-120% 0;filter:hue-rotate(35deg)}}
+@keyframes gc-profile-glitch{0%,100%{transform:translateX(0);clip-path:inset(0)}20%{transform:translateX(3px);clip-path:inset(12% 0 72%)}45%{transform:translateX(-2px);clip-path:inset(58% 0 25%)}70%{transform:translateX(1px);clip-path:inset(34% 0 48%)}}
+@keyframes gc-profile-electric{to{transform:rotate(360deg)}}
+@keyframes gc-profile-comet{0%{background-position:130% 0}100%{background-position:-130% 0}}
+@keyframes gc-profile-petals{from{background-position:0 -80px}to{background-position:35px 180px}}
+@keyframes gc-profile-matrix{from{background-position:0 -120px,0 0}to{background-position:0 120px,0 0}}
+@keyframes gc-profile-flare{0%,100%{transform:scale(.9);filter:brightness(.85)}50%{transform:scale(1.18);filter:brightness(1.3)}}
+@media(prefers-reduced-motion:reduce){.gc-effect-choice>i,.gc-profile-effect-playing .gc-profile-effect-layer{animation:none!important}}
