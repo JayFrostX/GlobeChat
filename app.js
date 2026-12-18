@@ -995,6 +995,21 @@ async function profileModal(profileOverride=null,editorOptions={}){
  });
  profileDialog.classList.add('gc-profile-modal-bg');
 }
+
+/* Keep the bottom-left profile editor reachable even when the account footer is rebuilt. */
+document.addEventListener('click',e=>{
+ const trigger=e.target instanceof Element?e.target.closest('#profile'):null;
+ if(!trigger)return;
+ e.preventDefault();
+ e.stopImmediatePropagation();
+ if(trigger.dataset.gcOpeningProfile==='true')return;
+ trigger.dataset.gcOpeningProfile='true';
+ Promise.resolve().then(()=>profileModal()).catch(error=>{
+  console.error('Could not open profile customization:',error);
+  toast('Profile editor could not open: '+(error?.message||'Unexpected error'));
+ }).finally(()=>{if(trigger.isConnected)delete trigger.dataset.gcOpeningProfile});
+},true);
+
 async function joinVoice(id,options={}){
  const vc=options.vc||channels.find(c=>c.id===id);if(!vc)return;if(callState){toast('Leave your current voice room first.');return}
  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){toast('Microphone access requires GlobeChat to be opened over HTTPS. Open the GitHub Pages https:// address, not a preview or local file.');return}
