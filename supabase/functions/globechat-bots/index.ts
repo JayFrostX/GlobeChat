@@ -8,7 +8,7 @@ const admin = createClient(url, serviceKey, { auth: { persistSession: false, aut
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-globechat-bot-token",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-globechat-bot-token",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Content-Type": "application/json"
 };
