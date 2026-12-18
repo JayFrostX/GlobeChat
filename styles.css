@@ -2848,3 +2848,18 @@ button:hover{transform:none;filter:none}
 .gc-profile-viewer-card[class*="gc-profile-effect-"].gc-profile-effect-fading.gc-profile-effect-playing>.gc-profile-effect-layer{
  opacity:0!important;
 }
+
+/* Bot developer dashboard */
+.gc-bot-create-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gc-settings-card .gc-bot-create-grid label,.gc-settings-card>label{display:grid;gap:7px;margin:12px 0;color:#aab8ce;font-size:12px;font-weight:700}
+.gc-settings-card input:not([type=checkbox]),.gc-settings-card select{min-width:0;width:100%;background:#0c121c;border:1px solid var(--line);border-radius:9px;padding:11px 12px;color:var(--text)}
+.gc-bot-row{display:grid;gap:12px;padding:15px 0;border-bottom:1px solid var(--line-soft)}
+.gc-bot-row>div:first-child{display:grid;gap:4px}
+.gc-bot-row small{color:var(--muted);font-size:11px}
+.gc-bot-row-actions{display:flex;gap:8px;flex-wrap:wrap}
+.gc-bot-row-actions select{flex:1;min-width:170px}
+#gc-bot-token-result{margin-top:15px;padding:14px;border:1px solid #648cff55;border-radius:12px;background:#648cff0d;overflow:hidden}
+#gc-bot-token-result code{display:block;overflow-wrap:anywhere;background:#080d15;padding:12px;border-radius:8px;color:#a9c5ff;margin:8px 0}
+#gc-bot-token-result pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d15;padding:12px;border-radius:8px;color:#c8d5e8;font-size:11px;line-height:1.6;overflow:auto}
+#gc-bot-token-result button{margin-top:8px}
+@media(max-width:620px){.gc-bot-create-grid{grid-template-columns:1fr}.gc-bot-row-actions{display:grid;grid-template-columns:1fr 1fr}.gc-bot-row-actions select{grid-column:1/-1}}
