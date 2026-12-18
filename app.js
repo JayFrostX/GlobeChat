@@ -983,3 +983,5 @@ function stopRealtime(){for(const c of [socialSub,presenceSub,notificationSub,su
 installContextMenus();
 db.auth.onAuthStateChange((_e,s)=>{if(s&&!user)setTimeout(boot,0);if(!s&&user){stopRealtime();user=null;profile=null;auth()}});boot();
 // Slash command discovery and invocation are backed by the GlobeChat bot API.
+
+// Bot command invocation is intentionally scoped to the active server channel.
