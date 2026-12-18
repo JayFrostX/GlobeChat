@@ -760,7 +760,7 @@ async function serverSettings(initialTab='overview',roleAction=null){
  panel.querySelector('#ss-edit-everyone-permissions')?.addEventListener('click',()=>editEveryonePermissions());
  panel.querySelector('#ss-create-role')?.addEventListener('click',()=>editServerRole());
  panel.querySelectorAll('[data-edit-role]').forEach(el=>el.onclick=()=>editServerRole(serverRoles.find(r=>r.id===el.dataset.editRole)));
- panel.querySelectorAll('[data-delete-role]').forEach(el=>el.onclick=async()=>{const role=serverRoles.find(r=>r.id===el.dataset.deleteRole);if(!role||!confirm('Delete the '+role.name+' role? Members assigned to it will return to Member.'))return;const q=await db.from('gc_server_roles').delete().eq('id',role.id).eq('server_id',server.id);if(q.error){toast(q.error.message);return}await chooseServer(server.id);serverSettings();});
+ panel.querySelectorAll('[data-delete-role]').forEach(el=>el.onclick=async()=>{const role=serverRoles.find(r=>r.id===el.dataset.deleteRole);if(!role||!confirm('Delete the '+role.name+' role? Members assigned to it will return to Member.'))return;const q=await db.rpc('gc_server_delete_role',{p_server_id:server.id,p_role_id:role.id});if(q.error){toast(q.error.message);return}await chooseServer(server.id);serverSettings('roles');});
  function editServerRole(role=null){
   if(!canManageRoles)return toast('You need Manage Roles permission.');
   const permissions=role?.permissions||{};
