@@ -2032,3 +2032,48 @@ button:hover{transform:none;filter:none}
 .gc-profile-viewer-card.gc-profile-effect-playing.gc-profile-effect-starlight .gc-profile-effect-layer{background-image:radial-gradient(circle,#fff 1px,transparent 1.8px),radial-gradient(circle,#b8c8ff 1.2px,transparent 2px);background-size:37px 37px,61px 61px;animation:gc-profile-stars 15s linear infinite}
 .gc-profile-viewer-card.gc-profile-effect-playing.gc-profile-effect-embers .gc-profile-effect-layer{background-image:radial-gradient(circle,#ffd08a 1.5px,transparent 3px),radial-gradient(circle,#ff805d 1px,transparent 2.5px);background-size:47px 53px,73px 67px;animation:gc-profile-embers 6s linear infinite}
 @media(max-width:560px){.gc-profile-viewer-bg{padding:8px!important}.gc-profile-viewer-bg>.modal{width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important;overflow-y:auto!important}.gc-profile-viewer-banner{height:145px}.gc-profile-viewer-main{padding:0 16px 22px}.gc-profile-viewer-avatar{width:94px;height:94px;margin-top:-47px}.gc-profile-viewer-avatar>.avatar{width:80px;height:80px}.gc-profile-viewer-actions{right:15px;top:12px;gap:6px}.gc-profile-viewer-actions .btn{padding:8px 10px;font-size:11px}.gc-profile-viewer-columns{grid-template-columns:1fr;gap:20px}.gc-profile-viewer-columns aside{border-left:0;border-top:1px solid #ffffff13;padding:17px 0 0;display:grid;grid-template-columns:1fr 1fr}}
+
+
+/* Profile viewer polish pass */
+.gc-profile-viewer-bg{backdrop-filter:blur(9px)!important;background:#050914b8!important}
+.gc-profile-viewer-bg>.modal{background:#141b28!important;border-color:#ffffff20!important}
+.gc-profile-viewer-card{background:linear-gradient(160deg,#1b2638 0%,#131b29 48%,#101722 100%)!important}
+.gc-profile-viewer-banner{height:205px!important;background-color:#202d42;background-image:linear-gradient(180deg,#07101a12 25%,#111722d9 100%),radial-gradient(ellipse at 75% 8%,color-mix(in srgb,var(--profile-accent) 75%,transparent),transparent 55%),linear-gradient(120deg,#253b5c,#18243a 55%,#302a50)!important;background-size:cover!important;background-position:center!important;position:relative}
+.gc-profile-viewer-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#11172270 100%);pointer-events:none}
+.gc-profile-viewer-main{padding:0 30px 30px!important}
+.gc-profile-viewer-avatar{width:120px!important;height:120px!important;margin-top:-62px!important;border:7px solid #141b28!important;box-shadow:0 8px 28px #0008,0 0 0 1px #ffffff20!important}
+.gc-profile-viewer-avatar>.avatar{width:106px!important;height:106px!important}
+.gc-profile-viewer-avatar .gc-presence{width:24px!important;height:24px!important;right:0!important;bottom:3px!important;box-shadow:0 0 0 2px #141b28!important}
+.gc-profile-viewer-identity{margin-top:14px!important}
+.gc-profile-viewer-identity h2{font-size:27px!important;font-weight:800!important;letter-spacing:-.035em!important}
+.gc-profile-viewer-identity .gc-profile-handle{font-size:13px!important;color:#9eacc2!important;letter-spacing:.01em}
+.gc-profile-viewer-identity .gc-profile-status{display:flex;width:fit-content;max-width:100%;align-items:center;gap:8px;margin-top:12px;padding:9px 12px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff14;color:#e5edf9;font-size:12px;box-shadow:inset 0 1px #ffffff08}
+.gc-profile-viewer-divider{margin:23px 0!important;background:linear-gradient(90deg,transparent,#ffffff20 12%,#ffffff20 88%,transparent)!important}
+.gc-profile-viewer-columns{grid-template-columns:minmax(0,1.35fr) minmax(180px,.75fr)!important;gap:15px!important}
+.gc-profile-viewer-columns>section,.gc-profile-viewer-columns>aside{padding:17px 18px;border:1px solid #ffffff12;border-radius:13px;background:linear-gradient(145deg,#ffffff08,#ffffff03);min-width:0}
+.gc-profile-viewer-columns h3{display:flex;align-items:center;gap:8px;margin-bottom:13px!important;color:#aebed5!important;font-size:10px!important;letter-spacing:.14em!important}
+.gc-profile-viewer-columns h3:before{content:"";width:3px;height:12px;border-radius:4px;background:var(--profile-accent,#648cff);box-shadow:0 0 10px var(--profile-accent,#648cff)}
+.gc-profile-viewer-columns p{font-size:13px!important;line-height:1.8!important;color:#e3eaf5!important}
+.gc-profile-viewer-columns aside{padding-left:18px!important;border-left:1px solid #ffffff12!important}
+.gc-profile-viewer-columns aside>div{padding:0 0 11px;margin:0 0 11px!important;border-bottom:1px solid #ffffff0d}
+.gc-profile-viewer-columns aside>div:last-child{padding:0;margin:0!important;border:0}
+.gc-profile-viewer-columns small{font-size:9px!important;letter-spacing:.12em!important}
+.gc-profile-viewer-columns span{font-size:12px!important;font-weight:650}
+.gc-profile-viewer-actions{top:18px!important;right:26px!important;gap:8px!important}
+.gc-profile-viewer-actions .btn{box-shadow:0 5px 16px #0003;border-radius:10px!important;font-weight:700}
+.gc-profile-viewer-actions .btn.secondary{background:#101827dd;border:1px solid #ffffff22;color:#e8eef8}
+.gc-profile-more{backdrop-filter:blur(10px);background:#111827c9!important}
+.gc-profile-more:hover{background:#ffffff18!important;border-color:#ffffff40}
+.gc-profile-viewer-card.gc-profile-effect-playing .gc-profile-effect-layer{mix-blend-mode:screen;opacity:.5!important}
+@media(max-width:560px){
+ .gc-profile-viewer-banner{height:160px!important}
+ .gc-profile-viewer-main{padding:0 16px 20px!important}
+ .gc-profile-viewer-avatar{width:100px!important;height:100px!important;margin-top:-50px!important}
+ .gc-profile-viewer-avatar>.avatar{width:86px!important;height:86px!important}
+ .gc-profile-viewer-identity h2{font-size:23px!important}
+ .gc-profile-viewer-columns{grid-template-columns:1fr!important}
+ .gc-profile-viewer-columns>section,.gc-profile-viewer-columns>aside{padding:15px!important}
+ .gc-profile-viewer-columns aside{border-left:1px solid #ffffff12!important;border-top:0!important;display:block!important}
+ .gc-profile-viewer-actions{top:12px!important;right:12px!important}
+}
+@media(prefers-reduced-motion:reduce){.gc-profile-viewer-card *{animation:none!important;transition:none!important}}
