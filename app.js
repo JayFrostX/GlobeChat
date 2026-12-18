@@ -114,7 +114,7 @@ function settingsModal(){
  };
  const showBotToken=(token,message)=>{
   const area=content.querySelector('#gc-bot-token-result');if(!area)return;
-  area.hidden=false;area.innerHTML='<p class="gc-settings-hint">'+esc(message)+' Copy this token now. It will not be shown again.</p><code>'+esc(token)+'</code><button class="btn secondary" id="gc-bot-copy-token">Copy token</button><pre>const { GlobeChatClient } = await import("./globechat.js");\nconst client = new GlobeChatClient();\nclient.on("ready", () => console.log("Bot online"));\nclient.on("messageCreate", message => console.log(message.content));\nawait client.login(process.env.GLOBLECHAT_BOT_TOKEN);</pre>';
+  area.hidden=false;area.innerHTML='<p class="gc-settings-hint">'+esc(message)+' Copy this token now. It will not be shown again.</p><code>'+esc(token)+'</code><button class="btn secondary" id="gc-bot-copy-token">Copy token</button><pre>const { GlobeChatClient } = await import("./globechat.js");\nconst client = new GlobeChatClient();\nclient.on("ready", () => console.log("Bot online"));\nclient.on("messageCreate", message => console.log(message.content));\nawait client.login(process.env.GLOBECHAT_BOT_TOKEN);</pre>';
   area.querySelector('#gc-bot-copy-token').onclick=()=>{GenUICopyBotToken(token)};
  };
  const GenUICopyBotToken=token=>navigator.clipboard?.writeText(token).then(()=>toast('Bot token copied.')).catch(()=>toast('Clipboard access was blocked.'));
