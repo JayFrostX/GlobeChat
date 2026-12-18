@@ -60,11 +60,11 @@ const SYSTEM_COMMANDS=[
 async function officialBotId(){const {data}=await admin.from("gc_system_bot_identity").select("bot_user_id").eq("singleton",true).maybeSingle();return data?.bot_user_id||null;}
 async function ensureOfficialBot(user:any){
  if(user?.id!==OFFICIAL_ADMIN_ID)return {error:"Only the platform owner can initialize the official bot."};
- const old=await officialBotId();if(old)return {bot_user_id:old};
+ const old=await officialBotId();if(old){const {data:existingServers,error:lookupError}=await admin.from("gc_servers").select("id");if(lookupError)return {error:lookupError.message,bot_user_id:old};if(existingServers?.length){const {error:syncError}=await admin.from("gc_server_members").upsert(existingServers.map(s=>({server_id:s.id,user_id:old,role:"member"})),{onConflict:"server_id,user_id"});if(syncError)return {error:syncError.message,bot_user_id:old};}return {bot_user_id:old,joined_servers:existingServers?.length||0};}
  const {data,error}=await admin.auth.admin.createUser({email:"official-globechat-bot@bots.globechat.invalid",password:randomToken()+"A1!",email_confirm:true,user_metadata:{globechat_bot:true,official_globechat_bot:true,username:"globechat",display_name:"GlobeChat"}});
  if(error||!data.user)return {error:error?.message||"Could not create bot account."};
  const uid=data.user.id;
- const {error:profileUpdateError}=await admin.from("gc_profiles").update({display_name:"GlobeChat",about:"The official GlobeChat server assistant.",status:"online"}).eq("id",uid);
+ const {error:profileUpdateError}=await admin.from("gc_profiles").update({display_name:"GlobeChat",about:"The official GlobeChat server assistant.",status:"online",is_bot:true}).eq("id",uid);
  if(profileUpdateError){await admin.auth.admin.deleteUser(uid);return {error:profileUpdateError.message};}
  const ins=await admin.from("gc_system_bot_identity").insert({singleton:true,bot_user_id:uid});
  if(ins.error){await admin.auth.admin.deleteUser(uid);return {error:ins.error.message};}
@@ -161,6 +161,8 @@ Deno.serve(async (req) => {
         });
         if (createError || !created.user) return reply({error:createError?.message || "Could not create bot identity."},400);
         const botId = crypto.randomUUID();
+        const {error:botProfileError}=await admin.from("gc_profiles").update({is_bot:true,display_name:name,about:description}).eq("id",created.user.id);
+        if(botProfileError){await admin.auth.admin.deleteUser(created.user.id);return reply({error:botProfileError.message},400);}
         const { error } = await admin.from("gc_bots").insert({
           id:botId, owner_id:user.id, bot_user_id:created.user.id, name, username, description,
           token_hash:await sha256(token), token_prefix:token.slice(0,12)
