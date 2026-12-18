@@ -2095,3 +2095,36 @@ button:hover{transform:none;filter:none}
 .gc-new-profile-preview .gc-profile-card section,
 .gc-new-profile-preview .gc-profile-card .gc-profile-divider,
 .gc-new-profile-preview .gc-profile-card .gc-profile-meta{display:block!important}
+
+
+/* Profile editor preview: scroll the preview column, not the profile card.
+   Keep the banner image visible and allow the full profile content to scroll. */
+.gc-new-profile-preview{
+ box-sizing:border-box!important;
+ max-height:320px!important;
+ height:320px!important;
+ overflow-x:hidden!important;
+ overflow-y:scroll!important;
+ overscroll-behavior:contain!important;
+ scrollbar-gutter:stable!important;
+ scrollbar-width:auto!important;
+ scrollbar-color:#7896c4 #0c1320!important;
+}
+.gc-new-profile-preview::-webkit-scrollbar{width:13px!important;display:block!important}
+.gc-new-profile-preview::-webkit-scrollbar-track{background:#0c1320!important;border-left:1px solid #ffffff18!important;border-radius:8px!important}
+.gc-new-profile-preview::-webkit-scrollbar-thumb{background:#7896c4!important;border:3px solid #0c1320!important;border-radius:10px!important;min-height:34px!important}
+.gc-new-profile-preview .gc-profile-card{
+ max-height:none!important;
+ height:auto!important;
+ overflow:visible!important;
+}
+.gc-new-profile-preview .gc-profile-banner{
+ height:110px!important;
+ background-size:cover!important;
+ background-position:center!important;
+}
+.gc-new-profile-preview .gc-profile-card section,
+.gc-new-profile-preview .gc-profile-card .gc-profile-divider,
+.gc-new-profile-preview .gc-profile-card .gc-profile-meta{
+ display:block!important;
+}
