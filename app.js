@@ -627,16 +627,20 @@ async function serverSettings(initialTab='overview',roleAction=null){
  });
 }
 async function leave(){if(!confirm('Leave this server?'))return;let r=await db.from('gc_server_members').delete().eq('server_id',server.id).eq('user_id',user.id);if(r.error){toast(r.error.message);return}server=null;channel=null;await loadServers();render()}
+async function sendFriendRequestToUser(targetId,username='this user'){
+ if(!targetId||targetId===user.id)throw new Error('You cannot add yourself as a friend');
+ const result=await db.rpc('gc_send_friend_request',{p_target:targetId});
+ if(result.error)throw new Error(result.error.message);
+ await loadFriends();friendsTab='pending';render();
+ toast('Friend request sent to @'+username);
+}
 async function sendFriendRequestByUsername(username){
  const name=String(username||'').trim().replace(/^@/,'');
  if(!name)throw new Error('Enter a username first');
  const found=await db.from('gc_profiles').select('id,username,display_name').ilike('username',name).maybeSingle();
  if(found.error)throw new Error(found.error.message);
  if(!found.data)throw new Error('No GlobeChat user has that exact username');
- const result=await db.rpc('gc_send_friend_request',{p_target:found.data.id});
- if(result.error)throw new Error(result.error.message);
- await loadFriends();friendsTab='pending';render();
- toast('Friend request sent to @'+found.data.username);
+ await sendFriendRequestToUser(found.data.id,found.data.username);
 }
 async function friendAction(action,requestId,targetId){
  let r;
@@ -779,7 +783,7 @@ async function showProfile(id){
      items.push({icon:'↶',label:'Cancel friend request',run:async()=>{if(await friendAction('cancel',pending.id,id))refresh()}});
     }
    }else{
-    items.push({icon:'＋',label:'Add friend',run:async()=>{try{await sendFriendRequestByUsername(p.username);refresh()}catch(err){toast(err.message||'Could not send friend request')}}});
+    items.push({icon:'＋',label:'Add friend',run:async()=>{try{await sendFriendRequestToUser(id,p.username);refresh()}catch(err){toast(err.message||'Could not send friend request')}}});
    }
    items.push({icon:'⊘',label:'Block user',run:async()=>{if(confirm('Block @'+p.username+'?'+(isFriend?' This also removes the friendship.':''))){if(await friendAction('block',null,id))refresh()}}});
    items.push({icon:'⚑',label:'Report this account',run:()=>{b.remove();modal('Report account','<form id="gc-report-form"><div class="field"><label>Reason</label><select name="category" required><option value="harassment">Harassment</option><option value="spam">Spam</option><option value="impersonation">Impersonation</option><option value="inappropriate_content">Inappropriate content</option><option value="other">Other</option></select></div><div class="field"><label>Details</label><textarea name="details" rows="4" maxlength="2000" required></textarea></div><p class="error" id="gc-report-error"></p><button class="btn wide">Submit report</button></form>',m=>{m.querySelector('form').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget),res=await db.from('gc_user_reports').insert({reporter_id:user.id,reported_user_id:id,category:f.get('category'),details:f.get('details')});if(res.error){m.querySelector('#gc-report-error').textContent=res.error.message;return}m.remove();toast('Report submitted for review')}})}});
@@ -880,7 +884,7 @@ function installContextMenus(){
   const msg=e.target.closest('.msg');
   if(msg){const id=msg.dataset.contextMessage||msg.dataset.dmMessage;const m=messages.find(x=>x.id===id);if(!m)return;const isDM=!!msg.dataset.dmMessage,mine=m.user_id===user.id,moderator=staff();return openContextMenu(e,[{icon:'↩',label:'Reply',run:()=>{if(!isDM&&channel){const input=$('#send textarea');input.value=(input.value?input.value+'\\n':'')+'> '+(m.gc_profiles?.display_name||'Member')+': '+m.content+'\\n';input.focus()}},disabled:isDM||!$('#send textarea')},{icon:'☺',label:'Add reaction',run:()=>{if(!isDM)react(m.id);else toast('Reactions in direct messages are coming soon')}},{icon:'▣',label:'Copy message text',run:()=>copyContextText(m.content,'Message copied')},{icon:'🔗',label:'Copy message ID',run:()=>copyContextText(m.id,'Message ID copied')},'-',!mine?{icon:'⚑',label:'Report message',run:()=>reportMessage(m,isDM?'dm':'server')}:null,mine?{icon:'✎',label:'Edit message',run:()=>editMessage(m.id),disabled:isDM}:null,(mine||moderator)?{icon:'⌫',label:'Delete message',run:async()=>{if(!confirm('Delete this message?'))return;const r=await db.from(isDM?'gc_dm_messages':'gc_messages').delete().eq('id',m.id);if(r.error)toast(r.error.message)}}:null,moderator&&!isDM?{icon:'📌',label:m.is_pinned?'Unpin message':'Pin message',run:async()=>{const r=await db.from('gc_messages').update({is_pinned:!m.is_pinned}).eq('id',m.id);if(r.error)toast(r.error.message)}}:null]);}
   const memberEl=e.target.closest('.member');
-  if(memberEl){const id=memberEl.dataset.member,p=members.find(x=>x.id===id);if(!p)return;const isMe=id===user.id,friend=friends.some(x=>x.id===id);return openContextMenu(e,[{icon:'♙',label:'View profile',run:()=>showProfile(id)},{icon:'✉',label:'Message',run:()=>startDM(id),disabled:isMe},{icon:'＋',label:friend?'Already friends':'Add friend',disabled:isMe||friend,run:()=>friendModal()},{icon:'@',label:'Copy username',run:()=>copyContextText(p.username,'Username copied')},'-',server&&['owner','admin'].includes(String(members.find(x=>x.id===user.id)?.role||'').toLowerCase())&&!isMe&&p.role!=='owner'?{icon:'⚙',label:'Manage roles / moderation',run:()=>serverSettings('members')}:null]);}
+  if(memberEl){const id=memberEl.dataset.member,p=members.find(x=>x.id===id);if(!p)return;const isMe=id===user.id,friend=friends.some(x=>x.id===id);return openContextMenu(e,[{icon:'♙',label:'View profile',run:()=>showProfile(id)},{icon:'✉',label:'Message',run:()=>startDM(id),disabled:isMe},{icon:'＋',label:friend?'Already friends':'Add friend',disabled:isMe||friend,run:async()=>{try{await sendFriendRequestToUser(id,p.username)}catch(err){toast(err.message||'Could not send friend request')}}},{icon:'@',label:'Copy username',run:()=>copyContextText(p.username,'Username copied')},'-',server&&['owner','admin'].includes(String(members.find(x=>x.id===user.id)?.role||'').toLowerCase())&&!isMe&&p.role!=='owner'?{icon:'⚙',label:'Manage roles / moderation',run:()=>serverSettings('members')}:null]);}
   const channelEl=e.target.closest('[data-ch],[data-voice]');
   if(channelEl&&server){const id=channelEl.dataset.ch||channelEl.dataset.voice,c=channels.find(x=>x.id===id);if(!c)return;return openContextMenu(e,[{icon:'↪',label:'Open channel',run:()=>c.channel_type==='voice'?joinVoice(c.id):chooseChannel(c.id)},{icon:'🔗',label:'Copy channel ID',run:()=>copyContextText(c.id,'Channel ID copied')},'-',{icon:'⚙',label:'Edit channel',run:()=>channelSettings(c.id),disabled:!['owner','admin','moderator'].includes(String(members.find(x=>x.id===user.id)?.role||'').toLowerCase())},{icon:'＋',label:'Create channel',run:()=>channelModal(c.channel_type==='voice'?'voice':'text')}]);}
   const dmEl=e.target.closest('[data-dm]');
