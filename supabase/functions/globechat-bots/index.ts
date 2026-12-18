@@ -144,7 +144,7 @@ Deno.serve(async (req) => {
       }
     }
 
-    if (action === "create_bot" || action === "rotate_token" || action === "install_bot" || action === "uninstall_bot" || action === "list_my_bots") {
+    if (action === "create_bot" || action === "rotate_token" || action === "install_bot" || action === "uninstall_bot" || action === "list_my_bots" || action === "update_official_profile") {
       const user = await signedInUser(req);
       if (!user) return reply({error:"Sign in to manage bots."},401);
 
@@ -177,7 +177,32 @@ Deno.serve(async (req) => {
       if (action === "list_my_bots") {
         const {data,error}=await admin.from("gc_bots").select("id,name,username,description,avatar_url,enabled,token_prefix,created_at,last_used_at").eq("owner_id",user.id).order("created_at",{ascending:false});
         if(error) return reply({error:error.message},400);
-        return reply({bots:data||[]});
+        const bots=data||[];
+        if(user.id===OFFICIAL_ADMIN_ID){
+          const officialId=await officialBotId();
+          if(officialId){
+            const {data:p,error:pe}=await admin.from("gc_profiles").select("display_name,username,about,avatar_url,banner_url,accent_color,custom_status").eq("id",officialId).maybeSingle();
+            if(pe) return reply({error:pe.message},400);
+            bots.unshift({id:"official",name:p?.display_name||"GlobeChat",username:p?.username||"globechat",description:p?.about||"The official GlobeChat server assistant.",display_name:p?.display_name||"GlobeChat",about:p?.about||"",avatar_url:p?.avatar_url||"",banner_url:p?.banner_url||"",accent_color:p?.accent_color||"#648cff",custom_status:p?.custom_status||"",enabled:true,official:true});
+          }
+        }
+        return reply({bots});
+      }
+
+      if(action==="update_official_profile"){
+        if(user.id!==OFFICIAL_ADMIN_ID) return reply({error:"Only the platform owner can edit the official bot profile."},403);
+        const botUserId=await officialBotId();
+        if(!botUserId) return reply({error:"Official bot has not been initialized yet."},404);
+        const display_name=String(body.display_name||"GlobeChat").trim().slice(0,64)||"GlobeChat";
+        const about=String(body.about||"").trim().slice(0,300);
+        const avatar_url=String(body.avatar_url||"").trim().slice(0,2048);
+        const banner_url=String(body.banner_url||"").trim().slice(0,2048);
+        const accent_color=/^#[0-9a-fA-F]{6}$/.test(String(body.accent_color||""))?String(body.accent_color):"#648cff";
+        const custom_status=String(body.custom_status||"").trim().slice(0,80);
+        if((avatar_url&&!/^https:\/\//i.test(avatar_url))||(banner_url&&!/^https:\/\//i.test(banner_url))) return reply({error:"Avatar and banner must use an https:// URL."},400);
+        const {error}=await admin.from("gc_profiles").update({display_name,about,avatar_url:avatar_url||null,banner_url:banner_url||null,accent_color,custom_status}).eq("id",botUserId);
+        if(error) return reply({error:error.message},400);
+        return reply({updated:true});
       }
 
       if (action === "rotate_token") {
