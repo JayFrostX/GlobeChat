@@ -3,6 +3,15 @@ import { Client as DiscordClient, SlashCommandBuilder, GatewayIntentBits, Partia
 const DEFAULT_API = "https://hwfopqsbuibepcafvfvq.supabase.co/functions/v1/globechat-bots";
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const asJSON = value => typeof value?.toJSON === "function" ? value.toJSON() : value;
+const embedPayload = payload => {
+  const raw = typeof payload?.toJSON === "function" ? payload.toJSON() : payload;
+  if (!raw || typeof raw !== "object") return String(raw ?? "");
+  const embed = raw.embeds?.[0] || raw.embed || null;
+  if (!embed) return String(raw.content ?? "");
+  const color = typeof embed.color === "number" ? "#" + embed.color.toString(16).padStart(6,"0").slice(-6) : (embed.color || "#5865f2");
+  const rich = {type:"rich",author:embed.author?.name || "",title:embed.title || "",description:embed.description || "",url:embed.url || "",image:embed.image?.url || "",footer:embed.footer?.text || "",color};
+  return (raw.content ? String(raw.content) + "\\n" : "") + "[[GC_EMBED_V1]]" + JSON.stringify(rich);
+};
 
 class GlobeChatOptions {
   constructor(values={}) { this.data=values; }
@@ -29,7 +38,7 @@ class GlobeChatMessage {
     this.channel=client.channel(this.channelId,this.guildId);
   }
   reply(content){return this.channel.send(content);}
-  delete(){return Promise.reject(new Error("Message deletion is not available in the GlobeChat bot API yet."));}
+  edit(content){return this.client.request("edit_message",{message_id:this.id,content:embedPayload(content)}).then(result=>Object.assign(this,result.message||{}));}\n  delete(){return Promise.reject(new Error("Message deletion is not available in the GlobeChat bot API yet."));}
 }
 
 class GlobeChatInteraction {
@@ -51,7 +60,7 @@ class GlobeChatInteraction {
   async deferReply(){this.deferred=true;return {deferred:true};}
   async editReply(content){
     if(!this.responseMessage){this.replied=true;this.responseMessage=await this.channel.send(content);return this.responseMessage;}
-    const text=typeof content==="string"?content:content?.content??"";
+    const text=typeof content==="string"?content:embedPayload(content);
     const result=await this.client.request("edit_message",{message_id:this.responseMessage.id,content:text});
     this.responseMessage=Object.assign(this.responseMessage,result.message||{});return this.responseMessage;
   }
@@ -71,8 +80,8 @@ export class GlobeChatClient {
     }};
     this.channels={cache:new Map(),fetch:id=>Promise.resolve(this.channel(id))};
     this.application={commands:{
-      create:command=>this.request("register_command",asJSON(command)),
-      set:async commands=>{const results=[];for(const command of commands||[])results.push(await this.request("register_command",asJSON(command)));return results;},
+      create:(command,serverId)=>this.request("register_command",{...asJSON(command),server_id:serverId||null}),
+      set:async (commands,serverId)=>{const results=[];for(const command of commands||[])results.push(await this.request("register_command",{...asJSON(command),server_id:serverId||null}));return results;},
       fetch:async serverId=>(await this.request("list_commands",serverId?{server_id:serverId}:{})).commands||[],
       delete:async commandId=>this.request("delete_command",{command_id:commandId})
     }};
@@ -82,7 +91,7 @@ export class GlobeChatClient {
     if(!id)return null;
     if(!this.channels.cache.has(id)){
       const channel={id,guildId,send:async payload=>{
-        const content=typeof payload==="string"?payload:(payload?.content??"");
+        const content=typeof payload==="string"?payload:embedPayload(payload);
         const result=await this.request("send_message",{channel_id:id,content});
         return new GlobeChatMessage(this,{...result.message,author:{id:this.user?.id,username:this.user?.username,bot:true},server_id:guildId});
       }};
