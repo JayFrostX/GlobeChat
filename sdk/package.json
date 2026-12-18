@@ -3,8 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "exports": "./discord-bridge.mjs",
+  "exports": {
+    ".": {
+      "import": "./discord-bridge.mjs",
+      "require": "./discord-bridge.cjs"
+    }
+  },
   "dependencies": {
     "discord.js": "^14.22.1"
-  }
+  },
+  "main": "./discord-bridge.cjs"
 }
