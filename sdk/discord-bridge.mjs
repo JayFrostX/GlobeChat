@@ -159,3 +159,5 @@ export class Client {
 export * from "discord.js";
 export { SlashCommandBuilder, GatewayIntentBits, Partials, Collection };
 export default Client;
+
+// Shared compatibility layer: Discord mode delegates to discord.js; GlobeChat mode uses the bot API.
