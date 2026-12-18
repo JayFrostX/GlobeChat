@@ -1734,3 +1734,91 @@ button:hover{transform:none;filter:none}
   background:var(--surface-2)!important;
   background-image:none!important;
 }
+
+
+/* Site-wide appearance propagation: dialogs, profile tools, popovers and menus */
+:root[data-background-theme="dark"]{--gc-theme-panel:#111722;--gc-theme-panel-2:#171f2d;--gc-theme-panel-3:#202b3c;--gc-theme-border:#ffffff18}
+:root[data-background-theme="ash"]{--gc-theme-panel:#2b2d31;--gc-theme-panel-2:#303238;--gc-theme-panel-3:#383a42;--gc-theme-border:#ffffff20}
+:root[data-background-theme="onyx"]{--gc-theme-panel:#18191c;--gc-theme-panel-2:#202125;--gc-theme-panel-3:#292a30;--gc-theme-border:#ffffff1c}
+:root[data-background-theme="midnight"]{--gc-theme-panel:#050505;--gc-theme-panel-2:#0a0a0a;--gc-theme-panel-3:#111111;--gc-theme-border:#ffffff20}
+:root[data-background-theme="gradient"],
+:root[data-background-theme="custom-gradient"]{--gc-theme-panel:rgba(8,12,22,.72);--gc-theme-panel-2:rgba(8,12,22,.58);--gc-theme-panel-3:rgba(8,12,22,.42);--gc-theme-border:#ffffff26}
+
+:root[data-background-theme] .modal,
+:root[data-background-theme] .voice-panel,
+:root[data-background-theme] .gc-profile-modal-bg>.modal,
+:root[data-background-theme] .gc-settings-window,
+:root[data-background-theme] .gc-server-settings-window,
+:root[data-background-theme] .gc-context-menu,
+:root[data-background-theme] .gc-emoji-picker,
+:root[data-background-theme] .gc-mention-menu,
+:root[data-background-theme] .gc-autocomplete,
+:root[data-background-theme] .gc-popover,
+:root[data-background-theme] .gc-dropdown,
+:root[data-background-theme] .gc-menu,
+:root[data-background-theme] .gc-tooltip-menu,
+:root[data-background-theme] .toast,
+:root[data-background-theme] .card,
+:root[data-background-theme] .gc-editor-section,
+:root[data-background-theme] .gc-profile-editor,
+:root[data-background-theme] .gc-settings-sidebar,
+:root[data-background-theme] .gc-settings-main,
+:root[data-background-theme] .gc-settings-card,
+:root[data-background-theme] .gc-settings-content,
+:root[data-background-theme] .gc-settings-row,
+:root[data-background-theme] .gc-settings-control {
+  background-color:var(--gc-theme-panel)!important;
+  background-image:none!important;
+  border-color:var(--gc-theme-border);
+}
+:root[data-background-theme] .modal,
+:root[data-background-theme] .voice-panel,
+:root[data-background-theme] .gc-settings-window,
+:root[data-background-theme] .gc-server-settings-window,
+:root[data-background-theme] .gc-context-menu,
+:root[data-background-theme] .gc-emoji-picker,
+:root[data-background-theme] .gc-mention-menu,
+:root[data-background-theme] .gc-autocomplete,
+:root[data-background-theme] .gc-popover,
+:root[data-background-theme] .gc-dropdown,
+:root[data-background-theme] .gc-menu,
+:root[data-background-theme] .gc-tooltip-menu,
+:root[data-background-theme] .gc-editor-section {
+  background:var(--gc-theme-panel)!important;
+}
+:root[data-background-theme] .gc-profile-modal-bg>.modal>div:first-child,
+:root[data-background-theme] .gc-settings-main header,
+:root[data-background-theme] .gc-settings-sidebar nav button.active {
+  background-color:var(--gc-theme-panel-2)!important;
+}
+:root[data-background-theme] .modal input,
+:root[data-background-theme] .modal textarea,
+:root[data-background-theme] .modal select,
+:root[data-background-theme] .gc-profile-form .field input,
+:root[data-background-theme] .gc-profile-form .field textarea,
+:root[data-background-theme] .gc-profile-form .field select,
+:root[data-background-theme] .gc-editor-section input,
+:root[data-background-theme] .gc-editor-section textarea,
+:root[data-background-theme] .gc-editor-section select {
+  background-color:var(--gc-theme-panel-3)!important;
+}
+:root[data-background-theme="gradient"] .modal-bg,
+:root[data-background-theme="custom-gradient"] .modal-bg,
+:root[data-background-theme="gradient"] .gc-settings-overlay,
+:root[data-background-theme="custom-gradient"] .gc-settings-overlay {
+  background:rgba(0,0,0,.48)!important;
+  backdrop-filter:blur(12px);
+}
+:root[data-background-theme="dark"] .modal-bg,
+:root[data-background-theme="ash"] .modal-bg,
+:root[data-background-theme="onyx"] .modal-bg,
+:root[data-background-theme="midnight"] .modal-bg,
+:root[data-background-theme="dark"] .gc-settings-overlay,
+:root[data-background-theme="ash"] .gc-settings-overlay,
+:root[data-background-theme="onyx"] .gc-settings-overlay,
+:root[data-background-theme="midnight"] .gc-settings-overlay {
+  background:color-mix(in srgb,var(--bg) 82%,transparent)!important;
+}
+:root[data-background-theme] .gc-profile-card {background-color:var(--gc-theme-panel)!important}
+:root[data-background-theme] .gc-profile-card .gc-profile-card-body,
+:root[data-background-theme] .gc-profile-card .gc-profile-banner {background-color:transparent}
