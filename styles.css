@@ -2199,3 +2199,159 @@ button:hover{transform:none;filter:none}
 .gc-profile-viewer-card[class*="gc-profile-theme-"] .gc-profile-viewer-columns h3{color:#d1ddf2!important;text-shadow:0 1px 8px #0008}
 .gc-profile-viewer-card[class*="gc-profile-theme-"] .gc-profile-viewer-identity .gc-profile-handle{color:#d0d9e9!important}
 .gc-profile-viewer-card[class*="gc-profile-theme-"] .gc-profile-viewer-identity .gc-profile-status{background:#080d18a8!important;border-color:#ffffff38!important;box-shadow:0 3px 14px #0003}
+
+
+/* =========================================================
+   GLOBESHIFT — premium layered profile effect artwork
+   Shared by the editor preview and public profile viewer.
+   ========================================================= */
+.gc-profile-card.gc-profile-effect-playing,
+.gc-profile-viewer-card.gc-profile-effect-playing{
+  isolation:isolate;
+  overflow:hidden;
+}
+.gc-profile-card.gc-profile-effect-playing .gc-profile-effect-layer,
+.gc-profile-viewer-card.gc-profile-effect-playing .gc-profile-effect-layer{
+  position:absolute!important;inset:0!important;z-index:1!important;
+  display:block!important;overflow:hidden!important;pointer-events:none!important;
+  opacity:1!important;mix-blend-mode:screen;
+}
+.gc-profile-card.gc-profile-effect-playing .gc-profile-effect-layer:before,
+.gc-profile-viewer-card.gc-profile-effect-playing .gc-profile-effect-layer:before,
+.gc-profile-card.gc-profile-effect-playing .gc-profile-effect-layer:after,
+.gc-profile-viewer-card.gc-profile-effect-playing .gc-profile-effect-layer:after{
+  content:"";position:absolute;inset:-18%;pointer-events:none;
+}
+.gc-profile-card.gc-profile-effect-playing .gc-profile-card-body,
+.gc-profile-viewer-card.gc-profile-effect-playing .gc-profile-viewer-main{position:relative;z-index:2}
+
+/* SHIMMER — pearlescent foil, fine diagonal filaments and glints */
+.gc-profile-effect-shimmer .gc-profile-effect-layer{
+ background:
+  linear-gradient(112deg,transparent 0 27%,#ffffff08 31%,#ffffff66 34%,#d9eaff22 36%,transparent 42% 100%),
+  repeating-linear-gradient(112deg,transparent 0 17px,#ffffff08 18px,transparent 19px 34px),
+  radial-gradient(ellipse at 16% 18%,#ffffff35,transparent 34%),
+  radial-gradient(ellipse at 84% 76%,#8abaff28,transparent 42%);
+ background-size:230% 100%,100% 100%,100% 100%,100% 100%;
+ animation:gc-art-shimmer 7s cubic-bezier(.45,0,.25,1) infinite;
+}
+.gc-profile-effect-shimmer .gc-profile-effect-layer:before{
+ background:linear-gradient(105deg,transparent 37%,#fff0 43%,#fff9 48%,#d9edff66 50%,#fff0 55%,transparent 62%);
+ filter:blur(2px);transform:translateX(-65%);animation:gc-art-filament 6s ease-in-out infinite;
+}
+.gc-profile-effect-shimmer .gc-profile-effect-layer:after{
+ background-image:radial-gradient(circle at 18% 22%,#fff 0 1px,transparent 2px),radial-gradient(circle at 71% 31%,#d9edff 0 1px,transparent 2px),radial-gradient(circle at 43% 78%,#fff 0 1.2px,transparent 2.5px),radial-gradient(circle at 88% 64%,#fff 0 1px,transparent 2px);
+ filter:drop-shadow(0 0 5px #d7eaff);animation:gc-art-glint 3.8s ease-in-out infinite alternate;
+}
+
+/* AURORA — layered atmospheric curtains with luminous edges */
+.gc-profile-effect-aurora .gc-profile-effect-layer{
+ background:
+  radial-gradient(ellipse at 14% 12%,#5effd833,transparent 43%),
+  radial-gradient(ellipse at 83% 18%,#a78bfa44,transparent 48%),
+  radial-gradient(ellipse at 55% 92%,#38bdf833,transparent 48%);
+}
+.gc-profile-effect-aurora .gc-profile-effect-layer:before{
+ inset:-35% -20%;
+ background:
+  radial-gradient(ellipse at 22% 46%,#57f6d755 0 8%,transparent 38%),
+  radial-gradient(ellipse at 48% 38%,#79c8ff55 0 10%,transparent 42%),
+  radial-gradient(ellipse at 74% 45%,#bd8bff55 0 9%,transparent 40%),
+  linear-gradient(118deg,transparent 25%,#8dfff022 42%,#b7a1ff33 54%,transparent 72%);
+ filter:blur(17px) saturate(1.45);transform:translate3d(-5%,5%,0) rotate(-8deg) scale(1.1);
+ animation:gc-art-aurora 12s ease-in-out infinite alternate;
+}
+.gc-profile-effect-aurora .gc-profile-effect-layer:after{
+ inset:-10% 0;
+ background:repeating-linear-gradient(102deg,transparent 0 28px,#c4fff01a 30px,transparent 33px 57px);
+ mask-image:linear-gradient(180deg,transparent,#000 18%,#000 78%,transparent);
+ filter:blur(5px);animation:gc-art-curtain 16s ease-in-out infinite alternate;
+}
+
+/* STARLIGHT — deep-space dust, twinkling stars and a shooting star */
+.gc-profile-effect-starlight .gc-profile-effect-layer{
+ background:
+  radial-gradient(ellipse at 50% 0%,#6978c833,transparent 58%),
+  radial-gradient(circle at 20% 65%,#a9bfff16 0 1px,transparent 2px),
+  radial-gradient(circle at 80% 30%,#fff2 0 1px,transparent 2px);
+}
+.gc-profile-effect-starlight .gc-profile-effect-layer:before{
+ background-image:
+  radial-gradient(circle,#fff 0 1px,transparent 1.8px),
+  radial-gradient(circle,#b9d2ff 0 .8px,transparent 1.7px),
+  radial-gradient(circle,#e4caff 0 1.2px,transparent 2px);
+ background-size:43px 47px,67px 71px,113px 107px;
+ background-position:0 0,19px 27px,51px 13px;
+ opacity:.82;animation:gc-art-starfield 48s linear infinite;
+}
+.gc-profile-effect-starlight .gc-profile-effect-layer:after{
+ inset:8% -45% auto auto;width:42%;height:2px;
+ background:linear-gradient(90deg,transparent,#fff,#c8dcff 55%,transparent);
+ box-shadow:0 0 8px 2px #b9d4ff99,0 0 22px 5px #91b5ff55;
+ transform:rotate(-28deg);opacity:0;animation:gc-art-shooting-star 8s ease-in-out infinite;
+}
+
+/* EMBERS — glowing cinders, smoke bloom and rising sparks */
+.gc-profile-effect-embers .gc-profile-effect-layer{
+ background:
+  radial-gradient(ellipse at 50% 100%,#ff713322,transparent 52%),
+  radial-gradient(ellipse at 12% 85%,#ffb04b22,transparent 35%);
+}
+.gc-profile-effect-embers .gc-profile-effect-layer:before{
+ background-image:
+  radial-gradient(circle,#fff4bf 0 1px,transparent 2.5px),
+  radial-gradient(circle,#ffb45e 0 1.7px,transparent 3px),
+  radial-gradient(circle,#ff7048 0 1px,transparent 2.5px);
+ background-size:53px 61px,79px 83px,117px 103px;
+ background-position:0 0,27px 39px,61px 17px;
+ filter:drop-shadow(0 0 5px #ff9a45);animation:gc-art-embers 9s linear infinite;
+}
+.gc-profile-effect-embers .gc-profile-effect-layer:after{
+ background:radial-gradient(ellipse at 50% 100%,#ff6a3033,transparent 58%),linear-gradient(0deg,#ff9b3822,transparent 48%);
+ filter:blur(13px);animation:gc-art-heat 4.5s ease-in-out infinite alternate;
+}
+
+/* PULSE — an energy core, expanding rings and a traveling edge light */
+.gc-profile-effect-pulse .gc-profile-effect-layer{
+ background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--profile-accent) 30%,transparent),transparent 66%);
+}
+.gc-profile-effect-pulse .gc-profile-effect-layer:before{
+ inset:12%;border:1px solid color-mix(in srgb,var(--profile-accent) 65%,#fff);
+ border-radius:50%;box-shadow:0 0 18px color-mix(in srgb,var(--profile-accent) 55%,transparent),inset 0 0 24px color-mix(in srgb,var(--profile-accent) 28%,transparent);
+ opacity:0;animation:gc-art-ring 4.2s ease-out infinite;
+}
+.gc-profile-effect-pulse .gc-profile-effect-layer:after{
+ inset:0;background:conic-gradient(from 0deg,transparent 0 68%,color-mix(in srgb,var(--profile-accent) 0%,transparent) 75%,color-mix(in srgb,var(--profile-accent) 75%,#fff) 82%,transparent 88% 100%);
+ opacity:.5;filter:blur(8px);animation:gc-art-edge 9s linear infinite;
+}
+
+/* Banner receives a subtle cinematic finish without hiding uploaded art */
+.gc-profile-card.gc-profile-effect-playing .gc-profile-banner,
+.gc-profile-viewer-card.gc-profile-effect-playing .gc-profile-viewer-banner{
+ position:relative;isolation:isolate;
+}
+.gc-profile-card.gc-profile-effect-playing .gc-profile-banner:after,
+.gc-profile-viewer-card.gc-profile-effect-playing .gc-profile-viewer-banner:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,#ffffff0a,transparent 38%,#05091435);
+ box-shadow:inset 0 1px #ffffff22,inset 0 -1px #ffffff16;
+}
+@keyframes gc-art-shimmer{0%,100%{background-position:210% 0,0 0,0 0,0 0}50%{background-position:-35% 0,0 0,0 0,0 0}}
+@keyframes gc-art-filament{0%,100%{transform:translateX(-70%);opacity:0}35%,65%{opacity:.85}50%{transform:translateX(70%);opacity:.95}}
+@keyframes gc-art-glint{from{opacity:.25;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+@keyframes gc-art-aurora{0%{transform:translate3d(-7%,7%,0) rotate(-10deg) scale(1.08)}50%{transform:translate3d(4%,-4%,0) rotate(3deg) scale(1.2)}100%{transform:translate3d(9%,5%,0) rotate(11deg) scale(1.12)}}
+@keyframes gc-art-curtain{from{transform:translateX(-3%) skewX(-5deg);opacity:.35}to{transform:translateX(3%) skewX(5deg);opacity:.8}}
+@keyframes gc-art-starfield{from{background-position:0 0,19px 27px,51px 13px}to{background-position:0 -420px,180px -300px,-210px 240px}}
+@keyframes gc-art-shooting-star{0%,57%,100%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)}61%{opacity:1}75%{opacity:0;transform:translate3d(-270%,-150px,0) rotate(-28deg)}}
+@keyframes gc-art-embers{from{background-position:0 90px,27px 130px,61px 100px}to{background-position:0 -180px,27px -260px,61px -200px}}
+@keyframes gc-art-heat{from{opacity:.35;transform:scaleX(.94) translateY(2%)}to{opacity:.9;transform:scaleX(1.08) translateY(-2%)}}
+@keyframes gc-art-ring{0%{transform:scale(.55);opacity:0}18%{opacity:.6}100%{transform:scale(1.55);opacity:0}}
+@keyframes gc-art-edge{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+ .gc-profile-card.gc-profile-effect-playing .gc-profile-effect-layer *,
+ .gc-profile-viewer-card.gc-profile-effect-playing .gc-profile-effect-layer *,
+ .gc-profile-card.gc-profile-effect-playing .gc-profile-effect-layer:before,
+ .gc-profile-card.gc-profile-effect-playing .gc-profile-effect-layer:after,
+ .gc-profile-viewer-card.gc-profile-effect-playing .gc-profile-effect-layer:before,
+ .gc-profile-viewer-card.gc-profile-effect-playing .gc-profile-effect-layer:after{animation:none!important}
+}
