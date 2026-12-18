@@ -2077,3 +2077,21 @@ button:hover{transform:none;filter:none}
  .gc-profile-viewer-actions{top:12px!important;right:12px!important}
 }
 @media(prefers-reduced-motion:reduce){.gc-profile-viewer-card *{animation:none!important;transition:none!important}}
+
+
+/* Make the live profile preview independently scrollable */
+.gc-new-profile-preview .gc-profile-card{
+ max-height:320px!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain;
+ scrollbar-gutter:stable;
+ scrollbar-width:thin;
+ scrollbar-color:#7896c4 #0c1320;
+}
+.gc-new-profile-preview .gc-profile-card::-webkit-scrollbar{width:10px;display:block}
+.gc-new-profile-preview .gc-profile-card::-webkit-scrollbar-track{background:#0c1320;border-radius:0 14px 14px 0}
+.gc-new-profile-preview .gc-profile-card::-webkit-scrollbar-thumb{background:#7896c4;border:2px solid #0c1320;border-radius:10px}
+.gc-new-profile-preview .gc-profile-card section,
+.gc-new-profile-preview .gc-profile-card .gc-profile-divider,
+.gc-new-profile-preview .gc-profile-card .gc-profile-meta{display:block!important}
