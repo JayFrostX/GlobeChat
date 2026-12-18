@@ -114,7 +114,7 @@ function settingsModal(){
  };
  const showBotToken=(token,message)=>{
   const area=content.querySelector('#gc-bot-token-result');if(!area)return;
-  area.hidden=false;area.innerHTML='<p class="gc-settings-hint">'+esc(message)+' Copy this token now. It will not be shown again.</p><code>'+esc(token)+'</code><button class="btn secondary" id="gc-bot-copy-token">Copy token</button><pre>const { GlobeChatClient } = await import("./globechat.js");\nconst client = new GlobeChatClient();\nclient.on("ready", () => console.log("Bot online"));\nclient.on("messageCreate", message => console.log(message.content));\nawait client.login(process.env.GLOBECHAT_BOT_TOKEN);</pre>';
+  area.hidden=false;area.innerHTML='<p class="gc-settings-hint">'+esc(message)+' Copy this token now. It will not be shown again.</p><code>'+esc(token)+'</code><button class="btn secondary" id="gc-bot-copy-token">Copy token</button><pre>import { Client, GatewayIntentBits, SlashCommandBuilder } from "./sdk/discord-bridge.mjs";\nconst client = new Client({ platform: "globechat", intents: [GatewayIntentBits.Guilds] });\nclient.once("ready", () => console.log("Bot online"));\nclient.on("interactionCreate", async interaction => {\n  if (interaction.isChatInputCommand() && interaction.commandName === "hello") await interaction.reply("Hello!");\n});\nawait client.application.commands.create(new SlashCommandBuilder().setName("hello").setDescription("Say hello"));\nawait client.login(process.env.DISCORD_TOKEN);</pre>';
   area.querySelector('#gc-bot-copy-token').onclick=()=>{GenUICopyBotToken(token)};
  };
  const GenUICopyBotToken=token=>navigator.clipboard?.writeText(token).then(()=>toast('Bot token copied.')).catch(()=>toast('Clipboard access was blocked.'));
