@@ -27,7 +27,7 @@ class Options {
 }
 class GlobeChatClient extends EventEmitter {
  constructor(options={}){
-  super();this.api=String(options.api||process.env.GLOBECHAT_API_URL||DEFAULT_API).replace(/\/$/,"");
+  super();this.on("error",error=>console.error("[GlobeChat bot]",error));this.api=String(options.api||process.env.GLOBECHAT_API_URL||DEFAULT_API).replace(/\/$/,"");
   this.interval=options.pollInterval||1200;this.token=null;this.running=false;this.polling=false;this.user=null;
   this.guilds={cache:new Map(),fetch:async id=>{const {servers=[]}=await this.request("list_servers");for(const row of servers){const d=row.gc_servers||{};this.guilds.cache.set(row.server_id,{id:row.server_id,name:d.name||"Server",iconURL:()=>d.icon_url||null,channels:{cache:new Map()}})}return id?this.guilds.cache.get(id):this.guilds.cache}};
   this.channels={cache:new Map(),fetch:id=>Promise.resolve(this.channel(id))};
