@@ -2448,3 +2448,207 @@ button:hover{transform:none;filter:none}
  .gc-profile-viewer-card .gc-profile-effect-layer:before,
  .gc-profile-viewer-card .gc-profile-effect-layer:after{animation:none!important}
 }
+
+
+/* =========================================================
+   GLOBESHIFT ART DIRECTION PASS — detailed, layered artwork
+   Persistent artwork for both editor cards and public popups.
+   ========================================================= */
+.gc-profile-card[class*="gc-profile-effect-"],
+.gc-profile-viewer-card[class*="gc-profile-effect-"]{isolation:isolate}
+.gc-profile-card[class*="gc-profile-effect-"] .gc-profile-effect-layer,
+.gc-profile-viewer-card[class*="gc-profile-effect-"] .gc-profile-effect-layer{
+ position:absolute!important;inset:0!important;z-index:1!important;
+ display:block!important;opacity:1!important;visibility:visible!important;
+ overflow:hidden!important;pointer-events:none!important;mix-blend-mode:screen;
+}
+.gc-profile-card[class*="gc-profile-effect-"] .gc-profile-card-body,
+.gc-profile-viewer-card[class*="gc-profile-effect-"] .gc-profile-viewer-main{position:relative;z-index:2}
+
+/* SHIMMER / LIQUID CHROME — pearlescent strata, engraved hairlines,
+   prismatic facets and scattered pinpoint reflections. */
+.gc-profile-card.gc-profile-effect-shimmer .gc-profile-effect-layer,
+.gc-profile-viewer-card.gc-profile-effect-shimmer .gc-profile-effect-layer{
+ background:
+  radial-gradient(ellipse at 8% 12%,#fff9 0 1px,transparent 2px),
+  radial-gradient(ellipse at 73% 21%,#dff5ffcc 0 1px,transparent 2.5px),
+  radial-gradient(ellipse at 39% 73%,#fff9 0 1px,transparent 2px),
+  radial-gradient(ellipse at 91% 83%,#c5dcffdd 0 1.2px,transparent 3px),
+  linear-gradient(128deg,transparent 0 18%,#ffffff12 19%,transparent 20% 42%,#d9edff18 43%,transparent 44% 100%),
+  repeating-linear-gradient(117deg,transparent 0 13px,#ffffff0b 14px,transparent 15px 29px),
+  radial-gradient(ellipse at 15% 25%,#e6f4ff3b,transparent 38%),
+  radial-gradient(ellipse at 85% 70%,#a8caff32,transparent 43%);
+}
+.gc-profile-card.gc-profile-effect-shimmer .gc-profile-effect-layer:before,
+.gc-profile-viewer-card.gc-profile-effect-shimmer .gc-profile-effect-layer:before{
+ inset:-20%;
+ background:
+  linear-gradient(105deg,transparent 30%,#ffffff12 40%,#fff9 47%,#c6e5ff77 49%,#ffffff12 53%,transparent 63%),
+  linear-gradient(25deg,transparent 44%,#fff3 45%,transparent 46%),
+  repeating-linear-gradient(165deg,transparent 0 31px,#ffffff10 32px,transparent 33px 61px);
+ filter:blur(1.5px);
+}
+.gc-profile-card.gc-profile-effect-shimmer .gc-profile-effect-layer:after,
+.gc-profile-viewer-card.gc-profile-effect-shimmer .gc-profile-effect-layer:after{
+ inset:0;
+ background:
+  radial-gradient(ellipse at 18% 17%,#fff 0 1px,transparent 3px),
+  radial-gradient(ellipse at 81% 29%,#fff 0 1.2px,transparent 3px),
+  radial-gradient(ellipse at 56% 62%,#e5f6ff 0 1px,transparent 2.5px),
+  radial-gradient(ellipse at 27% 87%,#fff 0 1px,transparent 3px),
+  linear-gradient(145deg,transparent 48%,#ffffff0d 49%,transparent 50%);
+ filter:drop-shadow(0 0 6px #d7eaff);
+}
+
+/* AURORA / CELESTIAL VEIL — layered silk curtains, fine vertical
+   striations, luminous horizon and distant atmospheric haze. */
+.gc-profile-card.gc-profile-effect-aurora .gc-profile-effect-layer,
+.gc-profile-viewer-card.gc-profile-effect-aurora .gc-profile-effect-layer{
+ background:
+  radial-gradient(ellipse at 16% 8%,#7effd955,transparent 37%),
+  radial-gradient(ellipse at 83% 12%,#bd8bff55,transparent 42%),
+  radial-gradient(ellipse at 54% 65%,#4cbbff25,transparent 54%),
+  linear-gradient(180deg,#07182b18 0%,transparent 48%,#09132666 100%),
+  repeating-linear-gradient(94deg,transparent 0 17px,#c8fff00b 18px,transparent 19px 35px);
+}
+.gc-profile-card.gc-profile-effect-aurora .gc-profile-effect-layer:before,
+.gc-profile-viewer-card.gc-profile-effect-aurora .gc-profile-effect-layer:before{
+ inset:-30% -18%;
+ background:
+  radial-gradient(ellipse at 19% 44%,#58f6d866 0 7%,transparent 35%),
+  radial-gradient(ellipse at 42% 35%,#7acbff66 0 9%,transparent 38%),
+  radial-gradient(ellipse at 66% 47%,#b18bff66 0 8%,transparent 37%),
+  radial-gradient(ellipse at 88% 32%,#8affd944 0 7%,transparent 34%),
+  linear-gradient(112deg,transparent 24%,#8dfff022 39%,#b7a1ff44 52%,#8dfff022 63%,transparent 78%);
+ filter:blur(13px) saturate(1.6);
+}
+.gc-profile-card.gc-profile-effect-aurora .gc-profile-effect-layer:after,
+.gc-profile-viewer-card.gc-profile-effect-aurora .gc-profile-effect-layer:after{
+ inset:0;
+ background:
+  linear-gradient(180deg,transparent 0 57%,#9fffff18 69%,transparent 83%),
+  repeating-linear-gradient(101deg,transparent 0 24px,#d2fff02a 25px,#b7dfff12 27px,transparent 30px 48px),
+  radial-gradient(ellipse at 50% 100%,#53e9d52b,transparent 55%);
+ filter:blur(3px);
+}
+
+/* STARLIGHT / OBSERVATORY — dense multi-scale star field, orbital
+   geometry, constellation links and a subtle nebula cloud. */
+.gc-profile-card.gc-profile-effect-starlight .gc-profile-effect-layer,
+.gc-profile-viewer-card.gc-profile-effect-starlight .gc-profile-effect-layer{
+ background:
+  radial-gradient(ellipse at 24% 19%,#6978c855,transparent 42%),
+  radial-gradient(ellipse at 78% 73%,#8b6bd833,transparent 46%),
+  radial-gradient(circle at 13% 26%,#fff 0 .7px,transparent 1.7px),
+  radial-gradient(circle at 68% 16%,#dbe8ff 0 1px,transparent 2px),
+  radial-gradient(circle at 88% 62%,#fff 0 .8px,transparent 1.8px),
+  radial-gradient(circle at 38% 84%,#c9d9ff 0 .8px,transparent 1.8px),
+  radial-gradient(circle at 53% 43%,#fff 0 1.3px,transparent 2.4px),
+  radial-gradient(ellipse at 50% 50%,transparent 38%,#03081655 100%);
+}
+.gc-profile-card.gc-profile-effect-starlight .gc-profile-effect-layer:before,
+.gc-profile-viewer-card.gc-profile-effect-starlight .gc-profile-effect-layer:before{
+ inset:0;
+ background:
+  radial-gradient(circle,#fff 0 .8px,transparent 1.7px),
+  radial-gradient(circle,#b9d2ff 0 .7px,transparent 1.6px),
+  radial-gradient(circle,#e4caff 0 1px,transparent 2px),
+  repeating-radial-gradient(ellipse at 50% 50%,transparent 0 49px,#a8caff12 50px,#a8caff12 51px,transparent 52px 78px);
+ background-size:31px 37px,53px 61px,89px 97px,100% 100%;
+ background-position:0 0,17px 23px,39px 11px,center;
+ opacity:.9;
+}
+.gc-profile-card.gc-profile-effect-starlight .gc-profile-effect-layer:after,
+.gc-profile-viewer-card.gc-profile-effect-starlight .gc-profile-effect-layer:after{
+ inset:8% 7%;
+ background:
+  linear-gradient(28deg,transparent 0 24%,#b9d2ff2b 24.15%,transparent 24.4% 100%),
+  linear-gradient(151deg,transparent 0 61%,#b9d2ff25 61.15%,transparent 61.4% 100%),
+  linear-gradient(78deg,transparent 0 43%,#b9d2ff20 43.15%,transparent 43.4% 100%),
+  radial-gradient(circle at 24% 25%,#fff 0 1.3px,transparent 3px),
+  radial-gradient(circle at 76% 19%,#fff 0 1.5px,transparent 3px),
+  radial-gradient(circle at 61% 72%,#fff 0 1.2px,transparent 3px);
+ filter:drop-shadow(0 0 5px #9cbcff);
+}
+
+/* EMBERS / FORGE — layered heat bloom, smoke veils, glowing ash,
+   varied ember sizes and fine sparks rising from the lower edge. */
+.gc-profile-card.gc-profile-effect-embers .gc-profile-effect-layer,
+.gc-profile-viewer-card.gc-profile-effect-embers .gc-profile-effect-layer{
+ background:
+  radial-gradient(ellipse at 50% 112%,#ff542e66,transparent 43%),
+  radial-gradient(ellipse at 12% 93%,#ff9a3d42,transparent 34%),
+  radial-gradient(ellipse at 88% 88%,#ff673344,transparent 36%),
+  radial-gradient(ellipse at 51% 52%,#a92f1c18,transparent 63%),
+  linear-gradient(0deg,#ff6b241c,transparent 58%);
+}
+.gc-profile-card.gc-profile-effect-embers .gc-profile-effect-layer:before,
+.gc-profile-viewer-card.gc-profile-effect-embers .gc-profile-effect-layer:before{
+ inset:0;
+ background:
+  radial-gradient(circle at 12% 78%,#fff1b9 0 1px,transparent 3px),
+  radial-gradient(circle at 28% 58%,#ffb45e 0 1.6px,transparent 3.5px),
+  radial-gradient(circle at 43% 88%,#ff7048 0 1px,transparent 3px),
+  radial-gradient(circle at 62% 69%,#ffe0a0 0 1.3px,transparent 3px),
+  radial-gradient(circle at 78% 84%,#ff8a42 0 1.8px,transparent 4px),
+  radial-gradient(circle at 91% 57%,#ffd18a 0 1px,transparent 2.8px),
+  radial-gradient(circle at 19% 39%,#ff8b48 0 .8px,transparent 2.5px),
+  radial-gradient(circle at 72% 31%,#ffbd69 0 1px,transparent 2.5px),
+  radial-gradient(circle at 52% 18%,#ff7048 0 .8px,transparent 2px);
+ filter:drop-shadow(0 0 5px #ff9a45);
+}
+.gc-profile-card.gc-profile-effect-embers .gc-profile-effect-layer:after,
+.gc-profile-viewer-card.gc-profile-effect-embers .gc-profile-effect-layer:after{
+ inset:-8% 0 0;
+ background:
+  radial-gradient(ellipse at 18% 100%,#ffb24b35,transparent 39%),
+  radial-gradient(ellipse at 79% 100%,#ff63352e,transparent 42%),
+  repeating-linear-gradient(78deg,transparent 0 37px,#ffb35b0b 38px,transparent 40px 72px),
+  linear-gradient(0deg,#ff8b3522,transparent 52%);
+ filter:blur(7px);
+}
+
+/* PULSE / REACTOR — concentric machined rings, radial tick marks,
+   energy arcs, a bright core and a precision radial sweep. */
+.gc-profile-card.gc-profile-effect-pulse .gc-profile-effect-layer,
+.gc-profile-viewer-card.gc-profile-effect-pulse .gc-profile-effect-layer{
+ background:
+  radial-gradient(circle at 50% 48%,color-mix(in srgb,var(--profile-accent) 40%,#fff 4%),transparent 8%),
+  radial-gradient(circle at 50% 48%,color-mix(in srgb,var(--profile-accent) 28%,transparent),transparent 25%),
+  repeating-radial-gradient(circle at 50% 48%,transparent 0 27px,color-mix(in srgb,var(--profile-accent) 20%,transparent) 28px,transparent 29px 49px),
+  radial-gradient(ellipse at 50% 48%,transparent 32%,color-mix(in srgb,var(--profile-accent) 12%,transparent) 72%,transparent 100%);
+}
+.gc-profile-card.gc-profile-effect-pulse .gc-profile-effect-layer:before,
+.gc-profile-viewer-card.gc-profile-effect-pulse .gc-profile-effect-layer:before{
+ inset:7%;
+ border:1px solid color-mix(in srgb,var(--profile-accent) 72%,#fff);
+ border-radius:50%;
+ background:
+  repeating-conic-gradient(from 0deg,transparent 0deg 7deg,color-mix(in srgb,var(--profile-accent) 48%,transparent) 7.2deg 7.7deg,transparent 8deg 15deg);
+ box-shadow:0 0 12px color-mix(in srgb,var(--profile-accent) 50%,transparent),inset 0 0 22px color-mix(in srgb,var(--profile-accent) 24%,transparent);
+ mask-image:linear-gradient(90deg,#000,transparent 94%);
+}
+.gc-profile-card.gc-profile-effect-pulse .gc-profile-effect-layer:after,
+.gc-profile-viewer-card.gc-profile-effect-pulse .gc-profile-effect-layer:after{
+ inset:0;
+ background:
+  conic-gradient(from 0deg at 50% 48%,transparent 0 67%,color-mix(in srgb,var(--profile-accent) 0%,transparent) 72%,color-mix(in srgb,var(--profile-accent) 75%,#fff) 75.5%,transparent 78% 100%),
+  radial-gradient(circle at 50% 48%,#fff9 0 1px,transparent 3px),
+  linear-gradient(90deg,transparent 49.8%,color-mix(in srgb,var(--profile-accent) 35%,transparent) 50%,transparent 50.2%);
+ filter:blur(1.2px);
+}
+
+/* Keep fine artwork crisp, but soften the overlay behind profile copy. */
+.gc-profile-card[class*="gc-profile-effect-"] .gc-profile-effect-layer,
+.gc-profile-viewer-card[class*="gc-profile-effect-"] .gc-profile-effect-layer{
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 58%,#000b 100%);
+ mask-image:linear-gradient(180deg,#000 0%,#000 58%,#000b 100%);
+}
+@media(prefers-reduced-motion:reduce){
+ .gc-profile-card .gc-profile-effect-layer,
+ .gc-profile-card .gc-profile-effect-layer:before,
+ .gc-profile-card .gc-profile-effect-layer:after,
+ .gc-profile-viewer-card .gc-profile-effect-layer,
+ .gc-profile-viewer-card .gc-profile-effect-layer:before,
+ .gc-profile-viewer-card .gc-profile-effect-layer:after{animation:none!important}
+}
