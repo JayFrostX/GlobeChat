@@ -3057,9 +3057,9 @@ button:hover{transform:none;filter:none}
 /* Nameplate collection v2 */
 .gc-profile-nameplate{position:relative;display:inline-flex;align-items:center;gap:8px;max-width:100%;isolation:isolate;overflow:hidden}
 .gc-profile-nameplate h2{position:relative;z-index:2;min-width:0}
-.gc-nameplate-sprite{position:relative;z-index:2;display:inline-block;flex:0 0 19px;width:19px;height:19px;fill:currentColor;filter:drop-shadow(0 1px 3px #0008)}
+.gc-nameplate-sprite{position:relative;z-index:2;display:inline-block;flex:0 0 23px;width:23px;height:23px;fill:currentColor;filter:drop-shadow(0 1px 3px #0009)}
 .gc-list-nameplate{font-weight:750;letter-spacing:.01em}
-.gc-list-nameplate .gc-nameplate-sprite{width:14px;height:14px;flex-basis:14px;margin-right:3px}
+.gc-list-nameplate .gc-nameplate-sprite{width:17px;height:17px;flex-basis:17px;margin-right:3px}
 .gc-nameplate-classic{background:transparent;border:0;box-shadow:none}
 .gc-nameplate-gradient{color:#eaf3ff;background:linear-gradient(112deg,#172b53,#315caa 42%,#7049a7 78%,#c27bb7);border:1px solid #91baff88;box-shadow:inset 0 1px #ffffff55,0 3px 14px #416bd455}
 .gc-nameplate-glass{color:#e8f8ff;background:linear-gradient(120deg,#d9f6ff35,#9fc4ff16 55%,#ffffff0b);border:1px solid #d6f4ff66;backdrop-filter:blur(12px);box-shadow:inset 0 1px #ffffff55,0 4px 18px #9ddfff22}
@@ -3092,3 +3092,8 @@ button:hover{transform:none;filter:none}
 #members .member.gc-member-nameplate.gc-nameplate-sakura{color:#fff0f7;background:linear-gradient(100deg,#4a183d,#b34b83 48%,#75445e);border-color:#ffc6df88;box-shadow:inset 0 1px #fff4,0 2px 12px #ed8db822}
 #members .member.gc-member-nameplate.gc-nameplate-obsidian{color:#e9edff;background:linear-gradient(100deg,#080b16,#272e48 50%,#101522);border-color:#8794b888;box-shadow:inset 0 1px #ffffff22,0 2px 12px #0008}
 #members .member.gc-member-nameplate.gc-nameplate-arcade{color:#fff2ff;background:linear-gradient(100deg,#31106c,#b42f9e 38%,#2458d8 72%,#145d66);border-color:#ff9bf288;box-shadow:inset 0 1px #fff4,0 2px 12px #c24dff33}
+
+/* Fine-line sprite detail: keep ornamental marks crisp at nameplate scale. */
+.gc-nameplate-option-preview .gc-nameplate-sprite{width:27px;height:27px;flex-basis:27px;filter:drop-shadow(0 1px 4px #000b)}
+.gc-profile-nameplate:not(.gc-nameplate-classic) .gc-nameplate-sprite{flex-shrink:0}
+@media(max-width:620px){.gc-nameplate-option-preview .gc-nameplate-sprite{width:25px;height:25px;flex-basis:25px}}
