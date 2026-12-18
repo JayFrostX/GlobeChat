@@ -52,13 +52,13 @@ GlobeChat's compatibility bridge lets one command-handler codebase run on either
 ### Minimal changes to an existing discord.js bot
 
 1. Install the dependency in the bot project: `npm install discord.js`.
-2. Change the import source from `discord.js` to the bridge file (for example, `./discord-bridge.mjs`). Keep importing the same common classes such as `Client`, `GatewayIntentBits`, and `SlashCommandBuilder`.
+2. Change only the import source from `discord.js` to the bridge file. ESM bots use `./sdk/discord-bridge.mjs`; CommonJS bots use `require("./sdk/discord-bridge.cjs")`. Keep the same imported classes and bot handlers.
 3. Choose the platform and token in the environment. The command handlers and event handlers can stay the same.
 
 For GlobeChat, set `GLOBLECHAT_PLATFORM=globechat` and `GLOBLECHAT_BOT_TOKEN=gcb_...`. For Discord, set `GLOBLECHAT_PLATFORM=discord` and `DISCORD_TOKEN=...`, then pass that token to `client.login()`. Discord remains the default if the platform variable is omitted.
 
 ```js
-import { Client, GatewayIntentBits, SlashCommandBuilder } from "./discord-bridge.mjs";
+import { Client, GatewayIntentBits, SlashCommandBuilder } from "./sdk/discord-bridge.mjs";
 
 const client = new Client({
   platform: process.env.GLOBLECHAT_PLATFORM || "discord",
@@ -85,6 +85,12 @@ await client.login(
     ? process.env.GLOBLECHAT_BOT_TOKEN
     : process.env.DISCORD_TOKEN
 );
+```
+
+CommonJS bots can keep `require()` and change just the module path:
+
+```js
+const { Client, GatewayIntentBits, SlashCommandBuilder } = require("./sdk/discord-bridge.cjs");
 ```
 
 ### Register a slash command
