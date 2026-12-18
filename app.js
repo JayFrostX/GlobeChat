@@ -584,6 +584,7 @@ function closeSlashCommandMenu(){const menu=$('#gc-slash-command-menu');if(menu)
 async function updateSlashCommandMenu(){
  const input=$('#send textarea');
  if(!input||dmId||!server||!channel||!input.value.startsWith('/')){closeSlashCommandMenu();return}
+ const permission=await db.rpc('gc_check_channel_permission',{p_channel_id:channel.id,p_permission:'use_application_commands'});if(permission.error||permission.data!==true){closeSlashCommandMenu();return}
  const before=input.value.slice(0,input.selectionStart??input.value.length);
  if(/\s/.test(before.slice(1))){closeSlashCommandMenu();return}
  const query=before.slice(1).toLowerCase(),request=++slashMenuRequest;
@@ -617,6 +618,7 @@ function tokenizeSlashArguments(value){
  const tokens=[];String(value||'').replace(/"([^"]*)"|'([^']*)'|(\S+)/g,(_,a,b,c)=>{tokens.push(a??b??c);return ''});return tokens;
 }
 async function invokeGlobeChatSlashCommand(content,targetChannelId){
+ const permission=await db.rpc('gc_check_channel_permission',{p_channel_id:targetChannelId,p_permission:'use_application_commands'});if(permission.error||permission.data!==true)throw new Error('You do not have permission to use application commands in this channel.');
  const match=String(content||'').match(/^\/([a-z0-9_-]+)(?:\s+([\s\S]*))?$/i);
  if(!match)return false;
  const name=match[1].toLowerCase();
