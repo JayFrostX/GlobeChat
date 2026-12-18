@@ -181,9 +181,9 @@ Deno.serve(async (req) => {
         if(user.id===OFFICIAL_ADMIN_ID){
           const officialId=await officialBotId();
           if(officialId){
-            const {data:p,error:pe}=await admin.from("gc_profiles").select("display_name,username,about,avatar_url,banner_url,accent_color,custom_status").eq("id",officialId).maybeSingle();
+            const {data:p,error:pe}=await admin.from("gc_profiles").select("display_name,username,about,pronouns,status,avatar_url,banner_url,accent_color,custom_status,profile_theme,profile_decoration,profile_effect,profile_nameplate").eq("id",officialId).maybeSingle();
             if(pe) return reply({error:pe.message},400);
-            bots.unshift({id:"official",name:p?.display_name||"GlobeChat",username:p?.username||"globechat",description:p?.about||"The official GlobeChat server assistant.",display_name:p?.display_name||"GlobeChat",about:p?.about||"",avatar_url:p?.avatar_url||"",banner_url:p?.banner_url||"",accent_color:p?.accent_color||"#648cff",custom_status:p?.custom_status||"",enabled:true,official:true});
+            bots.unshift({id:"official",name:p?.display_name||"GlobeChat",username:p?.username||"globechat",description:p?.about||"The official GlobeChat server assistant.",display_name:p?.display_name||"GlobeChat",about:p?.about||"",avatar_url:p?.avatar_url||"",banner_url:p?.banner_url||"",accent_color:p?.accent_color||"#648cff",custom_status:p?.custom_status||"",pronouns:p?.pronouns||"",status:p?.status||"online",profile_theme:p?.profile_theme||"midnight",profile_decoration:p?.profile_decoration||"none",profile_effect:p?.profile_effect||"none",profile_nameplate:p?.profile_nameplate||"classic",enabled:true,official:true});
           }
         }
         return reply({bots});
@@ -199,8 +199,14 @@ Deno.serve(async (req) => {
         const banner_url=String(body.banner_url||"").trim().slice(0,2048);
         const accent_color=/^#[0-9a-fA-F]{6}$/.test(String(body.accent_color||""))?String(body.accent_color):"#648cff";
         const custom_status=String(body.custom_status||"").trim().slice(0,80);
+        const pronouns=String(body.pronouns||"").trim().slice(0,32);
+        const status=["online","idle","dnd","invisible"].includes(String(body.status||""))?String(body.status):"online";
+        const profile_theme=["midnight","ocean","sunset","forest","rose","neon","aurora"].includes(String(body.profile_theme||""))?String(body.profile_theme):"midnight";
+        const profile_decoration=["none","halo","crown","orbit","flame","petals","sparkle"].includes(String(body.profile_decoration||""))?String(body.profile_decoration):"none";
+        const profile_effect=["none","shimmer","aurora","starlight","embers","pulse"].includes(String(body.profile_effect||""))?String(body.profile_effect):"none";
+        const profile_nameplate=["classic","gradient","glass","neon","gold"].includes(String(body.profile_nameplate||""))?String(body.profile_nameplate):"classic";
         if((avatar_url&&!/^https:\/\//i.test(avatar_url))||(banner_url&&!/^https:\/\//i.test(banner_url))) return reply({error:"Avatar and banner must use an https:// URL."},400);
-        const {error}=await admin.from("gc_profiles").update({display_name,about,avatar_url:avatar_url||null,banner_url:banner_url||null,accent_color,custom_status}).eq("id",botUserId);
+        const {error}=await admin.from("gc_profiles").update({display_name,about,pronouns,status,avatar_url:avatar_url||null,banner_url:banner_url||null,accent_color,custom_status,profile_theme,profile_decoration,profile_effect,profile_nameplate,updated_at:new Date().toISOString()}).eq("id",botUserId);
         if(error) return reply({error:error.message},400);
         return reply({updated:true});
       }
