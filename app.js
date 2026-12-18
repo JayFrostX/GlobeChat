@@ -576,7 +576,7 @@ async function updateSlashCommandMenu(){
   let menu=$('#gc-slash-command-menu');
   if(!slashMenuItems.length){closeSlashCommandMenu();return}
   if(!menu){menu=document.createElement('div');menu.id='gc-slash-command-menu';menu.className='gc-slash-command-menu';$('#compose')?.appendChild(menu)}
-  menu.innerHTML=slashMenuItems.map(item=>'<button type="button" data-slash-command="'+esc(item.name)+'"><span class="gc-slash-command-name">/'+esc(item.name)+'</span><span class="gc-slash-command-description">'+esc(item.description)+'</span><small>'+esc(item.bot_name||'Bot')+'</small></button>').join('');
+  menu.innerHTML=slashMenuItems.map(item=>{const usage=(item.options||[]).map(option=>(option.required?'<':'[')+option.name+(option.required?'>':']')).join(' ');return '<button type="button" data-slash-command="'+esc(item.name)+'"><span class="gc-slash-command-name">/'+esc(item.name)+'</span><span class="gc-slash-command-description">'+esc(item.description)+(usage?' · '+esc(usage):'')+'</span><small>'+esc(item.bot_name||'Bot')+'</small></button>'}).join('');
   menu.querySelectorAll('[data-slash-command]').forEach(button=>button.onclick=()=>{
    const name=button.dataset.slashCommand;input.value='/'+name+' ';input.focus();input.setSelectionRange(input.value.length,input.value.length);closeSlashCommandMenu();
   });
