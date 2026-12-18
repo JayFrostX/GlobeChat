@@ -148,5 +148,6 @@ export class Client {
   }
 }
 
+export * from "discord.js";
 export { SlashCommandBuilder, GatewayIntentBits, Partials, Collection };
 export default Client;
