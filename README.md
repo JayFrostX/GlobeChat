@@ -55,7 +55,7 @@ GlobeChat includes a native bot platform and a Discord.js-inspired JavaScript SD
 Example:
 
 ```js
-import { GlobeChatClient } from "./sdk/globechat.js";
+import { GlobeChatClient } from "./sdk/globechat.mjs";
 
 const client = new GlobeChatClient();
 client.on("ready", () => console.log("GlobeChat bot is ready"));
