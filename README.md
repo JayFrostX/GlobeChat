@@ -41,3 +41,28 @@ GlobeChat also has a downloadable Electron desktop wrapper for Windows, macOS, a
 - Push a tag named `desktop-v1.0.0` (increment the version for future releases) to create a GitHub Release containing the Windows `.exe`, macOS `.dmg` / `.zip`, and Linux `.AppImage` / `.deb` installers.
 
 The desktop wrapper currently loads the live GitHub Pages site, so an internet connection and the hosted GlobeChat site are required. App builds do not contain a separate offline copy of the web app. macOS distribution is not code-signed or notarized yet, so Gatekeeper may show an additional warning when opening a locally built or unsigned release.
+
+
+## Bot developers
+
+GlobeChat includes a native bot platform and a Discord.js-inspired JavaScript SDK. It is **not** a Discord gateway: existing Discord bots must be adapted to the GlobeChat API.
+
+1. Open GlobeChat → User Settings → **Bot Applications** and create an application.
+2. Copy the token shown once. Keep it in an environment variable such as `GLOBLECHAT_BOT_TOKEN`; never put it in browser code or commit it.
+3. Install the bot into a server where you have server-management permission.
+4. Run a persistent Node.js process or host the bot on a worker/service that stays online.
+
+Example:
+
+```js
+import { GlobeChatClient } from "./sdk/globechat.js";
+
+const client = new GlobeChatClient();
+client.on("ready", () => console.log("GlobeChat bot is ready"));
+client.on("messageCreate", async message => {
+  if (message.content === "!hello") await message.reply("Hello from GlobeChat!");
+});
+await client.login(process.env.GLOBLECHAT_BOT_TOKEN);
+```
+
+The SDK currently supports bot login, message-create events, listing installed servers, registering commands, and sending channel messages. The bot API is hosted as a Supabase Edge Function; the long-running bot process itself must run on an always-on Node.js host. Bot tokens are hashed in the database and only shown when created or rotated.
