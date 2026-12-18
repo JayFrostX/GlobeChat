@@ -111,6 +111,7 @@ export class GlobeChatClient {
     return data;
   }
   async login(token) {
+    token=process.env.GLOBECHAT_BOT_TOKEN||token;
     if(!/^gcb_[a-f0-9]{64}$/.test(token))throw new Error("Invalid GlobeChat bot token.");
     this.token=token;
     const {servers=[]}=await this.request("list_servers");
