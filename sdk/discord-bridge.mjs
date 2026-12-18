@@ -70,8 +70,8 @@ class GlobeChatInteraction {
 
 export class GlobeChatClient {
   constructor(options={}) {
-    this.api=String(options.api||process.env.GLOBECHAT_API_URL||DEFAULT_API).replace(/\/$/,"");
-    this.listeners=new Map();this.token=null;this.running=false;this.polling=false;this.interval=options.pollInterval||1200;
+    this.listeners=new Map();this.on("error",error=>console.error("[GlobeChat bot]",error));this.api=String(options.api||process.env.GLOBECHAT_API_URL||DEFAULT_API).replace(/\/$/,"");
+    this.token=null;this.running=false;this.polling=false;this.interval=options.pollInterval||1200;
     this.user=null;this.users={cache:new Map(),fetch:async id=>this.users.cache.get(id)||{id}};
     this.guilds={cache:new Map(),fetch:async id=>{
       const result=await this.request("list_servers");
