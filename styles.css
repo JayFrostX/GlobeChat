@@ -3127,3 +3127,14 @@ button:hover{transform:none;filter:none}
 #members .member.gc-member-nameplate.gc-nameplate-sakura{background-image:linear-gradient(90deg,rgba(4,8,20,.82),rgba(4,8,20,.58) 48%,rgba(4,8,20,.12)),url("./assets/nameplates/sakura.svg")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;}
 #members .member.gc-member-nameplate.gc-nameplate-obsidian{background-image:linear-gradient(90deg,rgba(4,8,20,.82),rgba(4,8,20,.58) 48%,rgba(4,8,20,.12)),url("./assets/nameplates/obsidian.svg")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;}
 #members .member.gc-member-nameplate.gc-nameplate-arcade{background-image:linear-gradient(90deg,rgba(4,8,20,.82),rgba(4,8,20,.58) 48%,rgba(4,8,20,.12)),url("./assets/nameplates/arcade.svg")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;}
+
+
+/* GlobeChat PayPal support page and quick-access navigation */
+.gc-support-hero{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:start;padding:24px!important;background:linear-gradient(135deg,rgba(100,140,255,.15),rgba(25,35,58,.28))!important;border:1px solid rgba(120,157,255,.24)!important}
+.gc-support-hero h3{margin:2px 0 10px;color:#f3f6ff;letter-spacing:.08em}
+.gc-support-hero .gc-settings-hint{line-height:1.65;margin:10px 0;color:#b9c6dc}
+.gc-support-heart{width:64px;height:64px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#648cff,#9a75ff);color:#fff;font-size:34px;box-shadow:0 10px 30px rgba(100,140,255,.24)}
+.gc-support-donate{display:inline-flex!important;align-items:center;justify-content:center;margin:10px 0 4px;padding:13px 20px!important;background:linear-gradient(100deg,#557df4,#8667e8)!important;color:#fff!important;text-decoration:none!important;font-weight:800!important;border-radius:11px!important;box-shadow:0 8px 22px rgba(91,119,239,.22)}
+#gc-donate-nav{color:#ff8eaa!important;font-size:20px}
+#gc-donate-nav:hover{background:rgba(255,116,153,.14)!important}
+@media(max-width:760px){.gc-support-hero{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:16px!important}.gc-support-heart{width:48px;height:48px;font-size:27px;border-radius:14px}.gc-support-donate{width:100%;box-sizing:border-box}}
