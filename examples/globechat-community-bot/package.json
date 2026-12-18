@@ -1,0 +1,14 @@
+{
+  "name": "globechat-community-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multipurpose community bot for GlobeChat using the Discord compatibility bridge",
+  "main": "index.cjs",
+  "scripts": {
+    "start": "node index.cjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "discord.js": "^14.19.3"
+  }
+}
