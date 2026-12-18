@@ -60,19 +60,26 @@ class GlobeChatClient extends EventEmitter {
  async poll(){
   if(this.polling||!this.running)return;this.polling=true;
   try{while(this.running){
-   try{const {events=[]}=await this.request("poll_events",{limit:50});for(const event of events){const p=event.payload||{};
-    if(event.event_type==="interactionCreate"){
-     const channel=this.channel(p.channel_id,p.server_id);const interaction={id:p.interaction_id||p.id,commandName:p.commandName,commandId:p.command_id,channelId:p.channel_id,guildId:p.server_id,guild:this.guilds.cache.get(p.server_id)||{id:p.server_id},channel,user:p.user,member:p.member,options:new Options(p.options||{}),replied:false,deferred:false,responseMessage:null,isChatInputCommand:()=>true,isCommand:()=>true,isAutocomplete:()=>false,
-      reply:async content=>{interaction.replied=true;interaction.responseMessage=await channel.send(content);return interaction.responseMessage},
-      deferReply:async()=>{interaction.deferred=true;return {deferred:true}},
-      editReply:async content=>{if(!interaction.responseMessage){interaction.responseMessage=await channel.send(content);return interaction.responseMessage}const r=await this.request("edit_message",{message_id:interaction.responseMessage.id,content:toContent(content)});Object.assign(interaction.responseMessage,r.message||{});return interaction.responseMessage},
-      followUp:content=>channel.send(content)};
-     this.emit("interactionCreate",interaction);
-    }else if(event.event_type==="messageCreate"){
-     const channel=this.channel(p.channel_id,event.server_id);const message={...p,guildId:event.server_id,channel,author:{id:p.user_id,username:p.username||"Member",bot:p.user_id===this.user.id},reply:content=>channel.send(content)};
-     this.emit("messageCreate",message);
-    }else this.emit(event.event_type,p);
-   }}catch(error){this.emit("error",error);await wait(Math.min(this.interval*4,10000))}
+   try{
+    const {events=[]}=await this.request("poll_events",{limit:50});const acknowledged=[];
+    for(const event of events){const p=event.payload||{};
+     try{
+      if(event.event_type==="interactionCreate"){
+       const channel=this.channel(p.channel_id,p.server_id);const interaction={id:p.interaction_id||p.id,commandName:p.commandName,commandId:p.command_id,channelId:p.channel_id,guildId:p.server_id,guild:this.guilds.cache.get(p.server_id)||{id:p.server_id},channel,user:p.user,member:p.member,options:new Options(p.options||{}),replied:false,deferred:false,responseMessage:null,isChatInputCommand:()=>true,isCommand:()=>true,isAutocomplete:()=>false,
+        reply:async content=>{interaction.replied=true;interaction.responseMessage=await channel.send(content);return interaction.responseMessage},
+        deferReply:async()=>{interaction.deferred=true;return {deferred:true}},
+        editReply:async content=>{if(!interaction.responseMessage){interaction.responseMessage=await channel.send(content);return interaction.responseMessage}const r=await this.request("edit_message",{message_id:interaction.responseMessage.id,content:toContent(content)});Object.assign(interaction.responseMessage,r.message||{});return interaction.responseMessage},
+        followUp:content=>channel.send(content)};
+       for(const listener of this.listeners("interactionCreate"))await listener.call(this,interaction);
+      }else if(event.event_type==="messageCreate"){
+       const channel=this.channel(p.channel_id,event.server_id);const message={...p,guildId:event.server_id,channel,author:{id:p.user_id,username:p.username||"Member",bot:p.user_id===this.user.id},reply:content=>channel.send(content)};
+       for(const listener of this.listeners("messageCreate"))await listener.call(this,message);
+      }else for(const listener of this.listeners(event.event_type))await listener.call(this,p);
+      acknowledged.push(event.id);
+     }catch(error){this.emit("error",error)}
+    }
+    if(acknowledged.length)await this.request("ack_events",{event_ids:acknowledged});
+   }catch(error){this.emit("error",error);await wait(Math.min(this.interval*4,10000))}
    if(this.running)await wait(this.interval);
   }}finally{this.polling=false}
  }
