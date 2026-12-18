@@ -2686,3 +2686,87 @@ button:hover{transform:none;filter:none}
 .gc-profile-card.gc-profile-effect-pulse>.gc-profile-effect-layer:after,.gc-profile-viewer-card.gc-profile-effect-pulse>.gc-profile-effect-layer:after{background:conic-gradient(from 0deg at 50% 46%,transparent 0 66%,color-mix(in srgb,var(--profile-accent) 0%,transparent) 70%,color-mix(in srgb,var(--profile-accent) 100%,#fff) 72%,transparent 76% 100%),linear-gradient(90deg,transparent 49.7%,color-mix(in srgb,var(--profile-accent) 75%,transparent) 50%,transparent 50.3%);filter:drop-shadow(0 0 8px var(--profile-accent))}
 
 @media(prefers-reduced-motion:reduce){.gc-profile-card>.gc-profile-effect-layer:before,.gc-profile-card>.gc-profile-effect-layer:after,.gc-profile-viewer-card>.gc-profile-effect-layer:before,.gc-profile-viewer-card>.gc-profile-effect-layer:after{animation:none!important}}
+
+
+/* GlobeChat profile effects: shared illustrated artwork renderer.
+   One persistent artwork layer is used by editor cards and public profile popups. */
+.gc-profile-card[class*="gc-profile-effect-"],
+.gc-profile-viewer-card[class*="gc-profile-effect-"]{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+}
+.gc-profile-card[class*="gc-profile-effect-"]>.gc-profile-banner,
+.gc-profile-viewer-card[class*="gc-profile-effect-"]>.gc-profile-viewer-banner{
+ position:relative!important;
+ z-index:0!important;
+}
+.gc-profile-card[class*="gc-profile-effect-"]>.gc-profile-effect-layer,
+.gc-profile-viewer-card[class*="gc-profile-effect-"]>.gc-profile-effect-layer{
+ position:absolute!important;
+ inset:0!important;
+ z-index:1!important;
+ display:block!important;
+ visibility:visible!important;
+ opacity:.94!important;
+ overflow:hidden!important;
+ pointer-events:none!important;
+ background-repeat:no-repeat!important;
+ background-position:center!important;
+ background-size:cover!important;
+ mix-blend-mode:screen!important;
+ mask-image:linear-gradient(180deg,#000 0%,#000 55%,#000b 100%)!important;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,#000b 100%)!important;
+ animation:none!important;
+}
+.gc-profile-card[class*="gc-profile-effect-"]>.gc-profile-card-body,
+.gc-profile-viewer-card[class*="gc-profile-effect-"]>.gc-profile-viewer-main{
+ position:relative!important;
+ z-index:2!important;
+ background:transparent!important;
+}
+.gc-profile-card[class*="gc-profile-effect-"] .gc-profile-avatar,
+.gc-profile-viewer-card[class*="gc-profile-effect-"] .gc-profile-viewer-avatar{
+ position:relative!important;
+ z-index:3!important;
+}
+.gc-profile-card.gc-profile-effect-shimmer>.gc-profile-effect-layer,
+.gc-profile-viewer-card.gc-profile-effect-shimmer>.gc-profile-effect-layer{
+ background-image:url("./assets/profile-effects/shimmer.svg")!important;
+}
+.gc-profile-card.gc-profile-effect-aurora>.gc-profile-effect-layer,
+.gc-profile-viewer-card.gc-profile-effect-aurora>.gc-profile-effect-layer{
+ background-image:url("./assets/profile-effects/aurora.svg")!important;
+}
+.gc-profile-card.gc-profile-effect-starlight>.gc-profile-effect-layer,
+.gc-profile-viewer-card.gc-profile-effect-starlight>.gc-profile-effect-layer{
+ background-image:url("./assets/profile-effects/starlight.svg")!important;
+}
+.gc-profile-card.gc-profile-effect-embers>.gc-profile-effect-layer,
+.gc-profile-viewer-card.gc-profile-effect-embers>.gc-profile-effect-layer{
+ background-image:url("./assets/profile-effects/embers.svg")!important;
+}
+.gc-profile-card.gc-profile-effect-pulse>.gc-profile-effect-layer,
+.gc-profile-viewer-card.gc-profile-effect-pulse>.gc-profile-effect-layer{
+ background-image:url("./assets/profile-effects/pulse.svg")!important;
+}
+.gc-profile-card[class*="gc-profile-effect-"]>.gc-profile-effect-layer:before,
+.gc-profile-card[class*="gc-profile-effect-"]>.gc-profile-effect-layer:after,
+.gc-profile-viewer-card[class*="gc-profile-effect-"]>.gc-profile-effect-layer:before,
+.gc-profile-viewer-card[class*="gc-profile-effect-"]>.gc-profile-effect-layer:after{
+ content:none!important;
+ display:none!important;
+ animation:none!important;
+}
+.gc-profile-card.gc-profile-effect-playing>.gc-profile-effect-layer,
+.gc-profile-viewer-card.gc-profile-effect-playing>.gc-profile-effect-layer{
+ animation:gc-profile-art-reveal 4s cubic-bezier(.2,.7,.2,1) both!important;
+}
+@keyframes gc-profile-art-reveal{
+ 0%{transform:scale(1.08);filter:brightness(1.45) saturate(1.25)}
+ 100%{transform:scale(1);filter:brightness(1) saturate(1)}
+}
+@media(prefers-reduced-motion:reduce){
+ .gc-profile-card>.gc-profile-effect-layer,
+ .gc-profile-viewer-card>.gc-profile-effect-layer{animation:none!important}
+}
