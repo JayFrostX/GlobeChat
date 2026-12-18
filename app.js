@@ -700,7 +700,8 @@ async function permissionOverwriteModal(scopeType,scopeId){
 function categoryModal(category=null){
  if(!canManageChannelLayout())return toast('You need Manage Channels permission.');
  modal(category?'Edit category':'Create category','<p class="muted">Group related channels together, just like a Discord server.</p><div class="field"><label>Category name</label><input id="gc-category-name" maxlength="50" value="'+esc(category?.name||'')+'" placeholder="e.g. GENERAL"></div><p class="error" id="gc-category-error"></p><button class="btn wide" id="gc-category-save">'+(category?'Save category':'Create category')+'</button>'+(category?'<button class="btn secondary wide" id="gc-category-permissions">Edit category permissions</button>':'')+(category?'<button class="btn danger wide" id="gc-category-delete">Delete category</button>':''),b=>{
- b.querySelector('#gc-category-permissions')?.addEventListener('click',()=>permissionOverwriteModal('category',category.id));\n b.querySelector('#gc-category-save').onclick=async()=>{const name=b.querySelector('#gc-category-name').value.trim();if(!name){b.querySelector('#gc-category-error').textContent='Enter a category name.';return}const q=category?await db.from('gc_channel_categories').update({name}).eq('id',category.id).eq('server_id',server.id):await db.from('gc_channel_categories').insert({server_id:server.id,name,position:channelCategories.length});if(q.error){b.querySelector('#gc-category-error').textContent=q.error.message;return}b.remove();await chooseServer(server.id);toast(category?'Category updated':'Category created')};
+ b.querySelector('#gc-category-permissions')?.addEventListener('click',()=>permissionOverwriteModal('category',category.id));
+ b.querySelector('#gc-category-save').onclick=async()=>{const name=b.querySelector('#gc-category-name').value.trim();if(!name){b.querySelector('#gc-category-error').textContent='Enter a category name.';return}const q=category?await db.from('gc_channel_categories').update({name}).eq('id',category.id).eq('server_id',server.id):await db.from('gc_channel_categories').insert({server_id:server.id,name,position:channelCategories.length});if(q.error){b.querySelector('#gc-category-error').textContent=q.error.message;return}b.remove();await chooseServer(server.id);toast(category?'Category updated':'Category created')};
  b.querySelector('#gc-category-delete')?.addEventListener('click',async()=>{if(!confirm('Delete this category? Its channels will remain in the server.'))return;const q=await db.from('gc_channel_categories').delete().eq('id',category.id).eq('server_id',server.id);if(q.error){b.querySelector('#gc-category-error').textContent=q.error.message;return}b.remove();await chooseServer(server.id);toast('Category deleted')});
  });
 }
@@ -713,7 +714,8 @@ async function serverSettings(initialTab='overview',roleAction=null){
  const isServerOwner=!!(server&&user&&server.owner_id===user.id);
  try{const membership=await db.from('gc_server_members').select('role').eq('server_id',server.id).eq('user_id',user.id).maybeSingle();if(!membership.error&&membership.data?.role)myRole=String(membership.data.role).toLowerCase()}catch(error){console.warn('Could not refresh server permissions',error)}
  const isOwner=isServerOwner||myRole==='owner';
- const canManage=isOwner||myRole==='admin';\n const canManageRoles=canManage||gcHasServerPermission('manage_roles');
+ const canManage=isOwner||myRole==='admin';
+ const canManageRoles=canManage||gcHasServerPermission('manage_roles');
  const tabGroups=[['SERVER SETTINGS',[['overview','Overview'],['roles','Roles'],['members','Members'],['safety','Safety Setup']]],['SERVER MANAGEMENT',[['moderation','Moderation'],['invites','Invites'],['widget','Widget'],['audit','Audit Log']]],['DANGER ZONE',[['delete','Delete Server']]]];
  const tabs=tabGroups.flatMap(g=>g[1]);
  const body=document.createElement('div');body.className='gc-server-settings gc-server-settings-full';
