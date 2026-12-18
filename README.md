@@ -45,24 +45,60 @@ The desktop wrapper currently loads the live GitHub Pages site, so an internet c
 
 ## Bot developers
 
-GlobeChat includes a native bot platform and a Discord.js-inspired JavaScript SDK. It is **not** a Discord gateway: existing Discord bots must be adapted to the GlobeChat API.
+## Bot developers: Discord + GlobeChat
 
-1. Open GlobeChat → User Settings → **Bot Applications** and create an application.
-2. Copy the token shown once. Keep it in an environment variable such as `GLOBLECHAT_BOT_TOKEN`; never put it in browser code or commit it.
-3. Install the bot into a server where you have server-management permission.
-4. Run a persistent Node.js process or host the bot on a worker/service that stays online.
+GlobeChat's compatibility bridge lets one command-handler codebase run on either Discord or GlobeChat. The bridge delegates to the real `discord.js` client when using Discord, and switches to GlobeChat's API when using the GlobeChat platform. It is a compatibility layer for common bot patterns, not a Discord gateway hosted by GlobeChat.
 
-Example:
+### Minimal changes to an existing discord.js bot
+
+1. Install the dependency in the bot project: `npm install discord.js`.
+2. Change the import source from `discord.js` to the bridge file (for example, `./discord-bridge.mjs`). Keep importing the same common classes such as `Client`, `GatewayIntentBits`, and `SlashCommandBuilder`.
+3. Choose the platform and token in the environment. The command handlers and event handlers can stay the same.
+
+For GlobeChat, set `GLOBLECHAT_PLATFORM=globechat` and `GLOBLECHAT_BOT_TOKEN=gcb_...`. For Discord, set `GLOBLECHAT_PLATFORM=discord` and `DISCORD_TOKEN=...`, then pass that token to `client.login()`. Discord remains the default if the platform variable is omitted.
 
 ```js
-import { GlobeChatClient } from "./sdk/globechat.mjs";
+import { Client, GatewayIntentBits, SlashCommandBuilder } from "./discord-bridge.mjs";
 
-const client = new GlobeChatClient();
-client.on("ready", () => console.log("GlobeChat bot is ready"));
-client.on("messageCreate", async message => {
-  if (message.content === "!hello") await message.reply("Hello from GlobeChat!");
+const client = new Client({
+  platform: process.env.GLOBLECHAT_PLATFORM || "discord",
+  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent]
 });
-await client.login(process.env.GLOBLECHAT_BOT_TOKEN);
+
+client.once("ready", () => console.log("Bot online:", client.user.username));
+
+client.on("messageCreate", async message => {
+  if (!message.author.bot && message.content === "!hello") {
+    await message.reply("Hello!");
+  }
+});
+
+client.on("interactionCreate", async interaction => {
+  if (!interaction.isChatInputCommand()) return;
+  if (interaction.commandName === "hello") {
+    await interaction.reply("Hello from the slash command!");
+  }
+});
+
+await client.login(
+  process.env.GLOBLECHAT_PLATFORM === "globechat"
+    ? process.env.GLOBLECHAT_BOT_TOKEN
+    : process.env.DISCORD_TOKEN
+);
 ```
 
-The SDK currently supports bot login, message-create events, listing installed servers, registering commands, and sending channel messages. The bot API is hosted as a Supabase Edge Function; the long-running bot process itself must run on an always-on Node.js host. Bot tokens are hashed in the database and only shown when created or rotated.
+### Register a slash command
+
+```js
+const hello = new SlashCommandBuilder()
+  .setName("hello")
+  .setDescription("Say hello");
+
+await client.application.commands.create(hello);
+```
+
+GlobeChat users can type `/` in a server channel to discover installed bot commands, choose one, enter its arguments, and invoke it. The bridge delivers a Discord.js-shaped `interactionCreate` object with `isChatInputCommand()`, `commandName`, `options.getString()`, `options.getInteger()`, `reply()`, `deferReply()`, `editReply()`, and `followUp()`. Replies appear as the bot in the channel and use the existing GlobeChat message stream.
+
+The bridge also converts a basic Discord.js embed payload into GlobeChat's rich embed format. More advanced Discord features (components/buttons, select menus, modals, voice gateway, webhooks, ephemeral interaction replies, and Discord-specific permission models) are not yet emulated. Existing bot handlers using those features still need platform-specific branches.
+
+A GlobeChat bot process must run on an always-on Node.js host. Supabase Edge Functions provide the secure API and event queue, not a permanent process. Never commit bot tokens.
