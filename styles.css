@@ -1939,3 +1939,15 @@ button:hover{transform:none;filter:none}
  .gc-new-profile-footer .btn{padding:9px 11px;font-size:12px}
  .gc-new-profile-identity strong{font-size:14px}
 }
+
+/* Restore an obvious, usable scrollbar in the profile editor */
+.gc-profile-modal-bg>.modal{max-height:90dvh;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#647da5 #151d2a}
+.gc-profile-modal-bg>.modal::-webkit-scrollbar,.gc-profile-modal-bg .gc-profile-pane-wrap::-webkit-scrollbar{width:9px;height:9px}
+.gc-profile-modal-bg>.modal::-webkit-scrollbar-track,.gc-profile-modal-bg .gc-profile-pane-wrap::-webkit-scrollbar-track{background:#151d2a;border-radius:12px}
+.gc-profile-modal-bg>.modal::-webkit-scrollbar-thumb,.gc-profile-modal-bg .gc-profile-pane-wrap::-webkit-scrollbar-thumb{background:#647da5;border:2px solid #151d2a;border-radius:12px}
+.gc-profile-modal-bg .gc-new-profile-workspace{min-height:0;max-height:none}
+.gc-profile-modal-bg .gc-profile-pane-wrap{min-height:0;max-height:52dvh;overflow-x:hidden;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:#647da5 #151d2a}
+@media(max-width:720px){
+ .gc-profile-modal-bg>.modal{max-height:calc(100dvh - 16px);overflow-x:hidden;overflow-y:auto}
+ .gc-profile-modal-bg .gc-profile-pane-wrap{max-height:48dvh;overflow-y:auto}
+}
