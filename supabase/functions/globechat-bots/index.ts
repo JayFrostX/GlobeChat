@@ -63,8 +63,9 @@ async function ensureOfficialBot(user:any){
  const old=await officialBotId();if(old)return {bot_user_id:old};
  const {data,error}=await admin.auth.admin.createUser({email:"official-globechat-bot@bots.globechat.invalid",password:randomToken()+"A1!",email_confirm:true,user_metadata:{globechat_bot:true,official_globechat_bot:true,username:"globechat",display_name:"GlobeChat"}});
  if(error||!data.user)return {error:error?.message||"Could not create bot account."};
- const uid=data.user.id;const p=await admin.from("gc_profiles").insert({id:uid,username:"globechat",display_name:"GlobeChat",status:"online",about:"The official GlobeChat server assistant."});
- if(p.error){await admin.auth.admin.deleteUser(uid);return {error:p.error.message};}
+ const uid=data.user.id;
+ const {error:profileUpdateError}=await admin.from("gc_profiles").update({display_name:"GlobeChat",about:"The official GlobeChat server assistant.",status:"online"}).eq("id",uid);
+ if(profileUpdateError){await admin.auth.admin.deleteUser(uid);return {error:profileUpdateError.message};}
  const ins=await admin.from("gc_system_bot_identity").insert({singleton:true,bot_user_id:uid});
  if(ins.error){await admin.auth.admin.deleteUser(uid);return {error:ins.error.message};}
  return {bot_user_id:uid,created:true};
