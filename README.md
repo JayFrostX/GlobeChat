@@ -43,8 +43,6 @@ GlobeChat also has a downloadable Electron desktop wrapper for Windows, macOS, a
 The desktop wrapper currently loads the live GitHub Pages site, so an internet connection and the hosted GlobeChat site are required. App builds do not contain a separate offline copy of the web app. macOS distribution is not code-signed or notarized yet, so Gatekeeper may show an additional warning when opening a locally built or unsigned release.
 
 
-## Bot developers
-
 ## Bot developers: Discord + GlobeChat
 
 GlobeChat's compatibility bridge lets one command-handler codebase run on either Discord or GlobeChat. The bridge delegates to the real `discord.js` client when using Discord, and switches to GlobeChat's API when using the GlobeChat platform. It is a compatibility layer for common bot patterns, not a Discord gateway hosted by GlobeChat.
