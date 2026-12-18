@@ -2750,22 +2750,7 @@ button:hover{transform:none;filter:none}
 .gc-profile-viewer-card.gc-profile-effect-pulse>.gc-profile-effect-layer{
  background-image:url("./assets/profile-effects/pulse.svg")!important;
 }
-.gc-profile-card[class*="gc-profile-effect-"]>.gc-profile-effect-layer:before,
-.gc-profile-card[class*="gc-profile-effect-"]>.gc-profile-effect-layer:after,
-.gc-profile-viewer-card[class*="gc-profile-effect-"]>.gc-profile-effect-layer:before,
-.gc-profile-viewer-card[class*="gc-profile-effect-"]>.gc-profile-effect-layer:after{
- content:none!important;
- display:none!important;
- animation:none!important;
-}
-.gc-profile-card.gc-profile-effect-playing>.gc-profile-effect-layer,
-.gc-profile-viewer-card.gc-profile-effect-playing>.gc-profile-effect-layer{
- animation:gc-profile-art-reveal 4s cubic-bezier(.2,.7,.2,1) both!important;
-}
-@keyframes gc-profile-art-reveal{
- 0%{transform:scale(1.08);filter:brightness(1.45) saturate(1.25)}
- 100%{transform:scale(1);filter:brightness(1) saturate(1)}
-}
+/* Removed the generic reveal override: preserve each effect's own layered animations. */
 @media(prefers-reduced-motion:reduce){
  .gc-profile-card>.gc-profile-effect-layer,
  .gc-profile-viewer-card>.gc-profile-effect-layer{animation:none!important}
