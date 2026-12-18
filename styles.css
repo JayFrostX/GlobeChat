@@ -2149,3 +2149,38 @@ button:hover{transform:none;filter:none}
  .gc-profile-viewer-bg>.modal{max-height:calc(100dvh - 16px)!important}
  .gc-profile-viewer-card{min-height:540px!important}
 }
+
+
+/* Apply each user's selected profile theme to the public profile popup.
+   These selectors intentionally outrank the generic viewer-card surface. */
+.gc-profile-viewer-card.gc-profile-theme-midnight{
+ background:linear-gradient(155deg,color-mix(in srgb,var(--profile-accent) 22%,#202431),#111722 62%)!important;
+ border-color:color-mix(in srgb,var(--profile-accent) 58%,#303747)!important;
+}
+.gc-profile-viewer-card.gc-profile-theme-ocean{
+ background:linear-gradient(155deg,#123e54,#102633 58%,#101923)!important;border-color:#278ca8!important;
+}
+.gc-profile-viewer-card.gc-profile-theme-sunset{
+ background:linear-gradient(155deg,#6d3046,#30233d 58%,#171827)!important;border-color:#d56b78!important;
+}
+.gc-profile-viewer-card.gc-profile-theme-forest{
+ background:linear-gradient(155deg,#214b3c,#172e2b 58%,#111e20)!important;border-color:#4eaa7e!important;
+}
+.gc-profile-viewer-card.gc-profile-theme-rose{
+ background:linear-gradient(155deg,#63334f,#30233b 58%,#1b1929)!important;border-color:#d783b2!important;
+}
+.gc-profile-viewer-card.gc-profile-theme-neon{
+ background:linear-gradient(155deg,#28245d,#15172e 58%,#101321)!important;border-color:#8d75ff!important;box-shadow:0 0 24px #755cff35,0 15px 40px #0005!important;
+}
+.gc-profile-viewer-card.gc-profile-theme-aurora{
+ background:linear-gradient(155deg,#174b55,#29234f 58%,#111a2b)!important;border-color:#58c9bd!important;
+}
+.gc-profile-viewer-card.gc-profile-theme-ocean .gc-profile-viewer-divider{border-color:#278ca855!important}
+.gc-profile-viewer-card.gc-profile-theme-sunset .gc-profile-viewer-divider{border-color:#d56b7855!important}
+.gc-profile-viewer-card.gc-profile-theme-forest .gc-profile-viewer-divider{border-color:#4eaa7e55!important}
+.gc-profile-viewer-card.gc-profile-theme-rose .gc-profile-viewer-divider{border-color:#d783b255!important}
+.gc-profile-viewer-card.gc-profile-theme-neon .gc-profile-viewer-divider{border-color:#8d75ff66!important}
+.gc-profile-viewer-card.gc-profile-theme-aurora .gc-profile-viewer-divider{border-color:#58c9bd66!important}
+.gc-profile-viewer-card .gc-profile-nameplate{--profile-accent:inherit}
+.gc-profile-viewer-card.gc-profile-theme-neon .gc-profile-viewer-identity h2{text-shadow:0 0 18px #a78bfa88}
+.gc-profile-viewer-card.gc-profile-theme-aurora .gc-profile-viewer-identity h2{text-shadow:0 0 16px #58c9bd66}
