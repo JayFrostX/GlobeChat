@@ -2911,8 +2911,8 @@ button:hover{transform:none;filter:none}
 
 
 /* Transparent illustrated profile decorations. Existing decoration IDs remain unchanged. */
-.gc-avatar-decoration{inset:-17px!important;border:0!important;border-radius:0!important;overflow:visible!important;display:block!important}
-.gc-avatar-decoration img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.gc-avatar-decoration{position:absolute!important;inset:-17px!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;overflow:visible!important;display:block!important;transform:none!important;box-shadow:none!important;background:transparent!important}
+.gc-avatar-decoration img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
 .gc-decoration-halo:before,.gc-decoration-crown:before,.gc-decoration-petals:before,.gc-decoration-sparkle:before{content:none!important}
 .gc-profile-choice.gc-decoration-choice{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:72px;padding:10px 12px;overflow:hidden}
 .gc-decoration-choice-label{position:relative;z-index:1;font-weight:700}
