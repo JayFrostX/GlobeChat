@@ -566,7 +566,7 @@ async function updateSlashCommandMenu(){
  const input=$('#send textarea');
  if(!input||dmId||!server||!channel||!input.value.startsWith('/')){closeSlashCommandMenu();return}
  const before=input.value.slice(0,input.selectionStart??input.value.length);
- if(/\\s/.test(before.slice(1))){closeSlashCommandMenu();return}
+ if(/\s/.test(before.slice(1))){closeSlashCommandMenu();return}
  const query=before.slice(1).toLowerCase(),request=++slashMenuRequest;
  try{
   const {data,error}=await db.functions.invoke('globechat-bots',{body:{action:'list_available_commands',server_id:server.id}});
@@ -595,10 +595,10 @@ function handleSlashCommandKeydown(event){
  return false;
 }
 function tokenizeSlashArguments(value){
- const tokens=[];String(value||'').replace(/"([^"]*)"|'([^']*)'|(\\S+)/g,(_,a,b,c)=>{tokens.push(a??b??c);return ''});return tokens;
+ const tokens=[];String(value||'').replace(/"([^"]*)"|'([^']*)'|(\S+)/g,(_,a,b,c)=>{tokens.push(a??b??c);return ''});return tokens;
 }
 async function invokeGlobeChatSlashCommand(content,targetChannelId){
- const match=String(content||'').match(/^\\/([a-z0-9_-]+)(?:\\s+([\\s\\S]*))?$/i);
+ const match=String(content||'').match(/^\/([a-z0-9_-]+)(?:\s+([\s\S]*))?$/i);
  if(!match)return false;
  const name=match[1].toLowerCase();
  const found=await db.functions.invoke('globechat-bots',{body:{action:'list_available_commands',server_id:server.id}});
