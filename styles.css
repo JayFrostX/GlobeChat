@@ -2908,3 +2908,15 @@ button:hover{transform:none;filter:none}
 .gc-embed-description{margin:0 0 9px;max-width:70ch;color:var(--text);font-size:13px;line-height:1.55;overflow-wrap:anywhere}
 .gc-embed-description .gc-md-heading{color:var(--text)}
 .gc-embed-description .gc-md-line{min-height:1.25em}
+
+
+/* Transparent illustrated profile decorations. Existing decoration IDs remain unchanged. */
+.gc-avatar-decoration{inset:-17px!important;border:0!important;border-radius:0!important;overflow:visible!important;display:block!important}
+.gc-avatar-decoration img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.gc-decoration-halo:before,.gc-decoration-crown:before,.gc-decoration-petals:before,.gc-decoration-sparkle:before{content:none!important}
+.gc-profile-choice.gc-decoration-choice{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:72px;padding:10px 12px;overflow:hidden}
+.gc-decoration-choice-label{position:relative;z-index:1;font-weight:700}
+.gc-decoration-option-art{width:58px;height:58px;object-fit:contain;flex:0 0 58px;filter:drop-shadow(0 2px 5px #0007);pointer-events:none}
+.gc-profile-choice.gc-decoration-choice:has(input:checked){border-color:var(--profile-accent,#648cff);background:color-mix(in srgb,var(--profile-accent,#648cff) 14%,var(--panel,#202431))}
+.gc-profile-choice.gc-decoration-choice input{position:relative;z-index:2}
+@media(max-width:620px){.gc-profile-choice.gc-decoration-choice{min-height:64px;padding:8px}.gc-decoration-option-art{width:50px;height:50px;flex-basis:50px}}
