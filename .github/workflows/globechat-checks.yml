@@ -8,6 +8,7 @@ on:
       - "styles.css"
       - "index.html"
       - "auth/**"
+      - "sdk/**"
       - "supabase/migrations/**"
       - ".github/workflows/globechat-checks.yml"
   workflow_dispatch:
@@ -22,6 +23,10 @@ jobs:
           node-version: 22
       - name: Parse the main application module
         run: node --input-type=module --check < app.js
+      - name: Parse both bot SDK entrypoints
+        run: |
+          node --check sdk/discord-bridge.mjs
+          node --check sdk/discord-bridge.cjs
       - name: Parse the email confirmation module
         run: |
           python3 - <<'PY'
@@ -52,6 +57,12 @@ jobs:
           grep -q "verifyOtp({token_hash:tokenHash,type})" auth/confirm/index.html
           grep -q "gc-online-presence" app.js
           grep -q "gc_dm_members" app.js
+          grep -q "invokeGlobeChatSlashCommand" app.js
+          grep -q "list_available_commands" app.js
+          grep -q "interactionCreate" sdk/discord-bridge.mjs
+          grep -q "ack_events" sdk/discord-bridge.cjs
+          grep -q "globechat_bot_platform" supabase/migrations/20261218030836_globechat_bot_platform.sql
+          grep -q "gc_bot_commands_server_name_idx" supabase/migrations/20261218031359_globechat_bot_interactions.sql
           grep -q "gc_channels" supabase/migrations/20261130022000_globechat_full_app_realtime.sql
           grep -q "gc_channel_categories" app.js
           grep -q "data-toggle-category" app.js
