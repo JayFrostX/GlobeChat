@@ -201,6 +201,7 @@ async function boot(){
   let r=await startupTimeout(db.from('gc_profiles').select('*').eq('id',user.id).maybeSingle(),'loading your GlobeChat profile');
   if(r.error)throw new Error('Could not load your GlobeChat profile: '+r.error.message);
   profile=r.data;
+  if(user.id==='f6a4d70d-67c1-47eb-86ce-4afa671dbbfd'){try{const official=await db.functions.invoke('globechat-bots',{body:{action:'ensure_official_bot'}});if(official.error||official.data?.error)console.warn('Official GlobeChat bot initialization:',official.data?.error||official.error?.message)}catch(error){console.warn('Official GlobeChat bot initialization failed:',error)}}
   platformAdmin=false;const adminCheck=await startupTimeout(db.rpc('gc_platform_is_admin'),'checking platform permissions');platformAdmin=!adminCheck.error&&adminCheck.data===true;
   const accountStatus=profile.platform_status||'active';
   if(accountStatus==='banned'||(accountStatus==='suspended'&&(!profile.platform_suspended_until||new Date(profile.platform_suspended_until).getTime()>Date.now()))){
