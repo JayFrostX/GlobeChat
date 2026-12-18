@@ -589,7 +589,7 @@ async function updateSlashCommandMenu(){
  if(/\s/.test(before.slice(1))){closeSlashCommandMenu();return}
  const query=before.slice(1).toLowerCase(),request=++slashMenuRequest;
  try{
-  const {data,error}=await db.functions.invoke('globechat-bots',{body:{action:'list_available_commands',server_id:server.id}});
+  const {data,error}=await db.functions.invoke('globechat-bots',{body:{action:'list_available_commands',server_id:server.id,channel_id:channel.id}});
   if(request!==slashMenuRequest)return;
   if(error||data?.error)throw new Error(data?.error||error?.message||'Could not load commands');
   slashMenuItems=(data.commands||[]).filter(item=>item.name.startsWith(query)).slice(0,10);
@@ -622,7 +622,7 @@ async function invokeGlobeChatSlashCommand(content,targetChannelId){
  const match=String(content||'').match(/^\/([a-z0-9_-]+)(?:\s+([\s\S]*))?$/i);
  if(!match)return false;
  const name=match[1].toLowerCase();
- const found=await db.functions.invoke('globechat-bots',{body:{action:'list_available_commands',server_id:server.id}});
+ const found=await db.functions.invoke('globechat-bots',{body:{action:'list_available_commands',server_id:server.id,channel_id:targetChannelId}});
  if(found.error||found.data?.error)throw new Error(found.data?.error||found.error?.message||'Could not load bot commands');
  const command=(found.data.commands||[]).find(item=>item.name===name);
  if(!command)throw new Error('No bot command named /'+name+' is available in this server.');
