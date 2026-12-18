@@ -3053,3 +3053,33 @@ button:hover{transform:none;filter:none}
  .gc-profile-card.gc-profile-effect-playing[class*="gc-profile-effect-"]>.gc-profile-effect-layer:after,
  .gc-profile-viewer-card.gc-profile-effect-playing[class*="gc-profile-effect-"]>.gc-profile-effect-layer:after{animation:none!important}
 }
+
+/* Nameplate collection v2 */
+.gc-profile-nameplate{position:relative;display:inline-flex;align-items:center;gap:8px;max-width:100%;isolation:isolate;overflow:hidden}
+.gc-profile-nameplate h2{position:relative;z-index:2;min-width:0}
+.gc-nameplate-sprite{position:relative;z-index:2;display:inline-block;flex:0 0 19px;width:19px;height:19px;fill:currentColor;filter:drop-shadow(0 1px 3px #0008)}
+.gc-list-nameplate{font-weight:750;letter-spacing:.01em}
+.gc-list-nameplate .gc-nameplate-sprite{width:14px;height:14px;flex-basis:14px;margin-right:3px}
+.gc-nameplate-classic{background:transparent;border:0;box-shadow:none}
+.gc-nameplate-gradient{color:#eaf3ff;background:linear-gradient(112deg,#172b53,#315caa 42%,#7049a7 78%,#c27bb7);border:1px solid #91baff88;box-shadow:inset 0 1px #ffffff55,0 3px 14px #416bd455}
+.gc-nameplate-glass{color:#e8f8ff;background:linear-gradient(120deg,#d9f6ff35,#9fc4ff16 55%,#ffffff0b);border:1px solid #d6f4ff66;backdrop-filter:blur(12px);box-shadow:inset 0 1px #ffffff55,0 4px 18px #9ddfff22}
+.gc-nameplate-neon{color:#c9fbff;background:linear-gradient(110deg,#071d31,#102d4b 55%,#23194b);border:1px solid #55efff;box-shadow:inset 0 0 13px #29dfff33,0 0 13px #29dfff55;text-shadow:0 0 10px #52efff}
+.gc-nameplate-gold{color:#fff0b3;background:linear-gradient(110deg,#38240c,#95601c 34%,#f4d77b 52%,#8b5a18 73%,#38240c);border:1px solid #ffe5a0;box-shadow:inset 0 1px #fff9,0 3px 15px #d49b3b44}
+.gc-nameplate-inferno{color:#fff0dc;background:linear-gradient(115deg,#351016,#a52b21 38%,#ff762d 66%,#5b1720);border:1px solid #ffad69;box-shadow:inset 0 1px #ffe5b766,0 0 15px #ff5b2c55}
+.gc-nameplate-ocean{color:#d9faff;background:linear-gradient(115deg,#062a43,#087e9c 48%,#3c50a0);border:1px solid #75eaff;box-shadow:inset 0 1px #c6faff66,0 0 14px #29c5e755}
+.gc-nameplate-emerald{color:#e2ffef;background:linear-gradient(115deg,#082f28,#087d5c 48%,#73b85a);border:1px solid #9dffc6;box-shadow:inset 0 1px #e1ffeb66,0 0 14px #39d69b44}
+.gc-nameplate-celestial{color:#f1eaff;background:linear-gradient(115deg,#17153f,#4d3c91 48%,#b17acb);border:1px solid #d9b5ff;box-shadow:inset 0 1px #fff8,0 0 16px #a889ff55}
+.gc-nameplate-sakura{color:#fff0f7;background:linear-gradient(115deg,#4a183d,#b34b83 48%,#f2a7bf);border:1px solid #ffc6df;box-shadow:inset 0 1px #fff9,0 0 14px #ed8db855}
+.gc-nameplate-obsidian{color:#e9edff;background:linear-gradient(115deg,#080b16,#272e48 50%,#101522);border:1px solid #8794b8;box-shadow:inset 0 1px #ffffff44,0 4px 15px #0009}
+.gc-nameplate-arcade{color:#fff2ff;background:linear-gradient(110deg,#31106c,#b42f9e 38%,#2458d8 72%,#12a9a5);border:1px solid #ff9bf2;box-shadow:inset 0 1px #fff9,0 0 16px #c24dff66;text-shadow:0 0 9px #ff8bf4}
+.gc-nameplate-option-preview{display:flex;align-items:center;justify-content:center;gap:7px;min-height:43px;padding:7px 10px;border-radius:9px;font-size:12px;overflow:hidden}
+.gc-nameplate-option-preview b{font-weight:800;white-space:nowrap}
+.gc-nameplate-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gc-nameplate-option{display:flex;min-width:0;flex-direction:column;gap:7px;padding:9px;border:1px solid var(--border);border-radius:12px;background:#ffffff05;cursor:pointer;transition:border-color .16s,transform .16s,background .16s}
+.gc-nameplate-option:hover{transform:translateY(-2px);border-color:var(--accent,#648cff);background:#ffffff0b}
+.gc-nameplate-option input{accent-color:var(--accent,#648cff);align-self:flex-end}
+.gc-nameplate-option-label{font-size:12px;font-weight:700;color:var(--text)}
+.gc-nameplate-option:has(input:checked){border-color:var(--accent,#648cff);background:#648cff18;box-shadow:0 0 0 1px #648cff44}
+.gc-nameplate-option-preview.gc-nameplate-classic{border:1px solid #ffffff24;background:#ffffff08;color:var(--text)}
+@media(max-width:620px){.gc-nameplate-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.gc-nameplate-option{transition:none}}
