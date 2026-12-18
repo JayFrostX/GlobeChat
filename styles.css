@@ -2873,3 +2873,6 @@ button:hover{transform:none;filter:none}
 .gc-slash-command-description{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gc-slash-command-menu small{font-size:10px;color:#8293ad;white-space:nowrap}
 @media(max-width:620px){.gc-slash-command-menu{left:6px;right:6px}.gc-slash-command-menu button{grid-template-columns:1fr auto;gap:3px 8px}.gc-slash-command-description{grid-column:1/-1;grid-row:2}.gc-slash-command-menu small{grid-column:2;grid-row:1}}
+
+/* Official GlobeChat bot profile editor */
+.gc-official-tag{font-size:9px;letter-spacing:.1em;color:#9bb8ff;border:1px solid #648cff66;border-radius:5px;padding:2px 5px;vertical-align:middle}.gc-bot-profile-editor{display:grid;gap:10px;padding:16px;margin-top:12px;border:1px solid var(--line-soft);border-radius:12px;background:var(--panel)}.gc-bot-profile-editor h4{margin:0 0 4px}.gc-bot-profile-editor label{display:grid;gap:6px;color:var(--muted);font-size:12px}.gc-bot-profile-editor input,.gc-bot-profile-editor textarea{width:100%;min-width:0}.gc-bot-profile-editor textarea{min-height:76px;resize:vertical}
